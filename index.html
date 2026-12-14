@@ -561,7 +561,7 @@
     <div class="books-grid" id="booksGrid"></div>
   </main>
 
-  <a href="#" id="waFloatLink" target="_blank" class="wa-float">
+  <a href="https://wa.me/919229867063?text=Hello%20BookNest!%20Mujhe%20books%20ke%20baare%20mein%20jankari%20chahiye." class="wa-float">
     💬 Chat on WhatsApp
   </a>
 
@@ -602,14 +602,169 @@
   <script>
     const WHATSAPP_NUMBER = "919229867063";
 
-    document.getElementById("waFloatLink").href =
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello BookNest! Mujhe books ke baare mein jankari chahiye.")}`;
-
     const books = [
-      { id: 1, title: "Atomic Habits", author: "James Clear", category: "Self-Help", price: 399, mrp: 599, rating: "4.8", reviews: "4.2k", img: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" },
-      { id: 2, title: "The Psychology of Money", author: "Morgan Housel", category: "Finance", price: 299, mrp: 450, rating: "4.7", reviews: "3.1k", img: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" },
-      { id: 3, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", category: "Finance", price: 279, mrp: 499, rating: "4.6", reviews: "5.8k", img: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg" },
-      { id: 4, title: "Zero to One", author: "Peter Thiel", category: "Business", price: 349, mrp: 550, rating: "4.5", reviews: "1.9k", img: "https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg" },
-      { id: 5, title: "Deep Work", author: "Cal Newport", category: "Self-Help", price: 320, mrp: 499, rating: "4.7", reviews: "2.4k", img: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg" },
-      { id: 6, title: "Think and Grow Rich", author: "Napoleon Hill", category: "Business", price: 189, mrp: 299, rating: "4.5", reviews: "6.1k", img: "https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" },
-      { id: 7, title: "The Alchemist", author: "Paulo Coelho", category: "Fiction", price: 249, mrp: 399, rating: "4.8", reviews
+      { id: 1, title: "Atomic Habits", author: "James Clear", category: "Self-Help", price: 399, mrp: 599, rating: "4.8", reviews: "4.2k", color: "#1e3a8a", img: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" },
+      { id: 2, title: "The Psychology of Money", author: "Morgan Housel", category: "Finance", price: 299, mrp: 450, rating: "4.7", reviews: "3.1k", color: "#065f46", img: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" },
+      { id: 3, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", category: "Finance", price: 279, mrp: 499, rating: "4.6", reviews: "5.8k", color: "#581c87", img: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg" },
+      { id: 4, title: "Zero to One", author: "Peter Thiel", category: "Business", price: 349, mrp: 550, rating: "4.5", reviews: "1.9k", color: "#0f172a", img: "https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg" },
+      { id: 5, title: "Deep Work", author: "Cal Newport", category: "Self-Help", price: 320, mrp: 499, rating: "4.7", reviews: "2.4k", color: "#b45309", img: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg" },
+      { id: 6, title: "Think and Grow Rich", author: "Napoleon Hill", category: "Business", price: 189, mrp: 299, rating: "4.5", reviews: "6.1k", color: "#991b1b", img: "https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" },
+      { id: 7, title: "The Alchemist", author: "Paulo Coelho", category: "Fiction", price: 249, mrp: 399, rating: "4.8", reviews: "7.5k", color: "#c2410c", img: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" },
+      { id: 8, title: "Ikigai", author: "Héctor García", category: "Self-Help", price: 310, mrp: 550, rating: "4.6", reviews: "3.6k", color: "#1d4ed8", img: "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg" }
+    ];
+
+    function makeCover(title, author, color) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="290" viewBox="0 0 200 290">
+        <rect width="200" height="290" rx="8" fill="${color}"/>
+        <rect x="14" y="0" width="6" height="290" fill="rgba(0,0,0,0.28)"/>
+        <text x="108" y="125" fill="#ffffff" font-family="Georgia, serif" font-size="16" font-weight="bold" text-anchor="middle">${title}</text>
+        <text x="108" y="155" fill="rgba(255,255,255,0.8)" font-family="Arial, sans-serif" font-size="11" text-anchor="middle">${author}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    let currentCategory = "All";
+    let cart = [];
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderBooks();
+    }
+
+    function renderBooks() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const grid = document.getElementById("booksGrid");
+      grid.innerHTML = "";
+
+      const filtered = books.filter(b => {
+        const matchesCat = currentCategory === "All" || b.category === currentCategory;
+        const matchesQuery = b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query) || b.category.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "<p style='color:#6b7280;'>No books found matching your search.</p>";
+        return;
+      }
+
+      filtered.forEach(book => {
+        const discount = Math.round(((book.mrp - book.price) / book.mrp) * 100);
+        const fallback = makeCover(book.title, book.author, book.color);
+        grid.innerHTML += `
+          <div class="book-card">
+            <div class="cover-wrap">
+              <span class="badge-discount">${discount}% OFF</span>
+              <img src="${book.img}" alt="${book.title}" onerror="this.onerror=null;this.src='${fallback}'" />
+            </div>
+            <div class="book-info">
+              <div class="book-cat">${book.category}</div>
+              <div class="book-title">${book.title}</div>
+              <div class="book-author">${book.author}</div>
+              <div class="rating">★ ${book.rating} <span>(${book.reviews})</span></div>
+              <div class="price-row">
+                <span class="price">₹${book.price}</span>
+                <span class="mrp">₹${book.mrp}</span>
+              </div>
+              <button class="add-btn" onclick="addToCart(${book.id})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const book = books.find(b => b.id === id);
+        cart.push({ ...book, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("cart-count").innerText = totalItems;
+
+      const list = document.getElementById("cartItems");
+      if (cart.length === 0) {
+        list.innerHTML = "<p style='color:#6b7280; text-align:center; margin-top:40px;'>Your cart is empty.</p>";
+      } else {
+        list.innerHTML = cart.map(item => {
+          const fallback = makeCover(item.title, item.author, item.color);
+          return `
+            <div class="cart-item">
+              <img src="${item.img}" alt="${item.title}" onerror="this.onerror=null;this.src='${fallback}'" />
+              <div class="cart-item-info">
+                <div class="cart-item-title">${item.title}</div>
+                <div class="cart-item-price">₹${item.price} each</div>
+                <div class="qty-controls">
+                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                  <span>${item.qty}</span>
+                  <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal > 0 && subtotal < 499 ? 40 : 0;
+      document.getElementById("subtotal").innerText = subtotal;
+      document.getElementById("deliveryText").innerText = delivery === 0 ? "FREE" : "₹40";
+      document.getElementById("totalPrice").innerText = subtotal + delivery;
+    }
+
+    function toggleCart(open) {
+      document.getElementById("overlay").classList.toggle("open", open);
+      document.getElementById("cartDrawer").classList.toggle("open", open);
+    }
+
+    function orderOnWhatsApp() {
+      if (cart.length === 0) {
+        alert("Pehle koi book cart mein add karein!");
+        return;
+      }
+
+      const name = document.getElementById("custName").value.trim() || "Not provided";
+      const address = document.getElementById("custAddress").value.trim() || "Not provided";
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const delivery = subtotal < 499 ? 40 : 0;
+      const total = subtotal + delivery;
+
+      let message = `*New Book Order - BookNest*\n\n`;
+      message += `*Name:* ${name}\n`;
+      message += `*Address:* ${address}\n\n`;
+      message += `*Books Ordered:*\n`;
+      cart.forEach((item, index) => {
+        message += `${index + 1}. ${item.title} (x${item.qty}) - ₹${item.price * item.qty}\n`;
+      });
+      message += `\n*Subtotal:* ₹${subtotal}\n`;
+      message += `*Delivery:* ${delivery === 0 ? "FREE" : "₹" + delivery}\n`;
+      message += `*Total Amount:* ₹${total}`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    }
+
+    renderBooks();
+    updateCartUI();
+  </script>
+
+</body>
+</html>
