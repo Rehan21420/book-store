@@ -3,23 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookNest — Online Bookstore</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg: #f8f9fa;
-      --surface: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --primary: #111827;
-      --accent: #d97706;
-      --<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookNest — Curated Books & Direct WhatsApp Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -32,7 +15,6 @@
       --border: #e2e8f0;
       --primary: #0f172a;
       --accent: #d97706;
-      --accent-soft: #fef3c7;
       --green: #15803d;
       --whatsapp: #25D366;
       --whatsapp-dark: #1da851;
@@ -106,11 +88,11 @@
 
     .search-bar input {
       width: 100%;
-      padding: 9px 14px;
+      padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #f1f5f9;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       outline: none;
       transition: all 0.2s;
     }
@@ -143,7 +125,6 @@
       border-radius: 99px;
     }
 
-    /* Compact Mobile-First Hero */
     .hero {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: #fff;
@@ -198,7 +179,6 @@
       opacity: 0.92;
     }
 
-    /* Trust Strip */
     .trust-strip {
       background: #fff;
       border-bottom: 1px solid var(--border);
@@ -210,7 +190,7 @@
       margin: 0 auto;
       display: flex;
       justify-content: center;
-      gap: 20px;
+      gap: 18px;
       flex-wrap: wrap;
       font-size: 0.78rem;
       font-weight: 600;
@@ -243,7 +223,6 @@
       font-weight: 700;
     }
 
-    /* Single-Line Horizontal Scroll Categories */
     .categories {
       display: flex;
       gap: 8px;
@@ -283,7 +262,6 @@
       border-color: var(--primary);
     }
 
-    /* 2-Column Mobile Grid */
     .books-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -470,7 +448,6 @@
       cursor: pointer;
     }
 
-    /* Request a Book Banner */
     .request-box {
       margin-top: 40px;
       background: #fff;
@@ -518,7 +495,6 @@
       white-space: nowrap;
     }
 
-    /* Overlays & Drawers */
     .overlay {
       display: none;
       position: fixed;
@@ -567,7 +543,6 @@
       line-height: 1;
     }
 
-    /* Free Delivery Progress Bar */
     .delivery-bar-wrap {
       background: #f8fafc;
       padding: 10px 18px;
@@ -700,7 +675,6 @@
       cursor: pointer;
     }
 
-    /* Modals (Quick View & UPI Payment) */
     .modal {
       display: none;
       position: fixed;
@@ -740,7 +714,6 @@
       cursor: pointer;
     }
 
-    /* Quick View Layout */
     .qv-top {
       display: flex;
       gap: 16px;
@@ -764,7 +737,6 @@
       border-radius: 8px;
     }
 
-    /* UPI Payment Modal */
     .upi-box {
       text-align: center;
       background: #f8fafc;
@@ -842,7 +814,6 @@
       background: var(--whatsapp-dark);
     }
 
-    /* Compact Mobile Floating WhatsApp Button */
     .wa-float {
       position: fixed;
       bottom: 18px;
@@ -920,7 +891,7 @@
     <div class="nav-container">
       <a href="#" class="logo">Book<span>Nest</span></a>
       <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Search title or author..." onkeyup="renderBooks()" />
+        <input type="text" id="searchInput" placeholder="Search books..." onkeyup="renderBooks()" />
       </div>
       <button class="cart-trigger" onclick="toggleCart(true)">
         Cart <span class="cart-badge" id="cart-count">0</span>
@@ -960,7 +931,6 @@
 
     <div class="books-grid" id="booksGrid"></div>
 
-    <!-- Request a Book Box -->
     <div class="request-box">
       <div>
         <h3 style="font-size: 1.05rem; margin-bottom: 2px;">Koi specific book dhoondh rahe hain?</h3>
@@ -973,16 +943,13 @@
     </div>
   </main>
 
-  <!-- Floating WhatsApp Button -->
   <a href="https://wa.me/919229867063?text=Hello%20BookNest!%20Mujhe%20books%20ke%20baare%20mein%20jankari%20chahiye." class="wa-float" aria-label="Chat on WhatsApp">
     <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.15 1.6 5.96L0 24l6.33-1.66a11.87 11.87 0 0 0 5.73 1.46h.01c6.56 0 11.9-5.34 11.9-11.9 0-3.18-1.24-6.17-3.45-8.42zM12.07 21.8a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.98 1-3.66-.24-.38a9.85 9.85 0 0 1-1.51-5.25c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
     <span>Chat on WhatsApp</span>
   </a>
 
-  <!-- Shared Overlay -->
   <div class="overlay" id="overlay" onclick="closeAllModals()"></div>
 
-  <!-- Cart Drawer -->
   <aside class="cart-drawer" id="cartDrawer">
     <div class="drawer-header">
       <h3>Your Cart</h3>
@@ -1026,7 +993,6 @@
     </div>
   </aside>
 
-  <!-- Book Quick-View Modal -->
   <div class="modal" id="quickViewModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeAllModals()">&times;</button>
@@ -1034,7 +1000,6 @@
     </div>
   </div>
 
-  <!-- UPI & Order Confirmation Modal -->
   <div class="modal" id="checkoutModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeAllModals()">&times;</button>
@@ -1071,17 +1036,10 @@
   </footer>
 
   <script>
-    // ==========================================
-    // 1. APNI STORE SETTINGS YAHAN BADLEIN
-    // ==========================================
     const WHATSAPP_NUMBER = "919229867063";
     const UPI_ID = "parvez.mubashshir@ptyes";
     const STORE_NAME = "BookNest";
 
-    // ==========================================
-    // 2. BOOKS LIST (Nayi book add karne ke liye bas ek {...} block copy-paste karein)
-    // Photo upload karne par img mein apni file ka naam likhein, jaise: img: "quran.jpg"
-    // ==========================================
     const books = [
       {
         id: 1,
@@ -1361,7 +1319,6 @@
       document.getElementById("deliveryText").innerText = delivery === 0 ? "FREE" : "₹40";
       document.getElementById("totalPrice").innerText = total;
 
-      // Update Free Delivery Progress Bar
       const msgEl = document.getElementById("freeDeliveryMsg");
       const fillEl = document.getElementById("freeDeliveryFill");
       if (subtotal >= 499) {
@@ -1477,7 +1434,6 @@
       window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
     }
 
-    // Check if opened via direct shared book link (#book=1)
     function checkDirectBookHash() {
       const hash = window.location.hash;
       if (hash.startsWith("#book=")) {
@@ -1489,758 +1445,6 @@
     renderBooks();
     updateCartUI();
     checkDirectBookHash();
-  </script>
-
-</body>
-</html>: #25D366;
-      --whatsapp-dark: #1da851;
-    }
-
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      font-family: 'Inter', sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    .top-bar {
-      background: #111827;
-      color: #f9fafb;
-      text-align: center;
-      font-size: 0.8rem;
-      padding: 8px 12px;
-      letter-spacing: 0.3px;
-    }
-
-    header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 14px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      letter-spacing: -0.5px;
-    }
-
-    .logo span {
-      color: var(--accent);
-    }
-
-    .search-bar {
-      flex: 1;
-      max-width: 480px;
-      min-width: 200px;
-    }
-
-    .search-bar input {
-      width: 100%;
-      padding: 10px 16px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #f3f4f6;
-      font-size: 0.92rem;
-      outline: none;
-      transition: all 0.2s;
-    }
-
-    .search-bar input:focus {
-      background: #fff;
-      border-color: var(--text);
-    }
-
-    .cart-trigger {
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .cart-badge {
-      background: var(--accent);
-      color: #fff;
-      font-size: 0.75rem;
-      padding: 2px 7px;
-      border-radius: 99px;
-    }
-
-    .hero {
-      background: linear-gradient(to right, #1f2937, #111827);
-      color: #fff;
-      padding: 56px 20px;
-      text-align: center;
-    }
-
-    .hero-inner {
-      max-width: 700px;
-      margin: 0 auto;
-    }
-
-    .hero-tag {
-      display: inline-block;
-      background: rgba(217, 119, 6, 0.2);
-      color: #fbbf24;
-      font-size: 0.78rem;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 99px;
-      margin-bottom: 14px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .hero h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      margin-bottom: 12px;
-      line-height: 1.2;
-    }
-
-    .hero p {
-      color: #d1d5db;
-      font-size: 1rem;
-    }
-
-    .container {
-      max-width: 1200px;
-      margin: 36px auto;
-      padding: 0 20px;
-    }
-
-    .section-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .section-top h2 {
-      font-size: 1.35rem;
-      font-weight: 700;
-    }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .cat-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 7px 14px;
-      border-radius: 99px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--muted);
-      cursor: pointer;
-    }
-
-    .cat-btn.active,
-    .cat-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
-    }
-
-    .books-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 22px;
-    }
-
-    .book-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .book-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.06);
-    }
-
-    .cover-wrap {
-      background: #f3f4f6;
-      height: 250px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      position: relative;
-    }
-
-    .cover-wrap img {
-      max-height: 100%;
-      max-width: 100%;
-      object-fit: contain;
-      border-radius: 4px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
-    }
-
-    .badge-discount {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      background: #dc2626;
-      color: #fff;
-      font-size: 0.72rem;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 4px;
-    }
-
-    .book-info {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-    }
-
-    .book-cat {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      color: var(--muted);
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    .book-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 3px;
-    }
-
-    .book-author {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 8px;
-    }
-
-    .rating {
-      font-size: 0.82rem;
-      color: #d97706;
-      font-weight: 600;
-      margin-bottom: 12px;
-    }
-
-    .rating span {
-      color: var(--muted);
-      font-weight: 400;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: auto;
-      margin-bottom: 12px;
-    }
-
-    .price {
-      font-size: 1.15rem;
-      font-weight: 700;
-    }
-
-    .mrp {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-decoration: line-through;
-    }
-
-    .add-btn {
-      width: 100%;
-      background: var(--primary);
-      color: #fff;
-      border: none;
-      padding: 10px;
-      border-radius: 8px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .add-btn:hover {
-      background: #374151;
-    }
-
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 200;
-    }
-
-    .overlay.open {
-      display: block;
-    }
-
-    .cart-drawer {
-      position: fixed;
-      top: 0;
-      right: -420px;
-      width: 100%;
-      max-width: 390px;
-      height: 100%;
-      background: var(--surface);
-      z-index: 201;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.3s ease;
-      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.12);
-    }
-
-    .cart-drawer.open {
-      right: 0;
-    }
-
-    .drawer-header {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .close-btn {
-      background: none;
-      border: none;
-      font-size: 1.6rem;
-      cursor: pointer;
-      color: var(--muted);
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      padding: 12px 20px;
-    }
-
-    .cart-item {
-      display: flex;
-      gap: 12px;
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: center;
-    }
-
-    .cart-item img {
-      width: 46px;
-      height: 64px;
-      object-fit: cover;
-      border-radius: 4px;
-    }
-
-    .cart-item-info {
-      flex: 1;
-    }
-
-    .cart-item-title {
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    .cart-item-price {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .qty-controls {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
-    .qty-btn {
-      width: 24px;
-      height: 24px;
-      border: 1px solid var(--border);
-      background: #f9fafb;
-      border-radius: 4px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .drawer-footer {
-      padding: 16px 20px;
-      border-top: 1px solid var(--border);
-      background: #f9fafb;
-    }
-
-    .customer-fields {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .customer-fields input {
-      width: 100%;
-      padding: 9px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 0.85rem;
-      outline: none;
-    }
-
-    .customer-fields input:focus {
-      border-color: var(--primary);
-    }
-
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
-    }
-
-    .summary-total {
-      font-size: 1.05rem;
-      font-weight: 700;
-      border-top: 1px solid var(--border);
-      padding-top: 8px;
-      margin-top: 6px;
-    }
-
-    .whatsapp-order-btn {
-      width: 100%;
-      margin-top: 12px;
-      background: var(--whatsapp);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.2s;
-    }
-
-    .whatsapp-order-btn:hover {
-      background: var(--whatsapp-dark);
-    }
-
-    .wa-float {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--whatsapp);
-      color: #fff;
-      padding: 12px 18px;
-      border-radius: 99px;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.9rem;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.35);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      z-index: 150;
-      transition: transform 0.2s;
-    }
-
-    .wa-float:hover {
-      transform: scale(1.05);
-      background: var(--whatsapp-dark);
-    }
-
-    footer {
-      background: #111827;
-      color: #9ca3af;
-      text-align: center;
-      padding: 32px 20px;
-      margin-top: 60px;
-      font-size: 0.88rem;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="top-bar">
-    Free Delivery across India on orders above ₹499 &bull; Direct Order on WhatsApp
-  </div>
-
-  <header>
-    <div class="nav-container">
-      <a href="#" class="logo">Book<span>Nest</span></a>
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Search by title, author, or category..." onkeyup="renderBooks()" />
-      </div>
-      <button class="cart-trigger" onclick="toggleCart(true)">
-        Cart <span class="cart-badge" id="cart-count">0</span>
-      </button>
-    </div>
-  </header>
-
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-tag">Bestsellers 2026</div>
-      <h1>Curated Books for Curious Minds</h1>
-      <p>Discover top-rated books on business, habits, finance, and personal growth. Order directly via WhatsApp in seconds.</p>
-    </div>
-  </section>
-
-  <main class="container">
-    <div class="section-top">
-      <h2>Popular Books</h2>
-      <div class="categories">
-        <button class="cat-btn active" onclick="setCategory('All', this)">All</button>
-        <button class="cat-btn" onclick="setCategory('Self-Help', this)">Self-Help</button>
-        <button class="cat-btn" onclick="setCategory('Finance', this)">Finance</button>
-        <button class="cat-btn" onclick="setCategory('Business', this)">Business</button>
-        <button class="cat-btn" onclick="setCategory('Fiction', this)">Fiction</button>
-      </div>
-    </div>
-
-    <div class="books-grid" id="booksGrid"></div>
-  </main>
-
-  <a href="https://wa.me/919229867063?text=Hello%20BookNest!%20Mujhe%20books%20ke%20baare%20mein%20jankari%20chahiye." class="wa-float">
-    💬 Chat on WhatsApp
-  </a>
-
-  <div class="overlay" id="overlay" onclick="toggleCart(false)"></div>
-  <aside class="cart-drawer" id="cartDrawer">
-    <div class="drawer-header">
-      <h3>Your Cart</h3>
-      <button class="close-btn" onclick="toggleCart(false)">&times;</button>
-    </div>
-    <div class="cart-items" id="cartItems"></div>
-    <div class="drawer-footer">
-      <div class="customer-fields">
-        <input type="text" id="custName" placeholder="Your Name" />
-        <input type="text" id="custAddress" placeholder="Delivery Address & City" />
-      </div>
-      <div class="summary-row">
-        <span>Subtotal</span>
-        <span>₹<span id="subtotal">0</span></span>
-      </div>
-      <div class="summary-row">
-        <span>Delivery</span>
-        <span id="deliveryText" style="color: #15803d; font-weight: 600;">FREE</span>
-      </div>
-      <div class="summary-row summary-total">
-        <span>Total</span>
-        <span>₹<span id="totalPrice">0</span></span>
-      </div>
-      <button class="whatsapp-order-btn" onclick="orderOnWhatsApp()">
-        Order on WhatsApp
-      </button>
-    </div>
-  </aside>
-
-  <footer>
-    <p>&copy; 2026 BookNest India. All rights reserved.</p>
-  </footer>
-
-  <script>
-    const WHATSAPP_NUMBER = "919229867063";
-
-    const books = [
-      { id: 1, title: "Atomic Habits", author: "James Clear", category: "Self-Help", price: 399, mrp: 599, rating: "4.8", reviews: "4.2k", color: "#1e3a8a", img: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg" },
-      { id: 2, title: "The Psychology of Money", author: "Morgan Housel", category: "Finance", price: 299, mrp: 450, rating: "4.7", reviews: "3.1k", color: "#065f46", img: "https://covers.openlibrary.org/b/isbn/9780857197689-L.jpg" },
-      { id: 3, title: "Rich Dad Poor Dad", author: "Robert T. Kiyosaki", category: "Finance", price: 279, mrp: 499, rating: "4.6", reviews: "5.8k", color: "#581c87", img: "https://covers.openlibrary.org/b/isbn/9781612680194-L.jpg" },
-      { id: 4, title: "Zero to One", author: "Peter Thiel", category: "Business", price: 349, mrp: 550, rating: "4.5", reviews: "1.9k", color: "#0f172a", img: "https://covers.openlibrary.org/b/isbn/9780804139298-L.jpg" },
-      { id: 5, title: "Deep Work", author: "Cal Newport", category: "Self-Help", price: 320, mrp: 499, rating: "4.7", reviews: "2.4k", color: "#b45309", img: "https://covers.openlibrary.org/b/isbn/9781455586691-L.jpg" },
-      { id: 6, title: "Think and Grow Rich", author: "Napoleon Hill", category: "Business", price: 189, mrp: 299, rating: "4.5", reviews: "6.1k", color: "#991b1b", img: "https://covers.openlibrary.org/b/isbn/9781585424337-L.jpg" },
-      { id: 7, title: "The Alchemist", author: "Paulo Coelho", category: "Fiction", price: 249, mrp: 399, rating: "4.8", reviews: "7.5k", color: "#c2410c", img: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg" },
-      { id: 8, title: "Ikigai", author: "Héctor García", category: "Self-Help", price: 310, mrp: 550, rating: "4.6", reviews: "3.6k", color: "#1d4ed8", img: "https://covers.openlibrary.org/b/isbn/9780143130727-L.jpg" }
-    ];
-
-    function makeCover(title, author, color) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="290" viewBox="0 0 200 290">
-        <rect width="200" height="290" rx="8" fill="${color}"/>
-        <rect x="14" y="0" width="6" height="290" fill="rgba(0,0,0,0.28)"/>
-        <text x="108" y="125" fill="#ffffff" font-family="Georgia, serif" font-size="16" font-weight="bold" text-anchor="middle">${title}</text>
-        <text x="108" y="155" fill="rgba(255,255,255,0.8)" font-family="Arial, sans-serif" font-size="11" text-anchor="middle">${author}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    let currentCategory = "All";
-    let cart = [];
-
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderBooks();
-    }
-
-    function renderBooks() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const grid = document.getElementById("booksGrid");
-      grid.innerHTML = "";
-
-      const filtered = books.filter(b => {
-        const matchesCat = currentCategory === "All" || b.category === currentCategory;
-        const matchesQuery = b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query) || b.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "<p style='color:#6b7280;'>No books found matching your search.</p>";
-        return;
-      }
-
-      filtered.forEach(book => {
-        const discount = Math.round(((book.mrp - book.price) / book.mrp) * 100);
-        const fallback = makeCover(book.title, book.author, book.color);
-        grid.innerHTML += `
-          <div class="book-card">
-            <div class="cover-wrap">
-              <span class="badge-discount">${discount}% OFF</span>
-              <img src="${book.img}" alt="${book.title}" onerror="this.onerror=null;this.src='${fallback}'" />
-            </div>
-            <div class="book-info">
-              <div class="book-cat">${book.category}</div>
-              <div class="book-title">${book.title}</div>
-              <div class="book-author">${book.author}</div>
-              <div class="rating">★ ${book.rating} <span>(${book.reviews})</span></div>
-              <div class="price-row">
-                <span class="price">₹${book.price}</span>
-                <span class="mrp">₹${book.mrp}</span>
-              </div>
-              <button class="add-btn" onclick="addToCart(${book.id})">Add to Cart</button>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        const book = books.find(b => b.id === id);
-        cart.push({ ...book, qty: 1 });
-      }
-      updateCartUI();
-      toggleCart(true);
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cart-count").innerText = totalItems;
-
-      const list = document.getElementById("cartItems");
-      if (cart.length === 0) {
-        list.innerHTML = "<p style='color:#6b7280; text-align:center; margin-top:40px;'>Your cart is empty.</p>";
-      } else {
-        list.innerHTML = cart.map(item => {
-          const fallback = makeCover(item.title, item.author, item.color);
-          return `
-            <div class="cart-item">
-              <img src="${item.img}" alt="${item.title}" onerror="this.onerror=null;this.src='${fallback}'" />
-              <div class="cart-item-info">
-                <div class="cart-item-title">${item.title}</div>
-                <div class="cart-item-price">₹${item.price} each</div>
-                <div class="qty-controls">
-                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                  <span>${item.qty}</span>
-                  <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal > 0 && subtotal < 499 ? 40 : 0;
-      document.getElementById("subtotal").innerText = subtotal;
-      document.getElementById("deliveryText").innerText = delivery === 0 ? "FREE" : "₹40";
-      document.getElementById("totalPrice").innerText = subtotal + delivery;
-    }
-
-    function toggleCart(open) {
-      document.getElementById("overlay").classList.toggle("open", open);
-      document.getElementById("cartDrawer").classList.toggle("open", open);
-    }
-
-    function orderOnWhatsApp() {
-      if (cart.length === 0) {
-        alert("Pehle koi book cart mein add karein!");
-        return;
-      }
-
-      const name = document.getElementById("custName").value.trim() || "Not provided";
-      const address = document.getElementById("custAddress").value.trim() || "Not provided";
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal < 499 ? 40 : 0;
-      const total = subtotal + delivery;
-
-      let message = `*New Book Order - BookNest*\n\n`;
-      message += `*Name:* ${name}\n`;
-      message += `*Address:* ${address}\n\n`;
-      message += `*Books Ordered:*\n`;
-      cart.forEach((item, index) => {
-        message += `${index + 1}. ${item.title} (x${item.qty}) - ₹${item.price * item.qty}\n`;
-      });
-      message += `\n*Subtotal:* ₹${subtotal}\n`;
-      message += `*Delivery:* ${delivery === 0 ? "FREE" : "₹" + delivery}\n`;
-      message += `*Total Amount:* ₹${total}`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.location.href = url;
-    }
-
-    renderBooks();
-    updateCartUI();
   </script>
 
 </body>
