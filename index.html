@@ -20,7 +20,360 @@
     }
     nav {
       background: white;
-      padding: 16px;
+      <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Book Store</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: #f4f6f9;
+      color: #333;
+    }
+
+    /* Header */
+    header {
+      background-color: #1e293b;
+      color: #fff;
+      padding: 15px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    header h1 {
+      font-size: 1.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    .cart-btn {
+      background-color: #f59e0b;
+      color: #1e293b;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .hero h2 {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      opacity: 0.9;
+    }
+
+    .search-box {
+      max-width: 450px;
+      margin: 0 auto;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    /* Books Grid */
+    .container {
+      max-width: 1100px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
+    }
+
+    .book-card {
+      background: #fff;
+      border-radius: 10px;
+      padding: 18px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s;
+    }
+
+    .book-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .book-cover {
+      height: 160px;
+      background-color: #e2e8f0;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    .book-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 5px;
+    }
+
+    .book-author {
+      font-size: 0.9rem;
+      color: #64748b;
+      margin-bottom: 12px;
+    }
+
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #16a34a;
+    }
+
+    .add-btn {
+      background-color: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+
+    .add-btn:hover {
+      background-color: #1d4ed8;
+    }
+
+    /* Cart Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+      z-index: 200;
+    }
+
+    .modal-content {
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      width: 90%;
+      max-width: 400px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+    }
+
+    .close-btn {
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .cart-items {
+      list-style: none;
+      margin-bottom: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .cart-items li {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .total-price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-bottom: 15px;
+      text-align: right;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      background-color: #16a34a;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      margin-top: 40px;
+      background-color: #1e293b;
+      color: #cbd5e1;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>📚 My Book Store</h1>
+    <button class="cart-btn" onclick="openCart()">Cart (<span id="cart-count">0</span>)</button>
+  </header>
+
+  <section class="hero">
+    <h2>Find Your Next Favorite Book</h2>
+    <p>Best collection of self-help, business, and study books at affordable prices.</p>
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search books by title or author..." onkeyup="filterBooks()" />
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="books-grid" id="booksGrid"></div>
+  </main>
+
+  <!-- Cart Popup -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Your Cart</h3>
+        <button class="close-btn" onclick="closeCart()">&times;</button>
+      </div>
+      <ul class="cart-items" id="cartItems"></ul>
+      <div class="total-price">Total: ₹<span id="totalPrice">0</span></div>
+      <button class="checkout-btn" onclick="checkout()">Order Now</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2026 My Book Store. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const books = [
+      { id: 1, title: "Atomic Habits", author: "James Clear", price: 399, icon: "📘" },
+      { id: 2, title: "Rich Dad Poor Dad", author: "Robert Kiyosaki", price: 299, icon: "📗" },
+      { id: 3, title: "The Psychology of Money", author: "Morgan Housel", price: 349, icon: "📙" },
+      { id: 4, title: "Deep Work", author: "Cal Newport", price: 320, icon: "📕" },
+      { id: 5, title: "Think and Grow Rich", author: "Napoleon Hill", price: 199, icon: "📓" },
+      { id: 6, title: "Zero to One", author: "Peter Thiel", price: 380, icon: "📔" }
+    ];
+
+    let cart = [];
+
+    function displayBooks(bookList) {
+      const grid = document.getElementById("booksGrid");
+      grid.innerHTML = "";
+      bookList.forEach(book => {
+        grid.innerHTML += `
+          <div class="book-card">
+            <div class="book-cover">${book.icon}</div>
+            <div class="book-title">${book.title}</div>
+            <div class="book-author">by ${book.author}</div>
+            <div class="book-footer">
+              <span class="price">₹${book.price}</span>
+              <button class="add-btn" onclick="addToCart(${book.id})">Add to Cart</button>
+            </div>
+          </div>
+        `;
+      });
+    }
+
+    function filterBooks() {
+      const query = document.getElementById("searchInput").value.toLowerCase();
+      const filtered = books.filter(b =>
+        b.title.toLowerCase().includes(query) || b.author.toLowerCase().includes(query)
+      );
+      displayBooks(filtered);
+    }
+
+    function addToCart(id) {
+      const book = books.find(b => b.id === id);
+      cart.push(book);
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function openCart() {
+      const list = document.getElementById("cartItems");
+      list.innerHTML = "";
+      let total = 0;
+
+      if (cart.length === 0) {
+        list.innerHTML = "<li>Your cart is empty.</li>";
+      } else {
+        cart.forEach(item => {
+          total += item.price;
+          list.innerHTML += `<li><span>${item.title}</span><span>₹${item.price}</span></li>`;
+        });
+      }
+
+      document.getElementById("totalPrice").innerText = total;
+      document.getElementById("cartModal").style.display = "flex";
+    }
+
+    function closeCart() {
+      document.getElementById("cartModal").style.display = "none";
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Pehle koi book cart mein add karein!");
+        return;
+      }
+      alert("Thank you! Aapka order place ho gaya hai.");
+      cart = [];
+      document.getElementById("cart-count").innerText = 0;
+      closeCart();
+    }
+
+    displayBooks(books);
+  </script>
+
+</body>
+</html>: 16px;
       text-align: center;
     }
     nav a {
