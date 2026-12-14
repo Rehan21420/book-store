@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest - Online Book Store</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f8f6f1;
+      color: #263238;
+    }
+    header {
+      background: #173d35;
+      color: white;
+      padding: 22px;
+      text-align: center;
+    }
+    nav {
+      background: white;
+      padding: 16px;
+      text-align: center;
+    }
+    nav a {
+      margin: 12px;
+      color: #173d35;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .hero {
+      text-align: center;
+      padding: 55px 15px;
+      background: #e5eee7;
+    }
+    .hero h1 {
+      font-size: 36px;
+    }
+    .books {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 25px;
+    }
+    .book {
+      background: white;
+      padding: 20px;
+      width: 190px;
+      text-align: center;
+      border-radius: 12px;
+    }
+    .cover {
+      font-size: 65px;
+      padding: 20px;
+    }
+    .price {
+      color: #16734a;
+      font-weight: bold;
+    }
+    button {
+      background: #173d35;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+    }
+    footer {
+      background: #173d35;
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>BookNest</h1>
+    <p>Your Online Book Store</p>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#books">Books</a>
+    <a href="#">Contact</a>
+    <a href="#">Cart</a>
+  </nav>
+
+  <section class="hero">
+    <h1>Discover Your Next Favourite Book</h1>
+    <p>Explore books. Learn more. Grow every day.</p>
+    <button onclick="document.getElementById('books').scrollIntoView()">
+      Explore Books
+    </button>
+  </section>
+
+  <h2 style="text-align:center">Our Books</h2>
+
+  <section class="books" id="books">
+    <div class="book">
+      <div class="cover">📘</div>
+      <h3>Atomic Habits</h3>
+      <p>Build better habits</p>
+      <p class="price">₹299</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <div class="cover">📗</div>
+      <h3>Rich Dad Poor Dad</h3>
+      <p>Learn about money</p>
+      <p class="price">₹249</p>
+      <button>Add to Cart</button>
+    </div>
+
+    <div class="book">
+      <div class="cover">📕</div>
+      <h3>Think and Grow Rich</h3>
+      <p>Learn success principles</p>
+      <p class="price">₹199</p>
+      <button>Add to Cart</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 BookNest. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
