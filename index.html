@@ -8,14 +8,16 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f8fafc;
-      --surface: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --primary: #0f172a;
-      --accent: #d97706;
-      --green: #15803d;
+      --bg: #0b0f19;
+      --surface: #131a29;
+      --surface-alt: #1a2336;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: rgba(245, 158, 11, 0.22);
+      --gold: #f59e0b;
+      --gold-light: #fbbf24;
+      --gold-dark: #d97706;
+      --green: #34d399;
       --whatsapp: #25D366;
       --whatsapp-dark: #1da851;
     }
@@ -39,18 +41,19 @@
     }
 
     .top-bar {
-      background: var(--primary);
-      color: #f8fafc;
+      background: linear-gradient(90deg, #111827, #1c1917, #111827);
+      color: var(--gold-light);
+      border-bottom: 1px solid var(--border);
       text-align: center;
       font-size: 0.78rem;
       font-weight: 500;
       padding: 8px 12px;
-      letter-spacing: 0.2px;
+      letter-spacing: 0.3px;
     }
 
     header {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
+      background: rgba(11, 15, 25, 0.94);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
@@ -69,7 +72,7 @@
 
     .logo {
       font-family: 'Playfair Display', serif;
-      font-size: 1.4rem;
+      font-size: 1.45rem;
       font-weight: 700;
       color: var(--text);
       text-decoration: none;
@@ -78,7 +81,7 @@
     }
 
     .logo span {
-      color: var(--accent);
+      color: var(--gold-light);
     }
 
     .search-bar {
@@ -91,45 +94,55 @@
       padding: 9px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: #f1f5f9;
+      background: var(--surface);
+      color: var(--text);
       font-size: 0.86rem;
       outline: none;
       transition: all 0.2s;
     }
 
+    .search-bar input::placeholder {
+      color: var(--muted);
+    }
+
     .search-bar input:focus {
-      background: #fff;
-      border-color: var(--primary);
+      background: var(--surface-alt);
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.15);
     }
 
     .cart-trigger {
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
       border: none;
       padding: 9px 14px;
       border-radius: 8px;
       font-size: 0.88rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 6px;
       white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
     }
 
     .cart-badge {
-      background: var(--accent);
-      color: #fff;
+      background: #0b0f19;
+      color: var(--gold-light);
       font-size: 0.72rem;
+      font-weight: 700;
       padding: 2px 7px;
       border-radius: 99px;
     }
 
     .hero {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      color: #fff;
-      padding: 32px 18px;
+      background: radial-gradient(circle at top center, rgba(245, 158, 11, 0.14) 0%, rgba(11, 15, 25, 0) 65%),
+                  linear-gradient(180deg, #111827 0%, #0b0f19 100%);
+      color: var(--text);
+      padding: 34px 18px;
       text-align: center;
+      border-bottom: 1px solid var(--border);
     }
 
     .hero-inner {
@@ -139,15 +152,16 @@
 
     .hero-tag {
       display: inline-block;
-      background: rgba(217, 119, 6, 0.22);
-      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light);
       font-size: 0.72rem;
       font-weight: 600;
       padding: 4px 12px;
       border-radius: 99px;
       margin-bottom: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.9px;
     }
 
     .hero h1 {
@@ -155,32 +169,35 @@
       font-size: clamp(1.65rem, 4vw, 2.5rem);
       margin-bottom: 8px;
       line-height: 1.2;
+      color: #ffffff;
     }
 
     .hero p {
-      color: #cbd5e1;
+      color: var(--muted);
       font-size: 0.92rem;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
     }
 
     .hero-cta {
       display: inline-block;
-      background: var(--accent);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
       text-decoration: none;
       font-size: 0.88rem;
-      font-weight: 600;
-      padding: 10px 22px;
+      font-weight: 700;
+      padding: 10px 24px;
       border-radius: 8px;
-      transition: opacity 0.2s;
+      box-shadow: 0 6px 20px rgba(245, 158, 11, 0.28);
+      transition: transform 0.2s, opacity 0.2s;
     }
 
     .hero-cta:hover {
-      opacity: 0.92;
+      transform: translateY(-1px);
+      opacity: 0.95;
     }
 
     .trust-strip {
-      background: #fff;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
       padding: 10px 16px;
     }
@@ -194,13 +211,17 @@
       flex-wrap: wrap;
       font-size: 0.78rem;
       font-weight: 600;
-      color: #334155;
+      color: #e2e8f0;
     }
 
     .trust-item {
       display: flex;
       align-items: center;
       gap: 5px;
+    }
+
+    .trust-item span {
+      color: var(--gold-light);
     }
 
     .container {
@@ -221,6 +242,7 @@
     .section-top h2 {
       font-size: 1.25rem;
       font-weight: 700;
+      color: #ffffff;
     }
 
     .categories {
@@ -253,13 +275,15 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
+      transition: all 0.2s;
     }
 
     .cat-btn.active,
     .cat-btn:hover {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
+      font-weight: 700;
+      border-color: var(--gold);
     }
 
     .books-grid {
@@ -282,16 +306,17 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
     }
 
     .book-card:hover {
       transform: translateY(-3px);
-      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.07);
+      border-color: rgba(245, 158, 11, 0.55);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
     }
 
     .cover-wrap {
-      background: #f1f5f9;
+      background: #090d16;
       height: 185px;
       display: flex;
       align-items: center;
@@ -299,6 +324,7 @@
       padding: 14px;
       position: relative;
       cursor: pointer;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.12);
     }
 
     @media (min-width: 640px) {
@@ -313,14 +339,14 @@
       max-width: 100%;
       object-fit: contain;
       border-radius: 4px;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.16);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.55);
     }
 
     .badge-discount {
       position: absolute;
       top: 8px;
       left: 8px;
-      background: #dc2626;
+      background: linear-gradient(135deg, #dc2626, #991b1b);
       color: #fff;
       font-size: 0.68rem;
       font-weight: 700;
@@ -332,8 +358,9 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(15, 23, 42, 0.82);
-      color: #fff;
+      background: rgba(11, 15, 25, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: var(--gold-light);
       font-size: 0.65rem;
       font-weight: 600;
       padding: 2px 7px;
@@ -370,8 +397,9 @@
 
     .book-condition {
       font-size: 0.66rem;
-      background: #dcfce7;
+      background: rgba(52, 211, 153, 0.14);
       color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.25);
       font-weight: 600;
       padding: 1px 6px;
       border-radius: 4px;
@@ -380,6 +408,7 @@
     .book-title {
       font-size: 0.92rem;
       font-weight: 600;
+      color: #ffffff;
       margin-bottom: 2px;
       cursor: pointer;
       display: -webkit-box;
@@ -389,7 +418,7 @@
     }
 
     .book-title:hover {
-      color: var(--accent);
+      color: var(--gold-light);
     }
 
     .book-author {
@@ -407,8 +436,9 @@
     }
 
     .price {
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 700;
+      color: var(--gold-light);
     }
 
     .mrp {
@@ -424,24 +454,25 @@
 
     .add-btn {
       flex: 1;
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
       border: none;
       padding: 9px 8px;
       border-radius: 7px;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: opacity 0.2s;
     }
 
     .add-btn:hover {
-      background: #334155;
+      opacity: 0.92;
     }
 
     .share-icon-btn {
-      background: #f1f5f9;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
-      color: var(--text);
+      color: var(--gold-light);
       padding: 0 10px;
       border-radius: 7px;
       font-size: 0.82rem;
@@ -450,7 +481,7 @@
 
     .request-box {
       margin-top: 40px;
-      background: #fff;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 20px;
@@ -479,18 +510,24 @@
       padding: 10px 12px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
       font-size: 0.88rem;
       outline: none;
     }
 
+    .request-form input:focus {
+      border-color: var(--gold);
+    }
+
     .request-form button {
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
       border: none;
       padding: 10px 16px;
       border-radius: 8px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
@@ -499,7 +536,8 @@
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.5);
+      background: rgba(4, 7, 15, 0.75);
+      backdrop-filter: blur(3px);
       z-index: 200;
     }
 
@@ -515,11 +553,12 @@
       max-width: 410px;
       height: 100%;
       background: var(--surface);
+      border-left: 1px solid var(--border);
       z-index: 201;
       display: flex;
       flex-direction: column;
       transition: right 0.3s ease;
-      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.15);
+      box-shadow: -6px 0 28px rgba(0, 0, 0, 0.55);
     }
 
     .cart-drawer.open {
@@ -532,6 +571,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      color: var(--gold-light);
     }
 
     .close-btn {
@@ -544,7 +584,7 @@
     }
 
     .delivery-bar-wrap {
-      background: #f8fafc;
+      background: var(--bg);
       padding: 10px 18px;
       border-bottom: 1px solid var(--border);
       font-size: 0.8rem;
@@ -559,14 +599,14 @@
     .progress-track {
       width: 100%;
       height: 6px;
-      background: #e2e8f0;
+      background: var(--surface-alt);
       border-radius: 99px;
       overflow: hidden;
     }
 
     .progress-fill {
       height: 100%;
-      background: var(--green);
+      background: linear-gradient(90deg, var(--gold-dark), var(--gold-light));
       width: 0%;
       transition: width 0.3s ease;
     }
@@ -599,11 +639,12 @@
     .cart-item-title {
       font-size: 0.86rem;
       font-weight: 600;
+      color: #ffffff;
     }
 
     .cart-item-price {
       font-size: 0.8rem;
-      color: var(--muted);
+      color: var(--gold-light);
     }
 
     .qty-controls {
@@ -617,7 +658,8 @@
       width: 24px;
       height: 24px;
       border: 1px solid var(--border);
-      background: #f8fafc;
+      background: var(--surface-alt);
+      color: var(--text);
       border-radius: 4px;
       cursor: pointer;
       font-weight: 600;
@@ -626,7 +668,7 @@
     .drawer-footer {
       padding: 14px 18px;
       border-top: 1px solid var(--border);
-      background: #f8fafc;
+      background: var(--bg);
     }
 
     .customer-fields {
@@ -643,8 +685,14 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       font-size: 0.84rem;
-      background: #fff;
+      background: var(--surface);
+      color: var(--text);
       outline: none;
+    }
+
+    .customer-fields input:focus,
+    .customer-fields select:focus {
+      border-color: var(--gold);
     }
 
     .summary-row {
@@ -652,11 +700,13 @@
       justify-content: space-between;
       font-size: 0.84rem;
       margin-bottom: 4px;
+      color: var(--muted);
     }
 
     .summary-total {
-      font-size: 1.02rem;
+      font-size: 1.05rem;
       font-weight: 700;
+      color: var(--gold-light);
       border-top: 1px solid var(--border);
       padding-top: 6px;
       margin-top: 4px;
@@ -665,13 +715,13 @@
     .checkout-btn {
       width: 100%;
       margin-top: 10px;
-      background: var(--primary);
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
       border: none;
       padding: 12px;
       border-radius: 8px;
       font-size: 0.92rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -690,7 +740,9 @@
     }
 
     .modal-card {
-      background: #fff;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid rgba(245, 158, 11, 0.35);
       width: 100%;
       max-width: 440px;
       border-radius: 14px;
@@ -698,15 +750,16 @@
       position: relative;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
     }
 
     .modal-close {
       position: absolute;
       top: 12px;
       right: 14px;
-      background: #f1f5f9;
-      border: none;
+      background: var(--surface-alt);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
       width: 30px;
       height: 30px;
       border-radius: 50%;
@@ -725,22 +778,23 @@
       height: 145px;
       object-fit: cover;
       border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.45);
     }
 
     .qv-desc {
       font-size: 0.86rem;
-      color: #475569;
+      color: #cbd5e1;
       margin-bottom: 16px;
-      background: #f8fafc;
+      background: var(--bg);
+      border: 1px solid var(--border);
       padding: 12px;
       border-radius: 8px;
     }
 
     .upi-box {
       text-align: center;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
+      background: var(--bg);
+      border: 1px dashed rgba(245, 158, 11, 0.45);
       border-radius: 10px;
       padding: 16px;
       margin: 12px 0;
@@ -752,16 +806,16 @@
       margin: 8px auto;
       display: block;
       border-radius: 8px;
-      background: #fff;
+      background: #ffffff;
       padding: 6px;
-      border: 1px solid var(--border);
     }
 
     .upi-id-pill {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #fff;
+      background: var(--surface);
+      color: var(--gold-light);
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 99px;
@@ -771,25 +825,26 @@
     }
 
     .copy-mini-btn {
-      background: var(--primary);
-      color: #fff;
+      background: var(--gold);
+      color: #0b0f19;
       border: none;
       padding: 3px 8px;
       border-radius: 99px;
       font-size: 0.72rem;
+      font-weight: 700;
       cursor: pointer;
     }
 
     .upi-app-btn {
       display: block;
       width: 100%;
-      background: #4f46e5;
-      color: #fff;
+      background: linear-gradient(135deg, var(--gold-light), var(--gold-dark));
+      color: #0b0f19;
       text-decoration: none;
       text-align: center;
       padding: 11px;
       border-radius: 8px;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9rem;
       margin-bottom: 8px;
     }
@@ -825,7 +880,7 @@
       border-radius: 50%;
       text-decoration: none;
       font-weight: 600;
-      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.4);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -856,11 +911,13 @@
       bottom: 80px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
-      color: #fff;
+      background: var(--surface-alt);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
       padding: 9px 16px;
       border-radius: 99px;
       font-size: 0.82rem;
+      font-weight: 600;
       z-index: 300;
       opacity: 0;
       pointer-events: none;
@@ -872,8 +929,9 @@
     }
 
     footer {
-      background: var(--primary);
-      color: #94a3b8;
+      background: #070a12;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
       text-align: center;
       padding: 28px 16px;
       margin-top: 48px;
@@ -910,9 +968,9 @@
 
   <div class="trust-strip">
     <div class="trust-inner">
-      <div class="trust-item">&#10003; Crisp Quality Print</div>
-      <div class="trust-item">&#10003; Safe Bubble Packaging</div>
-      <div class="trust-item">&#10003; Pan-India Shipping</div>
+      <div class="trust-item"><span>&#10003;</span> Crisp Quality Print</div>
+      <div class="trust-item"><span>&#10003;</span> Safe Bubble Packaging</div>
+      <div class="trust-item"><span>&#10003;</span> Pan-India Shipping</div>
     </div>
   </div>
 
@@ -933,7 +991,7 @@
 
     <div class="request-box">
       <div>
-        <h3 style="font-size: 1.05rem; margin-bottom: 2px;">Koi specific book dhoondh rahe hain?</h3>
+        <h3 style="font-size: 1.05rem; margin-bottom: 2px; color: var(--gold-light);">Koi specific book dhoondh rahe hain?</h3>
         <p style="font-size: 0.84rem; color: var(--muted);">Book ka naam likhein, hum WhatsApp par availability aur best price bata denge.</p>
       </div>
       <div class="request-form">
@@ -1003,13 +1061,13 @@
   <div class="modal" id="checkoutModal">
     <div class="modal-card">
       <button class="modal-close" onclick="closeAllModals()">&times;</button>
-      <h3 style="font-size: 1.2rem; margin-bottom: 4px;">Complete Your Order</h3>
+      <h3 style="font-size: 1.2rem; margin-bottom: 4px; color: var(--gold-light);">Complete Your Order</h3>
       <p style="font-size: 0.84rem; color: var(--muted);" id="checkoutSubtext"></p>
 
       <div id="upiSection" class="upi-box">
         <div style="font-size: 0.82rem; font-weight: 600; color: var(--text);">Scan QR with any UPI App</div>
         <img id="upiQrImg" src="" alt="UPI QR Code" />
-        <div style="font-size: 1.1rem; font-weight: 700; color: var(--green);">Amount: ₹<span id="modalTotalAmt">0</span></div>
+        <div style="font-size: 1.15rem; font-weight: 700; color: var(--gold-light);">Amount: ₹<span id="modalTotalAmt">0</span></div>
         <div class="upi-id-pill">
           <span>parvez.mubashshir@ptyes</span>
           <button class="copy-mini-btn" onclick="copyUpiId()">Copy</button>
@@ -1076,7 +1134,7 @@
         mrp: 550,
         condition: "Brand New",
         stock: "Bestseller",
-        color: "#991b1b",
+        color: "#7f1d1d",
         img: "https://covers.openlibrary.org/b/isbn/9780671027032-L.jpg",
         desc: "Timeless principles on human psychology, leadership, and winning people over without friction."
       },
@@ -1089,7 +1147,7 @@
         mrp: 599,
         condition: "Brand New",
         stock: "In Stock",
-        color: "#0f172a",
+        color: "#1e293b",
         img: "https://covers.openlibrary.org/b/isbn/9780735211292-L.jpg",
         desc: "Tiny changes, remarkable results. A proven framework for building good habits and breaking bad ones."
       },
@@ -1128,7 +1186,7 @@
         mrp: 399,
         condition: "Brand New",
         stock: "In Stock",
-        color: "#b45309",
+        color: "#92400e",
         img: "https://covers.openlibrary.org/b/isbn/9780062315007-L.jpg",
         desc: "An inspiring story about following your dreams and listening to your heart."
       }
@@ -1136,316 +1194,4 @@
 
     function makeCover(title, author, color) {
       const safeTitle = title.length > 26 ? title.slice(0, 24) + "..." : title;
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="290" viewBox="0 0 200 290">
-        <rect width="200" height="290" rx="8" fill="${color}"/>
-        <rect x="14" y="0" width="6" height="290" fill="rgba(0,0,0,0.28)"/>
-        <rect x="28" y="24" width="144" height="242" rx="4" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
-        <text x="106" y="130" fill="#ffffff" font-family="Georgia, serif" font-size="14" font-weight="bold" text-anchor="middle">${safeTitle}</text>
-        <text x="106" y="158" fill="rgba(255,255,255,0.8)" font-family="Arial, sans-serif" font-size="10" text-anchor="middle">${author}</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-    }
-
-    let currentCategory = "All";
-    let cart = JSON.parse(localStorage.getItem("booknest_cart") || "[]");
-
-    function saveCart() {
-      localStorage.setItem("booknest_cart", JSON.stringify(cart));
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.innerText = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
-    }
-
-    function setCategory(cat, btn) {
-      currentCategory = cat;
-      document.querySelectorAll(".cat-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      renderBooks();
-    }
-
-    function renderBooks() {
-      const query = document.getElementById("searchInput").value.toLowerCase();
-      const grid = document.getElementById("booksGrid");
-      grid.innerHTML = "";
-
-      const filtered = books.filter(b => {
-        const matchesCat = currentCategory === "All" || b.category === currentCategory;
-        const matchesQuery =
-          b.title.toLowerCase().includes(query) ||
-          b.author.toLowerCase().includes(query) ||
-          b.category.toLowerCase().includes(query);
-        return matchesCat && matchesQuery;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = "<p style='color:#64748b; grid-column: 1/-1;'>Is search se koi book nahi mili. Neeche 'Ask on WA' se book request karein!</p>";
-        return;
-      }
-
-      filtered.forEach(book => {
-        const discount = Math.round(((book.mrp - book.price) / book.mrp) * 100);
-        const fallback = makeCover(book.title, book.author, book.color);
-        const coverSrc = book.img ? book.img : fallback;
-
-        grid.innerHTML += `
-          <div class="book-card">
-            <div class="cover-wrap" onclick="openQuickView(${book.id})">
-              <span class="badge-discount">${discount}% OFF</span>
-              <span class="badge-stock">${book.stock}</span>
-              <img src="${coverSrc}" alt="${book.title}" onerror="this.onerror=null;this.src='${fallback}'" />
-            </div>
-            <div class="book-info">
-              <div class="book-meta-row">
-                <span class="book-cat">${book.category}</span>
-                <span class="book-condition">${book.condition}</span>
-              </div>
-              <div class="book-title" onclick="openQuickView(${book.id})">${book.title}</div>
-              <div class="book-author">${book.author}</div>
-              <div class="price-row">
-                <span class="price">₹${book.price}</span>
-                <span class="mrp">₹${book.mrp}</span>
-              </div>
-              <div class="card-actions">
-                <button class="add-btn" onclick="addToCart(${book.id})">Add to Cart</button>
-                <button class="share-icon-btn" title="Copy Direct Book Link" onclick="shareBook(${book.id})">&#128279;</button>
-              </div>
-            </div>
-          </div>
-        `;
-      });
-    }
-
-    function openQuickView(id) {
-      const book = books.find(b => b.id === id);
-      if (!book) return;
-      const fallback = makeCover(book.title, book.author, book.color);
-      const coverSrc = book.img ? book.img : fallback;
-
-      document.getElementById("qvContent").innerHTML = `
-        <div class="qv-top">
-          <img src="${coverSrc}" alt="${book.title}" onerror="this.onerror=null;this.src='${fallback}'" />
-          <div>
-            <span class="book-condition">${book.condition} &bull; ${book.stock}</span>
-            <h3 style="font-size: 1.15rem; margin: 6px 0 2px;">${book.title}</h3>
-            <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 8px;">${book.author}</p>
-            <div class="price-row" style="margin-bottom: 0;">
-              <span class="price" style="font-size: 1.3rem;">₹${book.price}</span>
-              <span class="mrp">₹${book.mrp}</span>
-            </div>
-          </div>
-        </div>
-        <div class="qv-desc">${book.desc}</div>
-        <div style="display: flex; gap: 8px;">
-          <button class="add-btn" style="padding: 12px;" onclick="closeAllModals(); addToCart(${book.id});">Add to Cart</button>
-          <button class="share-icon-btn" style="padding: 0 14px;" onclick="shareBook(${book.id})">Share Link</button>
-        </div>
-      `;
-
-      document.getElementById("overlay").classList.add("open");
-      document.getElementById("quickViewModal").classList.add("open");
-    }
-
-    function shareBook(id) {
-      const shareUrl = `${window.location.origin}${window.location.pathname}#book=${id}`;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(shareUrl);
-        showToast("Book link copied! Ab Instagram/WhatsApp par paste karein.");
-      } else {
-        prompt("Is link ko copy karein:", shareUrl);
-      }
-    }
-
-    function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        const book = books.find(b => b.id === id);
-        cart.push({ ...book, qty: 1 });
-      }
-      saveCart();
-      updateCartUI();
-      toggleCart(true);
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) {
-        cart = cart.filter(i => i.id !== id);
-      }
-      saveCart();
-      updateCartUI();
-    }
-
-    function updateCartUI() {
-      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
-      document.getElementById("cart-count").innerText = totalItems;
-
-      const list = document.getElementById("cartItems");
-      if (cart.length === 0) {
-        list.innerHTML = "<p style='color:#64748b; text-align:center; margin-top:40px;'>Aapka cart abhi khaali hai.</p>";
-      } else {
-        list.innerHTML = cart.map(item => {
-          const fallback = makeCover(item.title, item.author, item.color);
-          const coverSrc = item.img ? item.img : fallback;
-          return `
-            <div class="cart-item">
-              <img src="${coverSrc}" alt="${item.title}" onerror="this.onerror=null;this.src='${fallback}'" />
-              <div class="cart-item-info">
-                <div class="cart-item-title">${item.title}</div>
-                <div class="cart-item-price">₹${item.price} each</div>
-                <div class="qty-controls">
-                  <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
-                  <span>${item.qty}</span>
-                  <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal > 0 && subtotal < 499 ? 40 : 0;
-      const total = subtotal + delivery;
-
-      document.getElementById("subtotal").innerText = subtotal;
-      document.getElementById("deliveryText").innerText = delivery === 0 ? "FREE" : "₹40";
-      document.getElementById("totalPrice").innerText = total;
-
-      const msgEl = document.getElementById("freeDeliveryMsg");
-      const fillEl = document.getElementById("freeDeliveryFill");
-      if (subtotal >= 499) {
-        msgEl.innerHTML = "&#127881; Badhai ho! Aapko <strong>FREE Delivery</strong> mil gayi hai!";
-        fillEl.style.width = "100%";
-      } else {
-        const diff = 499 - subtotal;
-        const pct = Math.min(100, Math.round((subtotal / 499) * 100));
-        msgEl.innerHTML = `FREE Delivery ke liye <strong>₹${diff}</strong> ki aur book add karein`;
-        fillEl.style.width = pct + "%";
-      }
-    }
-
-    function toggleCart(open) {
-      closeAllModals();
-      if (open) {
-        document.getElementById("overlay").classList.add("open");
-        document.getElementById("cartDrawer").classList.add("open");
-      }
-    }
-
-    function closeAllModals() {
-      document.getElementById("overlay").classList.remove("open");
-      document.getElementById("cartDrawer").classList.remove("open");
-      document.getElementById("quickViewModal").classList.remove("open");
-      document.getElementById("checkoutModal").classList.remove("open");
-    }
-
-    function proceedCheckout() {
-      if (cart.length === 0) {
-        alert("Pehle kam se kam ek book cart mein add karein!");
-        return;
-      }
-
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const payMode = document.getElementById("payMode").value;
-
-      if (!name || !phone || !address) {
-        alert("Kripya apna Naam, Mobile Number aur Poora Address bharein.");
-        return;
-      }
-
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal < 499 ? 40 : 0;
-      const total = subtotal + delivery;
-
-      closeAllModals();
-      document.getElementById("overlay").classList.add("open");
-      document.getElementById("checkoutModal").classList.add("open");
-
-      const upiSection = document.getElementById("upiSection");
-      const upiDeepLink = document.getElementById("upiDeepLink");
-
-      if (payMode === "Prepaid UPI") {
-        upiSection.style.display = "block";
-        upiDeepLink.style.display = "block";
-        document.getElementById("checkoutSubtext").innerText = "Neeche QR scan karein ya UPI app se payment karke WhatsApp par order confirm karein.";
-        document.getElementById("modalTotalAmt").innerText = total;
-
-        const upiUrl = `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(STORE_NAME)}&am=${total}&cu=INR`;
-        document.getElementById("upiDeepLink").href = upiUrl;
-        document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUrl)}`;
-      } else {
-        upiSection.style.display = "none";
-        upiDeepLink.style.display = "none";
-        document.getElementById("checkoutSubtext").innerText = `Cash on Delivery (Total: ₹${total}). Order confirm karne ke liye neeche button dabayein.`;
-      }
-    }
-
-    function copyUpiId() {
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(UPI_ID);
-        showToast("UPI ID copied: " + UPI_ID);
-      }
-    }
-
-    function sendFinalWhatsAppOrder() {
-      const name = document.getElementById("custName").value.trim();
-      const phone = document.getElementById("custPhone").value.trim();
-      const address = document.getElementById("custAddress").value.trim();
-      const payMode = document.getElementById("payMode").value;
-
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const delivery = subtotal < 499 ? 40 : 0;
-      const total = subtotal + delivery;
-
-      let message = `*NEW ORDER - ${STORE_NAME.toUpperCase()}*\n\n`;
-      message += `*Customer:* ${name}\n`;
-      message += `*Phone:* ${phone}\n`;
-      message += `*Address:* ${address}\n`;
-      message += `*Payment Mode:* ${payMode}\n\n`;
-      message += `*Books Ordered:*\n`;
-      cart.forEach((item, index) => {
-        message += `${index + 1}. ${item.title} (x${item.qty}) — ₹${item.price * item.qty}\n`;
-      });
-      message += `\n*Subtotal:* ₹${subtotal}\n`;
-      message += `*Delivery:* ${delivery === 0 ? "FREE" : "₹" + delivery}\n`;
-      message += `*Total Amount:* ₹${total}`;
-
-      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.location.href = url;
-    }
-
-    function requestBookWA() {
-      const bookName = document.getElementById("reqBookInput").value.trim();
-      if (!bookName) {
-        alert("Pehle book ka naam likhein!");
-        return;
-      }
-      const msg = `Hello ${STORE_NAME}! Mujhe ye book chahiye: *${bookName}*. Kya ye available hai?`;
-      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
-    }
-
-    function checkDirectBookHash() {
-      const hash = window.location.hash;
-      if (hash.startsWith("#book=")) {
-        const id = parseInt(hash.replace("#book=", ""), 10);
-        if (id) openQuickView(id);
-      }
-    }
-
-    renderBooks();
-    updateCartUI();
-    checkDirectBookHash();
-  </script>
-
-</body>
-</html>
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="290" viewBox="
