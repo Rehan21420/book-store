@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookNest – Sacred Editions & Fine Stationery</title>
-  <meta name="description" content="Handpicked editions of the Holy Quran, Color-Coded Tajweed Quran, and Hardbound editions delivered across India." />
-  <meta property="og:title" content="BookNest – Curated Works That Elevate Mind & Soul" />
-  <meta property="og:description" content="Hand-inspected editions delivered across India. Complimentary shipping above ₹499." />
+  <meta name="description" content="Handpicked editions of the Holy Quran, timeless self-mastery literature, and refined desk essentials delivered across India." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
@@ -175,16 +173,16 @@
 
     .filter-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
     .filter-btn {
-      padding: 10px 8px;
+      padding: 10px 12px;
       border-radius: 10px;
       border: 1px solid var(--gold-border);
       background: var(--bg-card);
       color: var(--text-main);
-      font-size: 12.5px;
+      font-size: 13px;
       font-weight: 500;
       cursor: pointer;
     }
@@ -219,7 +217,7 @@
       flex-direction: column;
     }
     .card-img {
-      height: 195px;
+      height: 190px;
       background: var(--bg-elevated);
       display: flex;
       align-items: center;
@@ -300,6 +298,46 @@
     .add-btn:active {
       background: var(--gold);
       color: #081911;
+    }
+
+    /* Owner / Founder Section */
+    .owner-section {
+      margin: 24px 16px 8px;
+      max-width: 720px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 22px 18px;
+      text-align: center;
+    }
+    .owner-photo {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      padding: 3px;
+      background: var(--bg-dark);
+      margin: 0 auto 12px;
+      display: block;
+    }
+    .owner-role {
+      color: var(--gold);
+      font-size: 11px;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .owner-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+    .owner-note {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      max-width: 460px;
+      margin: 0 auto 14px;
     }
 
     .floating-wa {
@@ -429,7 +467,7 @@
     }
 
     footer {
-      margin-top: 32px;
+      margin-top: 28px;
       padding: 24px 18px;
       background: #05110b;
       border-top: 1px solid var(--gold-border);
@@ -469,13 +507,14 @@
   <section class="controls-section" id="collection">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search Tajweed Zipper Quran, Red Hardbound..." oninput="filterProducts()" />
+      <input type="text" id="searchInput" placeholder="Search Holy Quran, self-mastery, stationery..." oninput="filterProducts()" />
     </div>
 
     <div class="filter-grid">
-      <button class="filter-btn active" onclick="setCategory('all', this)">All Editions</button>
-      <button class="filter-btn" onclick="setCategory('zipper', this)">Zipper Tajweed</button>
-      <button class="filter-btn" onclick="setCategory('hardbound', this)">Hardbound</button>
+      <button class="filter-btn active" onclick="setCategory('all', this)">All Collection</button>
+      <button class="filter-btn" onclick="setCategory('quran', this)">Holy Quran</button>
+      <button class="filter-btn" onclick="setCategory('self-mastery', this)">Self-Mastery</button>
+      <button class="filter-btn" onclick="setCategory('stationery', this)">Fine Stationery</button>
     </div>
   </section>
 
@@ -484,13 +523,26 @@
     <div class="product-grid" id="productGrid"></div>
   </section>
 
+  <!-- Owner / Founder Section (Yahan apni photo ka exact filename aur apna naam likhein) -->
+  <section class="owner-section">
+    <img src="owner.jpg" alt="Founder of BookNest" class="owner-photo" onerror="this.style.display='none'" />
+    <div class="owner-role">Founder & Curator • BookNest</div>
+    <h3 class="owner-name">Your Name Here</h3>
+    <p class="owner-note">
+      "Har Quran edition aur book ko dispatch karne se pehle main khud page quality aur binding inspect karta hoon, taaki aap tak sirf best edition hi pahunche."
+    </p>
+    <a href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20/%20Hello!%20Mujhe%20BookNest%20se%20book%20order%20karni%20hai." target="_blank" class="cta-btn" style="padding:10px 20px;font-size:13.5px;">
+      Connect Directly on WhatsApp
+    </a>
+  </section>
+
   <footer>
     <p><strong>BookNest India</strong></p>
     <p style="margin: 6px 0;">UPI & Prepaid Orders • Safe Bubble-Wrap Dispatch • Easy Damage Replacement</p>
     <p>WhatsApp Support: +91 92298 67063</p>
   </footer>
 
-  <a class="floating-wa" href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20/%20Hello%20BookNest!%20Mujhe%20Quran%20editions%20ke%20baare%20me%20jaankari%20chahiye." target="_blank" aria-label="Chat on WhatsApp">
+  <a class="floating-wa" href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20/%20Hello%20BookNest!%20Mujhe%20books%20ke%20baare%20me%20jaankari%20chahiye." target="_blank" aria-label="Chat on WhatsApp">
     <svg width="28" height="28" viewBox="0 0 32 32" fill="#ffffff">
       <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.58 18.37c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99 0-1.9 1-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.39.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.08 1.89.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.1.16.1.93-.22 1.83z"/>
     </svg>
@@ -531,28 +583,51 @@
   <script>
     const WHATSAPP_NUMBER = "919229867063";
 
+    // Yahan aapki dono nayi Quran editions + baaki books hain (apni purani books ke exact names/photos yahan add kar dein)
     const products = [
       {
         id: 1,
         name: "Gold Embossed Zipper Tajweed Quran",
-        category: "zipper",
+        category: "quran",
         badge: "Bestseller",
         meta: "15-Line Color Tajweed • Zipper Cover",
         price: 1099,
         coverImg: "quran-zipper-cover.jpg",
         insideImg: "quran-zipper-inside.jpg",
-        desc: "Luxury metallic gold embossed zipper cover with 15-line color-coded Tajweed script (Ghunna, Idghaam, Qalqala guide at the bottom). Protects pages from dust and travel wear."
+        desc: "Luxury metallic gold embossed zipper cover with 15-line color-coded Tajweed script (Ghunna, Idghaam, Qalqala guide at the bottom)."
       },
       {
         id: 2,
         name: "Red Hardbound Holy Quran (Farid Exports)",
-        category: "hardbound",
+        category: "quran",
         badge: "Classic Edition",
         meta: "15-Line Bold Script • Gold Foiling",
         price: 1200,
         coverImg: "quran-red-cover.jpg",
         insideImg: "quran-red-inside.jpg",
-        desc: "Durable red hardbound cover with gold Arabic calligraphy and crisp 15-line Indo-Pak bold black font framed in a soothing green border."
+        desc: "Durable red hardbound cover with gold Arabic calligraphy and crisp 15-line Indo-Pak bold black font framed in a green border."
+      },
+      {
+        id: 3,
+        name: "Atomic Habits – Hardcover Edition",
+        category: "self-mastery",
+        badge: "Self-Mastery",
+        meta: "320 Pages • Matte Finish",
+        price: 399,
+        coverImg: "atomic-habits.jpg",
+        insideImg: "atomic-habits.jpg",
+        desc: "Practical framework for building good habits, breaking bad ones, and mastering tiny daily improvements."
+      },
+      {
+        id: 4,
+        name: "Refined Brass Bookmark & Desk Set",
+        category: "stationery",
+        badge: "Stationery",
+        meta: "Hand-Inspected • Gift Ready",
+        price: 299,
+        coverImg: "stationery.jpg",
+        insideImg: "stationery.jpg",
+        desc: "Elegant desk essentials and engraved bookmarks designed to protect delicate pages without creasing."
       }
     ];
 
