@@ -710,17 +710,70 @@
       color: var(--text-secondary);
     }
     .faq-item.open .faq-a {
-      max-height: 180px;
+      max-height: 200px;
       padding-bottom: 15px;
     }
 
-    /* UPI Payment Box & Buttons */
-    .upi-box {
+    /* Checkout Form & UPI QR Section Inside Bag */
+    .checkout-box {
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-top: 10px;
+    }
+    .checkout-box-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--teal-dark);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .mini-input {
+      width: 100%;
+      padding: 9px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 12.5px;
+      margin-bottom: 8px;
+      outline: none;
+    }
+    .mini-input:focus { border-color: var(--mint-accent); }
+    .mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .qr-payment-card {
       background: var(--bg-mint);
       border: 1px solid #C5DDD4;
-      border-radius: 12px;
-      padding: 10px 12px;
+      border-radius: 14px;
+      padding: 12px;
       margin-top: 10px;
+      text-align: center;
+    }
+    .qr-img {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 2px solid var(--bg-white);
+      background: var(--bg-white);
+      margin: 6px auto;
+      display: block;
+      box-shadow: 0 4px 12px rgba(15, 76, 66, 0.08);
+    }
+    .upi-box {
+      background: var(--bg-white);
+      border: 1px solid #C5DDD4;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-top: 8px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -732,31 +785,19 @@
       color: var(--teal-dark);
       font-family: monospace;
       font-weight: 700;
-      font-size: 12.5px;
+      font-size: 12px;
       word-break: break-all;
     }
     .copy-btn {
-      background: var(--bg-white);
+      background: var(--bg-mint);
       border: 1px solid var(--teal-dark);
       color: var(--teal-dark);
-      padding: 5px 11px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: 7px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-    }
-    .upi-pay-btn {
-      width: 100%;
-      background: var(--teal-dark);
-      color: #FFFFFF;
-      border: none;
-      padding: 13px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      margin-top: 10px;
-      cursor: pointer;
     }
     .whatsapp-checkout {
       width: 100%;
@@ -766,9 +807,10 @@
       padding: 13px;
       border-radius: 12px;
       font-weight: 700;
-      font-size: 14.5px;
-      margin-top: 8px;
+      font-size: 14px;
+      margin-top: 10px;
       cursor: pointer;
+      box-shadow: 0 4px 14px rgba(37, 211, 102, 0.25);
     }
 
     /* Floating WhatsApp */
@@ -803,8 +845,8 @@
       position: fixed;
       top: 0;
       right: -100%;
-      width: 88%;
-      max-width: 380px;
+      width: 90%;
+      max-width: 400px;
       height: 100%;
       background: var(--bg-white);
       border-left: 1px solid var(--border-soft);
@@ -812,40 +854,40 @@
       transition: 0.3s ease;
       display: flex;
       flex-direction: column;
-      padding: 18px;
+      padding: 16px;
+      overflow-y: auto;
     }
     .drawer.open { right: 0; }
     .drawer-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 12px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border-soft);
       color: var(--teal-dark);
     }
     .shipping-bar {
       background: var(--bg-peach-soft);
-      padding: 9px 12px;
+      padding: 8px 10px;
       border-radius: 10px;
       font-size: 12px;
       font-weight: 600;
       color: var(--coral);
-      margin: 12px 0;
+      margin: 10px 0;
       text-align: center;
     }
     .cart-items {
-      flex: 1;
-      overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
     }
     .cart-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
       background: var(--bg-canvas);
-      padding: 11px;
+      padding: 10px;
       border-radius: 12px;
       border: 1px solid var(--border-soft);
     }
@@ -855,9 +897,9 @@
       gap: 8px;
     }
     .qty-controls button {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
+      width: 25px;
+      height: 25px;
+      border-radius: 7px;
       border: 1px solid var(--border-soft);
       background: var(--bg-white);
       color: var(--teal-dark);
@@ -871,8 +913,8 @@
       left: 50%;
       transform: translate(-50%, -50%);
       width: 92%;
-      max-width: 420px;
-      max-height: 90vh;
+      max-width: 430px;
+      max-height: 88vh;
       overflow-y: auto;
       background: var(--bg-white);
       border: 1px solid var(--border-soft);
@@ -885,13 +927,14 @@
     .modal.open { display: block; }
     .modal-preview-img {
       width: 100%;
-      max-height: 250px;
+      max-height: 240px;
       object-fit: cover;
       border-radius: 12px;
       border: 1px solid var(--border-soft);
       margin-bottom: 12px;
     }
 
+    /* Footer & Policy Links */
     footer {
       margin-top: 28px;
       padding: 30px 18px;
@@ -902,6 +945,22 @@
       color: var(--text-secondary);
     }
     footer strong { color: var(--teal-dark); }
+    .policy-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 14px 0 8px;
+    }
+    .policy-links button {
+      background: none;
+      border: none;
+      color: var(--teal-dark);
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+    }
   </style>
 </head>
 <body>
@@ -930,7 +989,7 @@
         <a href="#owner" onclick="closeDotsMenu()">👤 Owner & Founder</a>
         <a href="#reviews" onclick="closeDotsMenu()">💬 Reader Reviews</a>
         <a href="#faq" onclick="closeDotsMenu()">❓ FAQs & Shipping</a>
-        <a href="#payment-footer" onclick="closeDotsMenu()">💳 UPI Payment Details</a>
+        <a href="#payment-footer" onclick="closeDotsMenu()">💳 UPI & Store Policies</a>
       </nav>
     </div>
   </header>
@@ -1060,11 +1119,11 @@
     <div class="faq-list">
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">How do I place an order? <span>+</span></button>
-        <div class="faq-a">Tap <strong>+ Add</strong> on your chosen edition, open the <strong>Bag</strong> at the top right, and tap <strong>Confirm Order on WhatsApp</strong>. Your complete order summary goes directly to Mubashshir.</div>
+        <div class="faq-a">Tap <strong>+ Add</strong> on your chosen edition, open the <strong>Bag</strong> at the top right, fill in your delivery address, scan the UPI QR code (or copy the UPI ID), and tap <strong>Confirm Order on WhatsApp</strong>.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">How do I pay via UPI? <span>+</span></button>
-        <div class="faq-a">You can pay directly via Paytm, Google Pay, PhonePe, or any UPI app using the UPI ID <strong>parvez.mubashshir@ptyes</strong> (or tap the <strong>Pay Directly via UPI App</strong> button inside your Bag) and share the confirmation screenshot on WhatsApp.</div>
+        <button class="faq-q" onclick="toggleFaq(this)">How do I complete UPI payment? <span>+</span></button>
+        <div class="faq-a">Scan the QR code inside your Bag using Paytm, Google Pay, or PhonePe (or pay to <strong>parvez.mubashshir@ptyes</strong>). Enter the 12-digit UTR/Transaction ID in the checkout box and send your order on WhatsApp.</div>
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">How long does Pan-India delivery take? <span>+</span></button>
@@ -1072,12 +1131,12 @@
       </div>
       <div class="faq-item">
         <button class="faq-q" onclick="toggleFaq(this)">What if a book arrives damaged in transit? <span>+</span></button>
-        <div class="faq-a">Every book is carefully cushioned before dispatch. In the rare event of transit damage, share a short parcel-opening video on WhatsApp for a free replacement.</div>
+        <div class="faq-a">Every book is carefully cushioned before dispatch. In the rare event of transit damage, share a short parcel-opening video on WhatsApp within 48 hours of delivery for a free replacement.</div>
       </div>
     </div>
   </section>
 
-  <!-- Clean Footer with UPI Details -->
+  <!-- Clean Footer with UPI Details + 4 Mandatory KYC Policy Links -->
   <footer id="payment-footer">
     <p><strong>BookNest India</strong> • Founded & Curated by <strong>Mubashshir</strong></p>
     <p style="margin: 6px 0;">Complimentary Shipping Above ₹499 • Paytm, GPay, PhonePe & All UPI Apps Accepted</p>
@@ -1085,7 +1144,15 @@
       <span>UPI ID: <strong class="upi-id-text">parvez.mubashshir@ptyes</strong></span>
       <button class="copy-btn" onclick="copyUPI(this)">Copy UPI</button>
     </div>
-    <p style="margin-top:8px;">Direct WhatsApp Support: +91 92298 67063</p>
+
+    <!-- 4 Policy Buttons Required for Razorpay / Cashfree KYC -->
+    <div class="policy-links">
+      <button onclick="openPolicy('contact')">Contact Us</button>
+      <button onclick="openPolicy('privacy')">Privacy Policy</button>
+      <button onclick="openPolicy('terms')">Terms & Conditions</button>
+      <button onclick="openPolicy('refund')">Refund & Shipping Policy</button>
+    </div>
+    <p style="margin-top:6px;">Direct WhatsApp & Support: +91 92298 67063</p>
   </footer>
 
   <!-- Floating WhatsApp Button -->
@@ -1098,34 +1165,54 @@
   <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- Slide-out Bag Drawer -->
+  <!-- Slide-out Bag Drawer with Address Form + UPI QR Code -->
   <div class="drawer" id="bagDrawer">
     <div class="drawer-header">
-      <h3 style="font-family: 'Lora', serif;">Your Bag</h3>
+      <h3 style="font-family: 'Lora', serif;">Your Bag & Checkout</h3>
       <button onclick="closeAll()" style="background:none;border:none;color:var(--teal-dark);font-size:20px;cursor:pointer;">✕</button>
     </div>
+
     <div class="shipping-bar" id="shippingMsg">Add ₹499 more for Free Pan-India Shipping</div>
     <div class="cart-items" id="cartItems"></div>
-    <div style="padding-top:12px;border-top:1px solid var(--border-soft);margin-top:10px;">
+
+    <div style="padding-top:10px;border-top:1px solid var(--border-soft);">
       <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;">
-        <span>Total:</span>
+        <span>Total Payable:</span>
         <span style="color:var(--teal-dark);" id="cartTotal">₹0</span>
       </div>
 
-      <!-- Copyable UPI Box -->
-      <div class="upi-box">
-        <div>
-          <div style="font-size:10px;color:var(--text-secondary);">Pay via UPI (Mubashshir)</div>
-          <div class="upi-id-text">parvez.mubashshir@ptyes</div>
+      <!-- 1. Delivery Address Form -->
+      <div class="checkout-box">
+        <div class="checkout-box-title">1. Delivery Address Details</div>
+        <input type="text" id="custName" class="mini-input" placeholder="Full Name *" />
+        <input type="tel" id="custPhone" class="mini-input" placeholder="Mobile / WhatsApp Number *" />
+        <input type="text" id="custAddress" class="mini-input" placeholder="House No., Street, Area, Landmark *" />
+        <div class="mini-row">
+          <input type="text" id="custCity" class="mini-input" placeholder="City & State *" />
+          <input type="text" id="custPincode" class="mini-input" placeholder="6-Digit Pincode *" maxlength="6" />
         </div>
-        <button class="copy-btn" onclick="copyUPI(this)">Copy ID</button>
       </div>
 
-      <!-- Direct Mobile UPI App Button -->
-      <button class="upi-pay-btn" onclick="payViaUPI()">Pay Directly via UPI App</button>
+      <!-- 2. Scan UPI QR or Copy ID -->
+      <div class="qr-payment-card">
+        <div class="checkout-box-title" style="margin-bottom:4px;">2. Scan QR or Pay via UPI</div>
+        <!-- GitHub par apna QR code 'qr.jpg' naam se upload karein -->
+        <img src="qr.jpg" alt="Scan UPI QR Code" class="qr-img" onerror="this.style.display='none'" />
+        <div class="upi-box">
+          <div>
+            <div style="font-size:10px;color:var(--text-secondary);">UPI ID (Mubashshir)</div>
+            <div class="upi-id-text">parvez.mubashshir@ptyes</div>
+          </div>
+          <button class="copy-btn" onclick="copyUPI(this)">Copy ID</button>
+        </div>
+        <input type="text" id="custUtr" class="mini-input" style="margin-top:8px;margin-bottom:0;" placeholder="Enter 12-digit UTR / Ref No. (Optional)" />
+      </div>
 
-      <!-- WhatsApp Confirmation Button -->
-      <button class="whatsapp-checkout" onclick="checkoutWhatsApp()">Confirm Order on WhatsApp →</button>
+      <!-- Future Razorpay Button Paste Area -->
+      <div id="razorpay-button-slot" style="margin-top:8px;"></div>
+
+      <!-- WhatsApp Order Slip Button -->
+      <button class="whatsapp-checkout" onclick="checkoutWhatsApp()">Send Order & Address on WhatsApp →</button>
     </div>
   </div>
 
@@ -1142,6 +1229,15 @@
       <span id="modalPrice" style="color:var(--teal-dark);font-size:18px;font-weight:700;"></span>
       <button class="cta-btn" style="padding:10px 18px;font-size:13px;" id="modalAddBtn">Add to Bag</button>
     </div>
+  </div>
+
+  <!-- Store Policy Modal (For Razorpay / Cashfree KYC) -->
+  <div class="modal" id="policyModal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid var(--border-soft);padding-bottom:8px;">
+      <h3 id="policyTitle" style="font-family:'Lora',serif;font-size:19px;color:var(--teal-dark);"></h3>
+      <button onclick="closeAll()" style="background:none;border:none;color:var(--teal-dark);font-size:18px;cursor:pointer;">✕</button>
+    </div>
+    <div id="policyBody" style="font-size:13px;color:var(--text-secondary);line-height:1.6;"></div>
   </div>
 
   <script>
@@ -1167,7 +1263,6 @@
       }
     }
 
-    // Jab test poora ho jaye toh price: 10 ki jagah 1099 aur 1200 likh dein
     const products = [
       {
         id: 1,
@@ -1175,7 +1270,7 @@
         category: "quran",
         badge: "Bestseller",
         meta: "15-Line Color Tajweed • Zipper Cover",
-        price: 10,
+        price: 1099,
         coverImg: "quran-zipper-cover.jpg",
         insideImg: "quran-zipper-inside.jpg",
         desc: "Metallic gold embossed zipper cover featuring a crisp 15-line color-coded Tajweed script with pronunciation rules legend at the footer. Protects pages from dust and travel wear."
@@ -1186,7 +1281,7 @@
         category: "quran",
         badge: "Classic Edition",
         meta: "15-Line Bold Script • Gold Foiling",
-        price: 10,
+        price: 1200,
         coverImg: "quran-red-cover.jpg",
         insideImg: "quran-red-inside.jpg",
         desc: "Durable crimson hardbound cover with gold calligraphy and an easy-to-read 15-line bold black script framed inside a calm green border."
@@ -1214,6 +1309,25 @@
         desc: "Minimalist engraved brass bookmarks with woven tassel—crafted to mark pages gracefully without creasing delicate paper."
       }
     ];
+
+    const policiesData = {
+      contact: {
+        title: "Contact Us",
+        body: "<p><strong>Store Name:</strong> BookNest India</p><p><strong>Proprietor / Founder:</strong> Mubashshir</p><p><strong>Phone & WhatsApp:</strong> +91 92298 67063</p><p><strong>UPI ID:</strong> parvez.mubashshir@ptyes</p><p><strong>Support Hours:</strong> Monday – Saturday, 10:00 AM to 7:00 PM IST</p>"
+      },
+      privacy: {
+        title: "Privacy Policy",
+        body: "<p>BookNest India respects your privacy. Customer details collected during checkout—including Name, Phone Number, Shipping Address, and Pincode—are used strictly for order confirmation, courier dispatch, and delivery tracking.</p><p style='margin-top:8px;'>We never sell, rent, or share your personal contact information with third-party marketers.</p>"
+      },
+      terms: {
+        title: "Terms & Conditions",
+        body: "<p>All editions listed on BookNest India are hand-inspected before dispatch. Prices are listed in Indian Rupees (INR). Orders are processed once payment confirmation is received via UPI or payment gateway.</p><p style='margin-top:8px;'>BookNest reserves the right to update edition availability and pricing without prior notice.</p>"
+      },
+      refund: {
+        title: "Refund & Shipping Policy",
+        body: "<p><strong>Shipping:</strong> Orders are dispatched within 24–48 hours via tracked courier partners across India. Standard delivery takes 4–6 business days. Free shipping applies on orders of ₹499 and above.</p><p style='margin-top:8px;'><strong>Replacement & Refunds:</strong> If a book arrives damaged during transit, please share a parcel-opening video on WhatsApp (+91 92298 67063) within 48 hours of delivery for a free replacement or full refund within 5–7 business days.</p>"
+      }
+    };
 
     const defaultReviews = [
       {
@@ -1269,7 +1383,6 @@
       renderReviews();
     }
 
-    // 3-Dot Menu Controls
     function toggleDotsMenu(e) {
       e.stopPropagation();
       document.getElementById("dotsMenu").classList.toggle("open");
@@ -1283,12 +1396,10 @@
       if (!e.target.closest(".header-actions")) closeDotsMenu();
     });
 
-    // FAQ Toggle
     function toggleFaq(btn) {
       btn.parentElement.classList.toggle("open");
     }
 
-    // Products & Cart Logic
     let currentCategory = "all";
     let cart = [];
 
@@ -1380,19 +1491,19 @@
 
       const container = document.getElementById("cartItems");
       if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center;color:var(--text-secondary);margin-top:30px;">Your bag is empty.</p>`;
+        container.innerHTML = `<p style="text-align:center;color:var(--text-secondary);padding:16px 0;">Your bag is empty.</p>`;
         return;
       }
 
       container.innerHTML = cart.map(item => `
         <div class="cart-item">
           <div>
-            <div style="font-size:13.5px;font-weight:600;">${item.name}</div>
+            <div style="font-size:13px;font-weight:600;">${item.name}</div>
             <div style="font-size:12px;color:var(--teal-dark);font-weight:600;">₹${item.price} × ${item.qty}</div>
           </div>
           <div class="qty-controls">
             <button onclick="changeQty(${item.id}, -1)">-</button>
-            <span style="font-weight:600;">${item.qty}</span>
+            <span style="font-weight:600;font-size:13px;">${item.qty}</span>
             <button onclick="changeQty(${item.id}, 1)">+</button>
           </div>
         </div>
@@ -1424,9 +1535,18 @@
       document.getElementById("overlay").classList.add("open");
     }
 
+    function openPolicy(key) {
+      const data = policiesData[key];
+      document.getElementById("policyTitle").innerText = data.title;
+      document.getElementById("policyBody").innerHTML = data.body;
+      document.getElementById("policyModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
     function closeAll() {
       document.getElementById("bagDrawer").classList.remove("open");
       document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("policyModal").classList.remove("open");
       document.getElementById("overlay").classList.remove("open");
       closeDotsMenu();
     }
@@ -1438,21 +1558,31 @@
       setTimeout(() => btn.innerText = oldText, 2000);
     }
 
-    function payViaUPI() {
-      if (cart.length === 0) return alert("Please add an edition to your Bag first.");
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Mubashshir - BookNest")}&am=${total}&cu=INR&tn=${encodeURIComponent("BookNest Order")}`;
-      window.location.href = upiUrl;
-    }
-
     function checkoutWhatsApp() {
       if (cart.length === 0) return alert("Please add an edition to your Bag first.");
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const city = document.getElementById("custCity").value.trim();
+      const pincode = document.getElementById("custPincode").value.trim();
+      const utr = document.getElementById("custUtr").value.trim();
+
+      if (!name || !phone || !address || !city || !pincode) {
+        return alert("Please fill in your Name, Phone Number, Full Address, City/State, and Pincode before confirming.");
+      }
+
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      let msg = "Hello Mubashshir! I would like to place the following order from BookNest:\n\n";
+      let msg = "Hello Mubashshir! I would like to place an order on BookNest:\n\n";
+      msg += "*ORDER ITEMS:*\n";
       cart.forEach((item, i) => {
         msg += `${i + 1}. ${item.name} (Qty: ${item.qty}) - ₹${item.price * item.qty}\n`;
       });
-      msg += `\n*Total Amount:* ₹${total}\n*Shipping:* ${total >= 499 ? "FREE" : "Standard"}\n*UPI ID:* ${UPI_ID}\n\nPlease confirm availability and share delivery details.`;
+      msg += `\n*Total Amount:* ₹${total} (${total >= 499 ? "FREE Shipping" : "Standard Shipping"})\n`;
+      msg += `*UPI ID Paid To:* ${UPI_ID}\n`;
+      if (utr) msg += `*UPI Ref / UTR No.:* ${utr}\n`;
+      msg += `\n*DELIVERY ADDRESS:*\nName: ${name}\nPhone: ${phone}\nAddress: ${address}\nCity/State: ${city}\nPincode: ${pincode}\n\nPlease confirm dispatch & tracking details.`;
+
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
