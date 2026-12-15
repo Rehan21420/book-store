@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookNest – Sacred Editions & Timeless Literature | Curated by Mubashshir</title>
-  <meta name="description" content="Founded by Mubashshir — Handpicked editions of the Holy Quran, Color-Coded Tajweed Quran, and timeless self-mastery literature delivered across India." />
-  <meta property="og:title" content="BookNest – Sacred Editions & Fine Literature" />
-  <meta property="og:description" content="Hand-inspected editions by Mubashshir. Complimentary Pan-India shipping above ₹499." />
+  <meta name="description" content="Founded by Mubashshir — Handpicked editions of the Holy Quran, Color-Coded Tajweed editions, and timeless self-mastery literature delivered across India." />
+  <meta property="og:title" content="BookNest – Curated Editions & Fine Literature" />
+  <meta property="og:description" content="Hand-inspected editions curated by Mubashshir. Complimentary Pan-India shipping above ₹499." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
@@ -34,7 +34,7 @@
       padding-bottom: 92px;
     }
 
-    /* Royal Top Ribbon */
+    /* Top Announcement Ribbon */
     .top-bar {
       background: #020906;
       color: var(--gold-light);
@@ -45,7 +45,7 @@
       border-bottom: 1px solid var(--gold-border);
     }
 
-    /* Sticky Lavish Header with 3-Dot Menu */
+    /* Sticky Header with Bag & 3-Dot Menu */
     header {
       position: sticky;
       top: 0;
@@ -128,7 +128,7 @@
       color: #04100a;
     }
 
-    /* 3-Dot Dropdown Menu */
+    /* 3-Dot Navigation Dropdown */
     .dots-menu {
       position: absolute;
       top: 48px;
@@ -163,7 +163,7 @@
       color: var(--gold-light);
     }
 
-    /* Lavish Framed Hero */
+    /* Classical Framed Hero */
     .hero {
       margin: 16px auto 0;
       width: calc(100% - 28px);
@@ -201,10 +201,16 @@
     }
     .ornament {
       color: var(--gold);
-      font-size: 13px;
-      letter-spacing: 6px;
+      font-size: 14px;
+      letter-spacing: 5px;
       margin: 10px 0 14px;
-      opacity: 0.9;
+      opacity: 0.92;
+    }
+    .arabic-accent {
+      font-size: 18px;
+      letter-spacing: 0;
+      color: var(--gold-light);
+      padding: 0 6px;
     }
     .hero p {
       color: var(--text-muted);
@@ -449,7 +455,7 @@
       color: #04100a;
     }
 
-    /* Lavish Framed Box (Used for About & Owner Sections) */
+    /* Lavish Framed Box (About & Owner Sections) */
     .royal-box {
       background: linear-gradient(180deg, var(--bg-card) 0%, #061710 100%);
       border: 1px solid var(--gold-border);
@@ -661,7 +667,7 @@
       padding-bottom: 14px;
     }
 
-    /* UPI / Paytm Box */
+    /* UPI Payment Box & Button */
     .upi-box {
       background: rgba(4, 16, 10, 0.9);
       border: 1px solid var(--gold-border);
@@ -690,6 +696,30 @@
       font-weight: 600;
       cursor: pointer;
       white-space: nowrap;
+    }
+    .upi-pay-btn {
+      width: 100%;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+      color: #04100a;
+      border: 1px solid var(--gold-light);
+      padding: 12px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+    .whatsapp-checkout {
+      width: 100%;
+      background: #25D366;
+      color: #04180c;
+      border: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 14.5px;
+      margin-top: 8px;
+      cursor: pointer;
     }
 
     /* Floating WhatsApp */
@@ -781,18 +811,6 @@
       color: var(--gold);
       cursor: pointer;
     }
-    .whatsapp-checkout {
-      width: 100%;
-      background: #25D366;
-      color: #04180c;
-      border: none;
-      padding: 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 15px;
-      margin-top: 12px;
-      cursor: pointer;
-    }
 
     .modal {
       position: fixed;
@@ -856,22 +874,22 @@
         <a href="#collection" onclick="closeDotsMenu()">📖 Curated Collection</a>
         <a href="#about" onclick="closeDotsMenu()">🏛 About BookNest</a>
         <a href="#owner" onclick="closeDotsMenu()">👤 Owner & Founder</a>
-        <a href="#reviews" onclick="closeDotsMenu()">💬 Reader Comments</a>
+        <a href="#reviews" onclick="closeDotsMenu()">💬 Reader Reviews</a>
         <a href="#faq" onclick="closeDotsMenu()">❓ FAQs & Shipping</a>
-        <a href="#payment-footer" onclick="closeDotsMenu()">💳 Paytm / UPI Details</a>
+        <a href="#payment-footer" onclick="closeDotsMenu()">💳 UPI Payment Details</a>
       </nav>
     </div>
   </header>
 
-  <!-- Lavish Hero -->
+  <!-- Classical Hero -->
   <section class="hero">
     <div class="pill-tag">Sacred Editions & Fine Literature</div>
     <h1>Curated Works That <span>Elevate</span> Mind & Soul</h1>
-    <div class="ornament">✦ ─── ❖ ─── ✦</div>
+    <div class="ornament">✦ ── <span class="arabic-accent">اقْرَأْ</span> ── ✦</div>
     <p>Handpicked editions of the Holy Quran, timeless self-mastery literature, and refined desk essentials—personally inspected and dispatched across India.</p>
     <div class="hero-actions">
       <a href="#collection" class="cta-btn">Explore Collection ↓</a>
-      <a href="#owner" class="outline-btn">Meet the Owner</a>
+      <a href="#owner" class="outline-btn">Meet the Founder</a>
     </div>
   </section>
 
@@ -886,7 +904,7 @@
   <section class="controls-section" id="collection">
     <div class="search-box">
       <span class="search-icon">🔍</span>
-      <input type="text" id="searchInput" placeholder="Search Tajweed Quran, Hardbound, Self-Mastery..." oninput="filterProducts()" />
+      <input type="text" id="searchInput" placeholder="Search Tajweed editions, Hardbound, Self-Mastery..." oninput="filterProducts()" />
     </div>
 
     <div class="filter-grid">
@@ -913,16 +931,16 @@
       <h2 class="section-title" style="margin-bottom:6px;">About BookNest</h2>
       <div class="ornament">✦ ─── ✦</div>
       <p class="owner-story">
-        BookNest ek boutique online bookstore hai jahan har kitaab ko uski print clarity, paper thickness, aur binding durability ke liye chuna jata hai. Chahe woh daily tilawat ke liye Color-Coded Tajweed Quran ho ya gift dene ke liye Hardbound edition, hum har parcel ko poore ehtiram aur hifazat ke saath bhejte hain.
+        BookNest is a boutique online bookstore dedicated to fine print clarity, archival paper quality, and enduring binding. Whether you are selecting a color-coded Tajweed edition for daily study or a timeless hardbound volume as a thoughtful gift, every parcel is inspected and packed with utmost care.
       </p>
       <div class="about-pillars">
         <div class="pillar">
-          <h4>📖 Crisp Print & Binding</h4>
-          <p>Sirf trusted publishers (jaise Farid Exports) ke verified editions hi list kiye jate hain.</p>
+          <h4>📖 Verified Craftsmanship</h4>
+          <p>Only authentic editions from trusted houses like Farid Exports make it to our shelves.</p>
         </div>
         <div class="pillar">
-          <h4>🛡 Multi-Layer Packaging</h4>
-          <p>Corners aur cover ko damage se bachane ke liye protective bubble-wrap packing.</p>
+          <h4>🛡 Protective Packaging</h4>
+          <p>Multi-layer bubble-wrap cushioning keeps corners and gold foil pristine in transit.</p>
         </div>
       </div>
     </div>
@@ -940,12 +958,12 @@
       <h3 class="owner-name">Mubashshir</h3>
       <div class="ornament" style="margin:4px 0 12px;">❖ ─── ❖</div>
       <p class="owner-story">
-        "Assalamu Alaikum & Welcome to BookNest. Main Mubashshir—har order ko pack karne se pehle main khud ek-ek page aur binding check karta hoon, taaki jab parcel aapke ghar pahunche toh aapko wahi quality mile jiski aapne umeed ki thi."
+        "Welcome to BookNest. I am Mubashshir—before any book leaves our desk, I personally inspect its print clarity, page finish, and binding so that every edition you receive feels worthy of your personal library."
       </p>
       <div class="signature">— Mubashshir</div>
       <div class="hero-actions">
-        <a href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20Mubashshir%20bhai!%20Mujhe%20BookNest%20se%20book%20order%20karni%20hai." target="_blank" class="cta-btn">
-          Chat with Mubashshir
+        <a href="https://wa.me/919229867063?text=Hello%20Mubashshir!%20I%20would%20like%20to%20place%20an%20order%20from%20BookNest." target="_blank" class="cta-btn">
+          Message Mubashshir on WhatsApp
         </a>
       </div>
     </div>
@@ -954,26 +972,26 @@
   <!-- Reader Comments & Reviews Section -->
   <section class="section-wrap" id="reviews">
     <div class="section-header">
-      <h2 class="section-title">Reader Comments & Reviews</h2>
-      <div class="section-subtitle">Words from readers across India</div>
+      <h2 class="section-title">Reader Reviews & Comments</h2>
+      <div class="section-subtitle">Notes from readers across India</div>
     </div>
 
     <div class="reviews-list" id="reviewsList"></div>
 
     <!-- Add a Comment Form -->
     <form class="comment-form" onsubmit="addComment(event)">
-      <h4>Share Your Experience / Comment</h4>
+      <h4>Leave a Review or Comment</h4>
       <div class="form-row">
         <input type="text" id="revName" class="form-input" placeholder="Your Name" required />
         <input type="text" id="revCity" class="form-input" placeholder="City (e.g. Delhi, Patna)" required />
       </div>
       <div style="margin-bottom:10px;">
         <select id="revRating" class="form-select">
-          <option value="★★★★★">★★★★★ (5/5 – Excellent Quality)</option>
+          <option value="★★★★★">★★★★★ (5/5 – Exceptional Quality)</option>
           <option value="★★★★☆">★★★★☆ (4/5 – Very Good)</option>
         </select>
       </div>
-      <textarea id="revText" class="form-textarea" placeholder="Write your comment about BookNest editions or service..." required></textarea>
+      <textarea id="revText" class="form-textarea" placeholder="Share your thoughts on our editions, packaging, or service..." required></textarea>
       <button type="submit" class="cta-btn" style="width:100%;">Post Comment</button>
     </form>
   </section>
@@ -982,42 +1000,42 @@
   <section class="section-wrap" id="faq">
     <div class="section-header">
       <h2 class="section-title">Frequently Asked Questions</h2>
-      <div class="section-subtitle">Orders, shipping & payment details</div>
+      <div class="section-subtitle">Orders, shipping & UPI payment guide</div>
     </div>
 
     <div class="faq-list">
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Order kaise place karein? <span>+</span></button>
-        <div class="faq-a">Apni pasandida book ko <strong>+ Add</strong> karke upar <strong>Bag</strong> button dabayein, aur neeche <strong>Order on WhatsApp</strong> par click karein. Aapka order direct Mubashshir ke WhatsApp par chala jayega.</div>
+        <button class="faq-q" onclick="toggleFaq(this)">How do I place an order? <span>+</span></button>
+        <div class="faq-a">Tap <strong>+ Add</strong> on your chosen edition, open the <strong>Bag</strong> at the top right, and tap <strong>Order on WhatsApp</strong>. Your complete order summary goes directly to Mubashshir.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Payment kaise kar sakte hain? <span>+</span></button>
-        <div class="faq-a">Aap Paytm, PhonePe, Google Pay ya kisi bhi UPI app se <strong>parvez.mubashshir@ptyes</strong> par payment karke WhatsApp par screenshot bhej sakte hain.</div>
+        <button class="faq-q" onclick="toggleFaq(this)">How do I pay via UPI? <span>+</span></button>
+        <div class="faq-a">You can pay directly via Paytm, Google Pay, PhonePe, or any UPI app using the UPI ID <strong>parvez.mubashshir@ptyes</strong> (or tap the <strong>Pay via UPI App</strong> button inside your Bag) and share the confirmation screenshot on WhatsApp.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Delivery kitne din me hoti hai? <span>+</span></button>
-        <div class="faq-a">Order confirm hone ke 24 ghante ke andar bubble-wrap packing ke saath dispatch kar diya jata hai, aur आमतौर par 4 se 6 dino me poore India me delivery ho jati hai.</div>
+        <button class="faq-q" onclick="toggleFaq(this)">How long does Pan-India delivery take? <span>+</span></button>
+        <div class="faq-a">Orders are hand-inspected and dispatched within 24 hours in protective bubble-wrap packaging. Delivery typically takes 4–6 business days across India.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-q" onclick="toggleFaq(this)">Agar transit me book damage ho jaye toh? <span>+</span></button>
-        <div class="faq-a">Har edition ko hand-inspect karke bheja jata hai. Phir bhi agar courier me koi damage hota hai, toh parcel opening video bhejne par free replacement diya jata hai.</div>
+        <button class="faq-q" onclick="toggleFaq(this)">What if a book arrives damaged in transit? <span>+</span></button>
+        <div class="faq-a">Every book is carefully cushioned before dispatch. In the rare event of transit damage, share a short parcel-opening video on WhatsApp for a free replacement.</div>
       </div>
     </div>
   </section>
 
-  <!-- Classic Footer -->
+  <!-- Classic Footer with UPI Details -->
   <footer id="payment-footer">
     <p><strong>BookNest India</strong> • Founded & Curated by <strong>Mubashshir</strong></p>
-    <p style="margin: 6px 0;">Complimentary Shipping Above ₹499 • Safe Bubble-Wrap Dispatch</p>
-    <div class="upi-box" style="max-width:350px;margin:12px auto;">
-      <span>Paytm / UPI: <strong class="upi-id-text">parvez.mubashshir@ptyes</strong></span>
-      <button class="copy-btn" onclick="copyUPI(this)">Copy ID</button>
+    <p style="margin: 6px 0;">Complimentary Shipping Above ₹499 • Paytm, GPay, PhonePe & All UPI Apps Accepted</p>
+    <div class="upi-box" style="max-width:360px;margin:12px auto;">
+      <span>UPI ID: <strong class="upi-id-text">parvez.mubashshir@ptyes</strong></span>
+      <button class="copy-btn" onclick="copyUPI(this)">Copy UPI</button>
     </div>
-    <p style="margin-top:8px;">Direct WhatsApp: +91 92298 67063</p>
+    <p style="margin-top:8px;">Direct WhatsApp Support: +91 92298 67063</p>
   </footer>
 
   <!-- Floating WhatsApp Button -->
-  <a class="floating-wa" href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20Mubashshir!%20Mujhe%20BookNest%20ke%20editions%20ke%20baare%20me%20jaankari%20chahiye." target="_blank" aria-label="Chat on WhatsApp">
+  <a class="floating-wa" href="https://wa.me/919229867063?text=Hello%20Mubashshir!%20I%20would%20like%20to%20enquire%20about%20the%20editions%20on%20BookNest." target="_blank" aria-label="Chat on WhatsApp">
     <svg width="28" height="28" viewBox="0 0 32 32" fill="#ffffff">
       <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.58 18.37c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99 0-1.9 1-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.39.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.08 1.89.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.1.16.1.93-.22 1.83z"/>
     </svg>
@@ -1026,7 +1044,7 @@
   <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- Slide-out Bag Drawer -->
+  <!-- Slide-out Bag Drawer with Direct UPI Pay + WhatsApp Order -->
   <div class="drawer" id="bagDrawer">
     <div class="drawer-header">
       <h3 style="font-family: 'Playfair Display', serif;">Your Bag</h3>
@@ -1039,14 +1057,21 @@
         <span>Total:</span>
         <span style="color:var(--gold);" id="cartTotal">₹0</span>
       </div>
+
+      <!-- Copyable UPI Box -->
       <div class="upi-box">
         <div>
-          <div style="font-size:10px;color:var(--text-muted);">Paytm / UPI ID (Mubashshir)</div>
+          <div style="font-size:10px;color:var(--text-muted);">Pay via UPI (Mubashshir)</div>
           <div class="upi-id-text">parvez.mubashshir@ptyes</div>
         </div>
-        <button class="copy-btn" onclick="copyUPI(this)">Copy</button>
+        <button class="copy-btn" onclick="copyUPI(this)">Copy ID</button>
       </div>
-      <button class="whatsapp-checkout" onclick="checkoutWhatsApp()">Order on WhatsApp →</button>
+
+      <!-- Direct Mobile UPI App Button -->
+      <button class="upi-pay-btn" onclick="payViaUPI()">Pay Directly via UPI App</button>
+
+      <!-- WhatsApp Confirmation Button -->
+      <button class="whatsapp-checkout" onclick="checkoutWhatsApp()">Confirm Order on WhatsApp →</button>
     </div>
   </div>
 
@@ -1069,7 +1094,7 @@
     const WHATSAPP_NUMBER = "919229867063";
     const UPI_ID = "parvez.mubashshir@ptyes";
 
-    // AGAR GITHUB PAR AAPKI PHOTO KISI AUR NAAM SE HAI TOH YAHAN EXACT NAAM LIKHEIN
+    // Agar GitHub par aapki photo kisi aur naam se save hai toh yahan exact naam likhein
     const OWNER_PHOTO = "owner.jpg";
     const ownerPhotoFallbacks = [
       "owner.jpeg", "owner.png",
@@ -1099,7 +1124,7 @@
         price: 1099,
         coverImg: "quran-zipper-cover.jpg",
         insideImg: "quran-zipper-inside.jpg",
-        desc: "Luxury metallic gold embossed zipper cover with 15-line color-coded Tajweed script (Ghunna, Idghaam, Qalqala guide at the bottom). Protects pages from dust and travel wear."
+        desc: "Metallic gold embossed zipper cover featuring a crisp 15-line color-coded Tajweed script with pronunciation rules legend at the footer. Protects pages from dust and travel wear."
       },
       {
         id: 2,
@@ -1110,7 +1135,7 @@
         price: 1200,
         coverImg: "quran-red-cover.jpg",
         insideImg: "quran-red-inside.jpg",
-        desc: "Durable red hardbound cover with gold Arabic calligraphy and crisp 15-line Indo-Pak bold black font framed in a soothing green border."
+        desc: "Durable crimson hardbound cover with gold calligraphy and an easy-to-read 15-line bold black script framed inside a calm green border."
       },
       {
         id: 3,
@@ -1121,7 +1146,7 @@
         price: 399,
         coverImg: "atomic-habits.jpg",
         insideImg: "atomic-habits.jpg",
-        desc: "Practical framework for building good habits, breaking bad ones, and mastering tiny daily improvements."
+        desc: "A practical framework for building lasting habits, breaking unproductive routines, and mastering daily consistency."
       },
       {
         id: 4,
@@ -1132,29 +1157,28 @@
         price: 249,
         coverImg: "stationery.jpg",
         insideImg: "stationery.jpg",
-        desc: "Minimalist engraved brass bookmarks with tassel—crafted to protect delicate pages without creasing."
+        desc: "Minimalist engraved brass bookmarks with woven tassel—crafted to mark pages gracefully without creasing delicate paper."
       }
     ];
 
-    // Default Reader Reviews + LocalStorage Comments
     const defaultReviews = [
       {
         name: "Zaid Siddiqui",
         city: "Lucknow",
         rating: "★★★★★",
-        text: "Gold Zipper Tajweed Quran ki print quality aur color coding bahut hi saaf hai. Bubble wrap packing bilkul safe thi."
+        text: "The Gold Zipper Tajweed edition has remarkably crisp print and clear color coding. Arrived safely in thick bubble wrap."
       },
       {
         name: "Ayesha Khan",
         city: "Hyderabad",
         rating: "★★★★★",
-        text: "Red Hardbound edition apne parents ke liye mangwaya tha—font bold aur padhne me bahut aasan hai. JazakAllah Mubashshir bhai!"
+        text: "Ordered the Red Hardbound edition for my parents—the bold font is effortless to read and the binding feels built to last."
       },
       {
         name: "Farhan Ahmad",
         city: "Patna",
         rating: "★★★★★",
-        text: "WhatsApp par order karna bahut smooth tha aur parcel time par mil gaya. Packaging dekh kar lagta hai kaafi care se bheja gaya hai."
+        text: "Smooth ordering and quick dispatch from Mubashshir. The attention to packaging detail really sets BookNest apart."
       }
     ];
 
@@ -1360,14 +1384,21 @@
       setTimeout(() => btn.innerText = oldText, 2000);
     }
 
-    function checkoutWhatsApp() {
-      if (cart.length === 0) return alert("Pehle Bag me koi book add karein!");
+    function payViaUPI() {
+      if (cart.length === 0) return alert("Please add an edition to your Bag first.");
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      let msg = "Assalamu Alaikum Mubashshir! Mujhe BookNest se yeh order place karna hai:\n\n";
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent("Mubashshir - BookNest")}&am=${total}&cu=INR&tn=${encodeURIComponent("BookNest Order")}`;
+      window.location.href = upiUrl;
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Please add an edition to your Bag first.");
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      let msg = "Hello Mubashshir! I would like to place the following order from BookNest:\n\n";
       cart.forEach((item, i) => {
         msg += `${i + 1}. ${item.name} (Qty: ${item.qty}) - ₹${item.price * item.qty}\n`;
       });
-      msg += `\n*Total Amount:* ₹${total}\n*Shipping:* ${total >= 499 ? "FREE" : "Standard"}\n*Paytm / UPI ID:* ${UPI_ID}\n\nPlease confirm availability & share delivery details.`;
+      msg += `\n*Total Amount:* ₹${total}\n*Shipping:* ${total >= 499 ? "FREE" : "Standard"}\n*UPI ID:* ${UPI_ID}\n\nPlease confirm availability and share delivery details.`;
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
