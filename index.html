@@ -8,74 +8,82 @@
   <meta property="og:title" content="BookNest – Curated Editions & Fine Literature" />
   <meta property="og:description" content="Hand-inspected editions curated by Mubashshir. Complimentary Pan-India shipping above ₹499." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-obsidian: #04100a;
-      --bg-card: #091f15;
-      --bg-elevated: #0f2c1f;
-      --gold: #e2be53;
-      --gold-light: #f3d882;
-      --gold-dark: #b38922;
-      --gold-border: rgba(226, 190, 83, 0.34);
-      --gold-faint: rgba(226, 190, 83, 0.12);
-      --text-main: #f9f5eb;
-      --text-muted: #b6c7be;
+      --bg-canvas: #FAF9F6;
+      --bg-white: #FFFFFF;
+      --bg-mint: #EAF3EF;
+      --bg-peach-soft: #FDF1ED;
+      --teal-dark: #0F4C42;
+      --teal-mid: #1D6F61;
+      --mint-accent: #2A9D8F;
+      --coral: #E76F51;
+      --amber: #E9A825;
+      --text-primary: #132A26;
+      --text-secondary: #526863;
+      --border-soft: #DCE7E2;
+      --shadow-soft: 0 10px 30px rgba(15, 76, 66, 0.06);
+      --shadow-card: 0 6px 20px rgba(15, 76, 66, 0.05);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-obsidian);
-      background-image: radial-gradient(circle at 50% 0%, #0e2d1f 0%, var(--bg-obsidian) 65%);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       line-height: 1.6;
       padding-bottom: 92px;
     }
 
-    /* Top Announcement Ribbon */
+    /* Top Announcement Strip */
     .top-bar {
-      background: #020906;
-      color: var(--gold-light);
+      background: var(--teal-dark);
+      color: #F4FAF7;
       text-align: center;
-      font-size: 11.5px;
-      letter-spacing: 0.5px;
-      padding: 8px 12px;
-      border-bottom: 1px solid var(--gold-border);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.2px;
+      padding: 9px 12px;
+    }
+    .top-bar span {
+      color: #9CE0CE;
+      font-weight: 600;
     }
 
-    /* Sticky Header with Bag & 3-Dot Menu */
+    /* Sticky Clean Header */
     header {
       position: sticky;
       top: 0;
       z-index: 60;
-      background: rgba(4, 16, 10, 0.96);
-      backdrop-filter: blur(10px);
+      background: rgba(250, 249, 246, 0.92);
+      backdrop-filter: blur(12px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--gold-border);
+      padding: 13px 18px;
+      border-bottom: 1px solid var(--border-soft);
     }
     .brand-wrap {
       display: flex;
       flex-direction: column;
     }
     .logo {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Lora', serif;
       font-size: 24px;
       font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: 0.6px;
+      color: var(--teal-dark);
+      letter-spacing: -0.3px;
       line-height: 1.05;
     }
     .logo-sub {
-      font-size: 9px;
-      letter-spacing: 1.9px;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
       text-transform: uppercase;
-      color: var(--gold);
-      margin-top: 3px;
+      color: var(--mint-accent);
+      margin-top: 2px;
     }
     .header-actions {
       display: flex;
@@ -84,48 +92,52 @@
       position: relative;
     }
     .bag-btn {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #04100a;
-      border: 1px solid var(--gold-light);
-      padding: 8px 14px;
+      background: var(--teal-dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 9px 16px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 13.5px;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
       cursor: pointer;
-      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 4px 12px rgba(15, 76, 66, 0.18);
+      transition: 0.2s;
     }
+    .bag-btn:hover { background: var(--teal-mid); }
     .bag-count {
-      background: #04100a;
-      color: var(--gold);
+      background: var(--coral);
+      color: #FFFFFF;
       font-size: 11px;
-      width: 19px;
-      height: 19px;
+      font-weight: 700;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
     .dots-btn {
-      width: 38px;
-      height: 38px;
+      width: 39px;
+      height: 39px;
       border-radius: 50%;
-      border: 1px solid var(--gold-border);
-      background: var(--bg-card);
-      color: var(--gold);
-      font-size: 20px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--teal-dark);
+      font-size: 19px;
       font-weight: 700;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      box-shadow: 0 2px 8px rgba(15, 76, 66, 0.04);
       transition: 0.2s;
     }
     .dots-btn:hover, .dots-btn.active {
-      background: var(--gold);
-      color: #04100a;
+      background: var(--bg-mint);
+      border-color: var(--mint-accent);
     }
 
     /* 3-Dot Navigation Dropdown */
@@ -134,89 +146,88 @@
       top: 48px;
       right: 0;
       width: 230px;
-      background: var(--bg-card);
-      border: 1px solid var(--gold);
-      outline: 1px solid var(--gold-faint);
-      outline-offset: -5px;
-      border-radius: 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
       padding: 8px;
-      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      box-shadow: 0 16px 36px rgba(15, 76, 66, 0.14);
       display: none;
       flex-direction: column;
       z-index: 75;
     }
     .dots-menu.open { display: flex; }
     .dots-menu a {
-      color: var(--text-main);
+      color: var(--text-primary);
       text-decoration: none;
       font-size: 13.5px;
+      font-weight: 500;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: 10px;
       display: flex;
       align-items: center;
       gap: 10px;
-      border-bottom: 1px solid rgba(226, 190, 83, 0.1);
+      transition: 0.15s;
     }
-    .dots-menu a:last-child { border-bottom: none; }
     .dots-menu a:hover {
-      background: var(--bg-elevated);
-      color: var(--gold-light);
+      background: var(--bg-mint);
+      color: var(--teal-dark);
     }
 
-    /* Classical Framed Hero */
+    /* Agendrix-Style Soft Mint & White Hero */
     .hero {
       margin: 16px auto 0;
       width: calc(100% - 28px);
-      max-width: 700px;
-      padding: 34px 20px 30px;
+      max-width: 710px;
+      padding: 36px 22px 32px;
       text-align: center;
-      background: linear-gradient(180deg, #0c271b 0%, var(--bg-card) 100%);
-      border: 1px solid var(--gold-border);
-      outline: 1px solid var(--gold-faint);
-      outline-offset: -7px;
-      border-radius: 20px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      background: linear-gradient(160deg, var(--bg-mint) 0%, #F4F9F7 55%, var(--bg-peach-soft) 100%);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      box-shadow: var(--shadow-soft);
     }
     .pill-tag {
       display: inline-block;
-      border: 1px solid var(--gold-border);
-      background: rgba(226, 190, 83, 0.07);
-      color: var(--gold-light);
-      font-size: 10.5px;
-      letter-spacing: 1.7px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      color: var(--teal-dark);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      padding: 6px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(15, 76, 66, 0.04);
     }
     .hero h1 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Lora', serif;
       font-size: 32px;
       line-height: 1.22;
+      color: var(--teal-dark);
       margin-bottom: 10px;
     }
     .hero h1 span {
-      color: var(--gold);
+      color: var(--coral);
       font-style: italic;
     }
     .ornament {
-      color: var(--gold);
-      font-size: 14px;
-      letter-spacing: 5px;
-      margin: 10px 0 14px;
-      opacity: 0.92;
+      color: var(--mint-accent);
+      font-size: 13px;
+      letter-spacing: 4px;
+      margin: 8px 0 14px;
     }
     .arabic-accent {
       font-size: 18px;
       letter-spacing: 0;
-      color: var(--gold-light);
+      color: var(--teal-dark);
+      font-weight: 700;
       padding: 0 6px;
     }
     .hero p {
-      color: var(--text-muted);
-      font-size: 14px;
-      max-width: 450px;
-      margin: 0 auto 22px;
+      color: var(--text-secondary);
+      font-size: 14.5px;
+      max-width: 470px;
+      margin: 0 auto 24px;
     }
     .hero-actions {
       display: flex;
@@ -226,54 +237,68 @@
     }
     .cta-btn {
       display: inline-block;
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #04100a;
+      background: var(--teal-dark);
+      color: #FFFFFF;
       text-decoration: none;
       font-weight: 600;
       font-size: 14px;
       padding: 12px 24px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-light);
+      border-radius: 12px;
+      border: none;
       cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 76, 66, 0.16);
+      transition: 0.2s;
     }
+    .cta-btn:hover { background: var(--teal-mid); }
     .outline-btn {
       display: inline-block;
-      background: transparent;
-      color: var(--gold-light);
+      background: var(--bg-white);
+      color: var(--teal-dark);
       text-decoration: none;
-      font-weight: 500;
+      font-weight: 600;
       font-size: 14px;
-      padding: 11px 20px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
+      padding: 12px 20px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      transition: 0.2s;
     }
+    .outline-btn:hover { background: var(--bg-mint); }
 
     /* Trust Strip */
     .trust-strip {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      margin: 18px auto 0;
+      margin: 16px auto 0;
       width: calc(100% - 28px);
-      max-width: 700px;
+      max-width: 710px;
       padding: 14px 10px;
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
       text-align: center;
-      font-size: 11.5px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
     }
     .trust-item span {
-      display: block;
-      color: var(--gold);
-      font-size: 16px;
-      margin-bottom: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-mint);
+      color: var(--teal-dark);
+      font-size: 14px;
+      margin: 0 auto 4px;
     }
 
     /* Search & Category Controls */
     .controls-section {
       padding: 24px 14px 8px;
-      max-width: 728px;
+      max-width: 738px;
       margin: 0 auto;
     }
     .search-box {
@@ -282,21 +307,23 @@
     }
     .search-box input {
       width: 100%;
-      padding: 13px 16px 13px 42px;
-      border-radius: 12px;
-      border: 1px solid var(--gold-border);
-      background: var(--bg-card);
-      color: var(--text-main);
+      padding: 14px 16px 14px 44px;
+      border-radius: 14px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 14px;
       outline: none;
+      box-shadow: var(--shadow-card);
     }
-    .search-box input:focus { border-color: var(--gold); }
+    .search-box input:focus { border-color: var(--mint-accent); }
     .search-icon {
       position: absolute;
-      left: 14px;
+      left: 15px;
       top: 50%;
       transform: translateY(-50%);
-      color: var(--gold);
+      color: var(--mint-accent);
     }
 
     .filter-grid {
@@ -305,26 +332,28 @@
       gap: 10px;
     }
     .filter-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
-      background: var(--bg-card);
-      color: var(--text-main);
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--text-secondary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
-      font-weight: 500;
+      font-weight: 600;
       cursor: pointer;
+      transition: 0.2s;
     }
     .filter-btn.active {
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #04100a;
-      font-weight: 600;
-      border-color: var(--gold-light);
+      background: var(--teal-dark);
+      color: #FFFFFF;
+      border-color: var(--teal-dark);
+      box-shadow: 0 4px 12px rgba(15, 76, 66, 0.16);
     }
 
     /* Section Containers */
     .section-wrap {
       padding: 18px 14px;
-      max-width: 728px;
+      max-width: 738px;
       margin: 0 auto;
     }
     .section-header {
@@ -332,15 +361,14 @@
       margin-bottom: 18px;
     }
     .section-title {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Lora', serif;
       font-size: 26px;
-      color: var(--text-main);
+      color: var(--teal-dark);
     }
     .section-subtitle {
-      font-family: 'Cormorant Garamond', serif;
-      font-style: italic;
-      font-size: 17px;
-      color: var(--gold-light);
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
     /* Product Cards */
@@ -350,17 +378,19 @@
       gap: 14px;
     }
     .card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s;
     }
+    .card:hover { transform: translateY(-2px); }
     .card-img {
       height: 195px;
-      background: linear-gradient(145deg, #133526, #091d14);
+      background: var(--bg-mint);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -380,53 +410,58 @@
       justify-content: center;
       padding: 14px;
       text-align: center;
-      border: 1px dashed var(--gold-border);
+      border: 1.5px dashed #B9D3C9;
       margin: 12px;
-      border-radius: 10px;
+      border-radius: 12px;
       width: calc(100% - 24px);
       height: calc(100% - 24px);
+      background: var(--bg-white);
     }
     .badge {
       position: absolute;
-      top: 8px;
-      left: 8px;
-      background: rgba(4, 16, 10, 0.92);
-      color: var(--gold);
-      border: 1px solid var(--gold-border);
+      top: 10px;
+      left: 10px;
+      background: var(--coral);
+      color: #FFFFFF;
       font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 6px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
       z-index: 2;
+      box-shadow: 0 2px 6px rgba(231, 111, 81, 0.3);
     }
     .look-inside-pill {
       position: absolute;
-      bottom: 8px;
-      right: 8px;
-      background: rgba(4, 16, 10, 0.92);
-      color: var(--text-main);
-      border: 1px solid var(--gold-border);
-      font-size: 10px;
-      padding: 4px 8px;
-      border-radius: 6px;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--teal-dark);
+      border: 1px solid var(--border-soft);
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
       z-index: 2;
     }
     .card-body {
-      padding: 12px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
     .card-title {
-      font-family: 'Playfair Display', serif;
-      font-size: 14.5px;
-      line-height: 1.3;
+      font-family: 'Lora', serif;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text-primary);
       margin-bottom: 5px;
       cursor: pointer;
     }
     .card-meta {
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 10px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
     }
     .card-footer {
       margin-top: auto;
@@ -436,117 +471,121 @@
       gap: 6px;
     }
     .price {
-      color: var(--gold);
-      font-weight: 600;
-      font-size: 15px;
+      color: var(--teal-dark);
+      font-weight: 700;
+      font-size: 16px;
     }
     .add-btn {
-      background: transparent;
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 6px 11px;
-      border-radius: 8px;
+      background: var(--bg-mint);
+      border: 1px solid #C5DDD4;
+      color: var(--teal-dark);
+      padding: 7px 12px;
+      border-radius: 10px;
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      transition: 0.2s;
     }
-    .add-btn:active {
-      background: var(--gold);
-      color: #04100a;
+    .add-btn:hover, .add-btn:active {
+      background: var(--teal-dark);
+      color: #FFFFFF;
+      border-color: var(--teal-dark);
     }
 
-    /* Lavish Framed Box (About & Owner Sections) */
-    .royal-box {
-      background: linear-gradient(180deg, var(--bg-card) 0%, #061710 100%);
-      border: 1px solid var(--gold-border);
-      outline: 1px solid var(--gold-faint);
-      outline-offset: -6px;
-      border-radius: 18px;
-      padding: 26px 20px;
+    /* Aesthetic Framed Cards (About & Owner Sections) */
+    .aesthetic-box {
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 28px 20px;
       text-align: center;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-soft);
+    }
+    .aesthetic-box.mint-tint {
+      background: linear-gradient(180deg, var(--bg-white) 0%, var(--bg-mint) 100%);
     }
     .about-pillars {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 18px;
       text-align: left;
     }
     .pillar {
-      background: rgba(4, 16, 10, 0.65);
-      border: 1px solid var(--gold-faint);
-      padding: 12px;
-      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-soft);
+      padding: 14px;
+      border-radius: 14px;
     }
     .pillar h4 {
-      font-family: 'Playfair Display', serif;
-      color: var(--gold-light);
-      font-size: 14px;
+      font-family: 'Lora', serif;
+      color: var(--teal-dark);
+      font-size: 14.5px;
       margin-bottom: 4px;
     }
     .pillar p {
       font-size: 12px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
       line-height: 1.45;
     }
 
     /* Owner Spotlight Section */
     .owner-avatar-wrap {
-      width: 118px;
-      height: 118px;
+      width: 116px;
+      height: 116px;
       margin: 0 auto 14px;
       position: relative;
     }
     .owner-photo {
-      width: 118px;
-      height: 118px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2.5px solid var(--gold);
-      padding: 4px;
-      background: var(--bg-obsidian);
-      box-shadow: 0 0 24px rgba(226, 190, 83, 0.22);
+      border: 3px solid var(--teal-dark);
+      padding: 3px;
+      background: var(--bg-white);
+      box-shadow: 0 8px 22px rgba(15, 76, 66, 0.14);
     }
     .owner-monogram {
-      width: 118px;
-      height: 118px;
+      width: 116px;
+      height: 116px;
       border-radius: 50%;
-      border: 2.5px solid var(--gold);
-      background: radial-gradient(circle, #173f2d, #05140d);
-      color: var(--gold);
-      font-family: 'Playfair Display', serif;
-      font-size: 42px;
+      border: 3px solid var(--teal-dark);
+      background: var(--bg-mint);
+      color: var(--teal-dark);
+      font-family: 'Lora', serif;
+      font-size: 40px;
       font-weight: 700;
       display: none;
       align-items: center;
       justify-content: center;
     }
     .owner-role {
-      color: var(--gold);
+      color: var(--coral);
       font-size: 11px;
-      letter-spacing: 1.8px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
     .owner-name {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Lora', serif;
       font-size: 27px;
-      color: var(--text-main);
+      color: var(--teal-dark);
       margin-bottom: 8px;
     }
     .owner-story {
-      color: var(--text-muted);
-      font-size: 13.5px;
+      color: var(--text-secondary);
+      font-size: 14px;
       max-width: 500px;
       margin: 0 auto 14px;
     }
     .signature {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Lora', serif;
       font-style: italic;
-      font-size: 22px;
-      color: var(--gold-light);
-      margin-bottom: 16px;
+      font-size: 20px;
+      color: var(--teal-mid);
+      margin-bottom: 18px;
     }
 
     /* Reader Comments & Reviews */
@@ -557,10 +596,11 @@
       margin-bottom: 18px;
     }
     .review-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 14px;
-      padding: 15px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
     }
     .review-top {
       display: flex;
@@ -569,35 +609,38 @@
       margin-bottom: 6px;
     }
     .reviewer-name {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Lora', serif;
+      font-weight: 700;
       font-size: 15.5px;
-      color: var(--text-main);
+      color: var(--text-primary);
     }
     .reviewer-city {
-      font-size: 11px;
-      color: var(--gold);
+      font-size: 11.5px;
+      color: var(--mint-accent);
+      font-weight: 600;
     }
     .stars {
-      color: var(--gold);
-      font-size: 13px;
+      color: var(--amber);
+      font-size: 14px;
       letter-spacing: 1px;
     }
     .review-text {
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 13.5px;
+      color: var(--text-secondary);
     }
 
     .comment-form {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 16px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
       padding: 18px;
+      box-shadow: var(--shadow-card);
     }
     .comment-form h4 {
-      font-family: 'Playfair Display', serif;
+      font-family: 'Lora', serif;
       font-size: 18px;
       margin-bottom: 12px;
-      color: var(--gold-light);
+      color: var(--teal-dark);
     }
     .form-row {
       display: grid;
@@ -608,14 +651,15 @@
     .form-input, .form-textarea, .form-select {
       width: 100%;
       padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
-      background: var(--bg-obsidian);
-      color: var(--text-main);
-      font-family: 'Inter', sans-serif;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 13px;
       outline: none;
     }
+    .form-input:focus, .form-textarea:focus { border-color: var(--mint-accent); }
     .form-textarea {
       resize: vertical;
       min-height: 75px;
@@ -629,28 +673,31 @@
       gap: 10px;
     }
     .faq-item {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-border);
-      border-radius: 12px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
     }
     .faq-q {
       width: 100%;
       background: none;
       border: none;
-      color: var(--text-main);
-      padding: 14px 16px;
+      color: var(--text-primary);
+      padding: 15px 16px;
       text-align: left;
-      font-family: 'Playfair Display', serif;
-      font-size: 15.5px;
+      font-family: 'Lora', serif;
+      font-weight: 700;
+      font-size: 15px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       cursor: pointer;
     }
     .faq-q span {
-      color: var(--gold);
-      font-size: 18px;
+      color: var(--mint-accent);
+      font-size: 20px;
+      font-weight: 400;
       transition: transform 0.25s;
     }
     .faq-item.open .faq-q span { transform: rotate(45deg); }
@@ -659,19 +706,19 @@
       overflow: hidden;
       transition: max-height 0.3s ease;
       padding: 0 16px;
-      font-size: 13px;
-      color: var(--text-muted);
+      font-size: 13.5px;
+      color: var(--text-secondary);
     }
     .faq-item.open .faq-a {
       max-height: 180px;
-      padding-bottom: 14px;
+      padding-bottom: 15px;
     }
 
-    /* UPI Payment Box & Button */
+    /* UPI Payment Box & Buttons */
     .upi-box {
-      background: rgba(4, 16, 10, 0.9);
-      border: 1px solid var(--gold-border);
-      border-radius: 10px;
+      background: var(--bg-mint);
+      border: 1px solid #C5DDD4;
+      border-radius: 12px;
       padding: 10px 12px;
       margin-top: 10px;
       display: flex;
@@ -679,31 +726,33 @@
       align-items: center;
       gap: 8px;
       font-size: 12px;
+      color: var(--text-primary);
     }
     .upi-id-text {
-      color: var(--gold-light);
+      color: var(--teal-dark);
       font-family: monospace;
+      font-weight: 700;
       font-size: 12.5px;
       word-break: break-all;
     }
     .copy-btn {
-      background: rgba(226, 190, 83, 0.16);
-      border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 5px 10px;
-      border-radius: 6px;
+      background: var(--bg-white);
+      border: 1px solid var(--teal-dark);
+      color: var(--teal-dark);
+      padding: 5px 11px;
+      border-radius: 8px;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
     }
     .upi-pay-btn {
       width: 100%;
-      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #04100a;
-      border: 1px solid var(--gold-light);
-      padding: 12px;
-      border-radius: 11px;
+      background: var(--teal-dark);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 14px;
       margin-top: 10px;
@@ -712,10 +761,10 @@
     .whatsapp-checkout {
       width: 100%;
       background: #25D366;
-      color: #04180c;
+      color: #FFFFFF;
       border: none;
       padding: 13px;
-      border-radius: 11px;
+      border-radius: 12px;
       font-weight: 700;
       font-size: 14.5px;
       margin-top: 8px;
@@ -734,7 +783,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 20px rgba(37, 211, 102, 0.38);
       z-index: 80;
       text-decoration: none;
     }
@@ -743,7 +792,8 @@
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.82);
+      background: rgba(19, 42, 38, 0.55);
+      backdrop-filter: blur(3px);
       display: none;
       z-index: 90;
     }
@@ -756,8 +806,8 @@
       width: 88%;
       max-width: 380px;
       height: 100%;
-      background: var(--bg-card);
-      border-left: 1px solid var(--gold-border);
+      background: var(--bg-white);
+      border-left: 1px solid var(--border-soft);
       z-index: 100;
       transition: 0.3s ease;
       display: flex;
@@ -770,14 +820,16 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 12px;
-      border-bottom: 1px solid var(--gold-border);
+      border-bottom: 1px solid var(--border-soft);
+      color: var(--teal-dark);
     }
     .shipping-bar {
-      background: var(--bg-elevated);
-      padding: 8px 12px;
-      border-radius: 8px;
+      background: var(--bg-peach-soft);
+      padding: 9px 12px;
+      border-radius: 10px;
       font-size: 12px;
-      color: var(--gold);
+      font-weight: 600;
+      color: var(--coral);
       margin: 12px 0;
       text-align: center;
     }
@@ -792,10 +844,10 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg-obsidian);
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
+      background: var(--bg-canvas);
+      padding: 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
     }
     .qty-controls {
       display: flex;
@@ -803,12 +855,13 @@
       gap: 8px;
     }
     .qty-controls button {
-      width: 24px;
-      height: 24px;
-      border-radius: 6px;
-      border: 1px solid var(--gold-border);
-      background: var(--bg-card);
-      color: var(--gold);
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border-soft);
+      background: var(--bg-white);
+      color: var(--teal-dark);
+      font-weight: 700;
       cursor: pointer;
     }
 
@@ -821,39 +874,40 @@
       max-width: 420px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--bg-card);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 18px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 20px;
       z-index: 110;
       display: none;
+      box-shadow: 0 20px 44px rgba(15, 76, 66, 0.22);
     }
     .modal.open { display: block; }
     .modal-preview-img {
       width: 100%;
       max-height: 250px;
       object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
       margin-bottom: 12px;
     }
 
     footer {
       margin-top: 28px;
-      padding: 28px 18px;
-      background: #020906;
-      border-top: 1px solid var(--gold-border);
+      padding: 30px 18px;
+      background: var(--bg-white);
+      border-top: 1px solid var(--border-soft);
       text-align: center;
       font-size: 12.5px;
-      color: var(--text-muted);
+      color: var(--text-secondary);
     }
-    footer strong { color: var(--gold); }
+    footer strong { color: var(--teal-dark); }
   </style>
 </head>
 <body>
 
   <div class="top-bar">
-    Complimentary Pan-India Shipping Above ₹499 • Hand-Inspected by Mubashshir
+    Complimentary Pan-India Shipping Above ₹499 • <span>Hand-Inspected by Mubashshir</span>
   </div>
 
   <!-- Sticky Header with Bag + 3-Dot Menu -->
@@ -881,7 +935,7 @@
     </div>
   </header>
 
-  <!-- Classical Hero -->
+  <!-- Aesthetic Soft Mint & White Hero -->
   <section class="hero">
     <div class="pill-tag">Sacred Editions & Fine Literature</div>
     <h1>Curated Works That <span>Elevate</span> Mind & Soul</h1>
@@ -926,8 +980,8 @@
 
   <!-- About BookNest Section -->
   <section class="section-wrap" id="about">
-    <div class="royal-box">
-      <div class="pill-tag" style="margin-bottom:10px;">Our Heritage & Craft</div>
+    <div class="aesthetic-box">
+      <div class="pill-tag" style="background:var(--bg-mint);margin-bottom:10px;">Our Heritage & Craft</div>
       <h2 class="section-title" style="margin-bottom:6px;">About BookNest</h2>
       <div class="ornament">✦ ─── ✦</div>
       <p class="owner-story">
@@ -948,7 +1002,7 @@
 
   <!-- Owner / Founder Section (Mubashshir) -->
   <section class="section-wrap" id="owner">
-    <div class="royal-box">
+    <div class="aesthetic-box mint-tint">
       <div class="pill-tag" style="margin-bottom:14px;">Founder & Owner</div>
       <div class="owner-avatar-wrap">
         <img id="ownerPhotoImg" src="owner.jpg" alt="Mubashshir – Owner of BookNest" class="owner-photo" onerror="tryNextOwnerPhoto(this)" />
@@ -1023,7 +1077,7 @@
     </div>
   </section>
 
-  <!-- Classic Footer with UPI Details -->
+  <!-- Clean Footer with UPI Details -->
   <footer id="payment-footer">
     <p><strong>BookNest India</strong> • Founded & Curated by <strong>Mubashshir</strong></p>
     <p style="margin: 6px 0;">Complimentary Shipping Above ₹499 • Paytm, GPay, PhonePe & All UPI Apps Accepted</p>
@@ -1044,24 +1098,24 @@
   <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- Slide-out Bag Drawer with Direct UPI Pay + WhatsApp Order -->
+  <!-- Slide-out Bag Drawer -->
   <div class="drawer" id="bagDrawer">
     <div class="drawer-header">
-      <h3 style="font-family: 'Playfair Display', serif;">Your Bag</h3>
-      <button onclick="closeAll()" style="background:none;border:none;color:var(--gold);font-size:20px;cursor:pointer;">✕</button>
+      <h3 style="font-family: 'Lora', serif;">Your Bag</h3>
+      <button onclick="closeAll()" style="background:none;border:none;color:var(--teal-dark);font-size:20px;cursor:pointer;">✕</button>
     </div>
     <div class="shipping-bar" id="shippingMsg">Add ₹499 more for Free Pan-India Shipping</div>
     <div class="cart-items" id="cartItems"></div>
-    <div style="padding-top:12px;border-top:1px solid var(--gold-border);margin-top:10px;">
-      <div style="display:flex;justify-content:space-between;font-weight:600;font-size:16px;">
+    <div style="padding-top:12px;border-top:1px solid var(--border-soft);margin-top:10px;">
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:16px;">
         <span>Total:</span>
-        <span style="color:var(--gold);" id="cartTotal">₹0</span>
+        <span style="color:var(--teal-dark);" id="cartTotal">₹0</span>
       </div>
 
       <!-- Copyable UPI Box -->
       <div class="upi-box">
         <div>
-          <div style="font-size:10px;color:var(--text-muted);">Pay via UPI (Mubashshir)</div>
+          <div style="font-size:10px;color:var(--text-secondary);">Pay via UPI (Mubashshir)</div>
           <div class="upi-id-text">parvez.mubashshir@ptyes</div>
         </div>
         <button class="copy-btn" onclick="copyUPI(this)">Copy ID</button>
@@ -1078,14 +1132,14 @@
   <!-- Look Inside Modal -->
   <div class="modal" id="previewModal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-      <span class="pill-tag" style="margin:0;" id="modalBadge">Inside Page View</span>
-      <button onclick="closeAll()" style="background:none;border:none;color:var(--gold);font-size:18px;cursor:pointer;">✕</button>
+      <span class="pill-tag" style="background:var(--bg-mint);margin:0;" id="modalBadge">Inside Page View</span>
+      <button onclick="closeAll()" style="background:none;border:none;color:var(--teal-dark);font-size:18px;cursor:pointer;">✕</button>
     </div>
     <img id="modalImg" class="modal-preview-img" src="" alt="Inside Page View" onerror="this.style.display='none'" />
-    <h3 id="modalTitle" style="font-family:'Playfair Display',serif;font-size:19px;margin-bottom:6px;"></h3>
-    <p id="modalDesc" style="font-size:13px;color:var(--text-muted);margin-bottom:14px;"></p>
+    <h3 id="modalTitle" style="font-family:'Lora',serif;font-size:19px;color:var(--teal-dark);margin-bottom:6px;"></h3>
+    <p id="modalDesc" style="font-size:13.5px;color:var(--text-secondary);margin-bottom:14px;"></p>
     <div style="display:flex;justify-content:space-between;align-items:center;">
-      <span id="modalPrice" style="color:var(--gold);font-size:18px;font-weight:700;"></span>
+      <span id="modalPrice" style="color:var(--teal-dark);font-size:18px;font-weight:700;"></span>
       <button class="cta-btn" style="padding:10px 18px;font-size:13px;" id="modalAddBtn">Add to Bag</button>
     </div>
   </div>
@@ -1094,7 +1148,6 @@
     const WHATSAPP_NUMBER = "919229867063";
     const UPI_ID = "parvez.mubashshir@ptyes";
 
-    // Agar GitHub par aapki photo kisi aur naam se save hai toh yahan exact naam likhein
     const OWNER_PHOTO = "owner.jpg";
     const ownerPhotoFallbacks = [
       "owner.jpeg", "owner.png",
@@ -1114,6 +1167,7 @@
       }
     }
 
+    // Jab test poora ho jaye toh price: 10 ki jagah 1099 aur 1200 likh dein
     const products = [
       {
         id: 1,
@@ -1250,7 +1304,7 @@
       });
 
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-muted);padding:20px;">No matching editions found.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:var(--text-secondary);padding:20px;">No matching editions found.</p>`;
         return;
       }
 
@@ -1261,8 +1315,8 @@
               <span class="badge">${p.badge}</span>
               <img src="${p.coverImg}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="fallback-cover">
-                <span style="color:var(--gold);font-size:20px;margin-bottom:6px;">📖</span>
-                <span style="color:var(--gold-light);font-family:'Playfair Display',serif;font-size:13px;">${p.name}</span>
+                <span style="font-size:22px;margin-bottom:6px;">📖</span>
+                <span style="color:var(--teal-dark);font-family:'Lora',serif;font-weight:700;font-size:13px;">${p.name}</span>
               </div>
               <span class="look-inside-pill">Look Inside</span>
             </div>
@@ -1326,7 +1380,7 @@
 
       const container = document.getElementById("cartItems");
       if (cart.length === 0) {
-        container.innerHTML = `<p style="text-align:center;color:var(--text-muted);margin-top:30px;">Your bag is empty.</p>`;
+        container.innerHTML = `<p style="text-align:center;color:var(--text-secondary);margin-top:30px;">Your bag is empty.</p>`;
         return;
       }
 
@@ -1334,11 +1388,11 @@
         <div class="cart-item">
           <div>
             <div style="font-size:13.5px;font-weight:600;">${item.name}</div>
-            <div style="font-size:12px;color:var(--gold);">₹${item.price} × ${item.qty}</div>
+            <div style="font-size:12px;color:var(--teal-dark);font-weight:600;">₹${item.price} × ${item.qty}</div>
           </div>
           <div class="qty-controls">
             <button onclick="changeQty(${item.id}, -1)">-</button>
-            <span>${item.qty}</span>
+            <span style="font-weight:600;">${item.qty}</span>
             <button onclick="changeQty(${item.id}, 1)">+</button>
           </div>
         </div>
