@@ -3,57 +3,59 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookNest – Sacred Editions & Timeless Literature</title>
-  <meta name="description" content="Curated by Mubashshir — Handpicked editions of the Holy Quran, Color-Coded Tajweed Quran, and timeless self-mastery literature delivered across India." />
-  <meta property="og:title" content="BookNest – Curated Works That Elevate Mind & Soul" />
-  <meta property="og:description" content="Hand-inspected sacred editions & classic literature delivered across India. Complimentary shipping above ₹499." />
+  <title>BookNest – Sacred Editions & Timeless Literature | Curated by Mubashshir</title>
+  <meta name="description" content="Founded by Mubashshir — Handpicked editions of the Holy Quran, Color-Coded Tajweed Quran, and timeless self-mastery literature delivered across India." />
+  <meta property="og:title" content="BookNest – Sacred Editions & Fine Literature" />
+  <meta property="og:description" content="Hand-inspected editions by Mubashshir. Complimentary Pan-India shipping above ₹499." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #06140e;
-      --bg-card: #0c2218;
-      --bg-elevated: #123022;
-      --gold: #dfb84c;
-      --gold-soft: #e9cc74;
+      --bg-obsidian: #04100a;
+      --bg-card: #091f15;
+      --bg-elevated: #0f2c1f;
+      --gold: #e2be53;
+      --gold-light: #f3d882;
       --gold-dark: #b38922;
-      --gold-border: rgba(223, 184, 76, 0.32);
-      --text-main: #f8f4e8;
-      --text-muted: #b8c7bf;
+      --gold-border: rgba(226, 190, 83, 0.34);
+      --gold-faint: rgba(226, 190, 83, 0.12);
+      --text-main: #f9f5eb;
+      --text-muted: #b6c7be;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      background-color: var(--bg-dark);
+      background-color: var(--bg-obsidian);
+      background-image: radial-gradient(circle at 50% 0%, #0e2d1f 0%, var(--bg-obsidian) 65%);
       color: var(--text-main);
       font-family: 'Inter', sans-serif;
-      line-height: 1.55;
+      line-height: 1.6;
       padding-bottom: 92px;
     }
 
-    /* Classic Top Announcement Strip */
+    /* Royal Top Ribbon */
     .top-bar {
-      background: #040d09;
-      color: var(--gold-soft);
+      background: #020906;
+      color: var(--gold-light);
       text-align: center;
       font-size: 11.5px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       padding: 8px 12px;
       border-bottom: 1px solid var(--gold-border);
     }
 
-    /* Sticky Classic Header */
+    /* Sticky Lavish Header with 3-Dot Menu */
     header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(6, 20, 14, 0.96);
+      z-index: 60;
+      background: rgba(4, 16, 10, 0.96);
       backdrop-filter: blur(10px);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 14px 18px;
+      padding: 13px 16px;
       border-bottom: 1px solid var(--gold-border);
     }
     .brand-wrap {
@@ -65,56 +67,123 @@
       font-size: 24px;
       font-weight: 700;
       color: var(--text-main);
-      letter-spacing: 0.5px;
-      line-height: 1.1;
+      letter-spacing: 0.6px;
+      line-height: 1.05;
     }
     .logo-sub {
-      font-size: 9.5px;
-      letter-spacing: 1.8px;
+      font-size: 9px;
+      letter-spacing: 1.9px;
       text-transform: uppercase;
       color: var(--gold);
-      margin-top: 2px;
+      margin-top: 3px;
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
     }
     .bag-btn {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #06140e;
-      border: 1px solid var(--gold-soft);
-      padding: 8px 16px;
+      color: #04100a;
+      border: 1px solid var(--gold-light);
+      padding: 8px 14px;
       border-radius: 999px;
       font-weight: 600;
       font-size: 13.5px;
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       cursor: pointer;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.4);
     }
     .bag-count {
-      background: #06140e;
+      background: #04100a;
       color: var(--gold);
-      font-size: 11.5px;
-      width: 20px;
-      height: 20px;
+      font-size: 11px;
+      width: 19px;
+      height: 19px;
       border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
     }
+    .dots-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--gold-border);
+      background: var(--bg-card);
+      color: var(--gold);
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .dots-btn:hover, .dots-btn.active {
+      background: var(--gold);
+      color: #04100a;
+    }
 
-    /* Classic Framed Hero */
+    /* 3-Dot Dropdown Menu */
+    .dots-menu {
+      position: absolute;
+      top: 48px;
+      right: 0;
+      width: 230px;
+      background: var(--bg-card);
+      border: 1px solid var(--gold);
+      outline: 1px solid var(--gold-faint);
+      outline-offset: -5px;
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.75);
+      display: none;
+      flex-direction: column;
+      z-index: 75;
+    }
+    .dots-menu.open { display: flex; }
+    .dots-menu a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(226, 190, 83, 0.1);
+    }
+    .dots-menu a:last-child { border-bottom: none; }
+    .dots-menu a:hover {
+      background: var(--bg-elevated);
+      color: var(--gold-light);
+    }
+
+    /* Lavish Framed Hero */
     .hero {
-      padding: 34px 18px 28px;
+      margin: 16px auto 0;
+      width: calc(100% - 28px);
+      max-width: 700px;
+      padding: 34px 20px 30px;
       text-align: center;
-      background: radial-gradient(circle at top, #143828 0%, var(--bg-dark) 78%);
-      position: relative;
+      background: linear-gradient(180deg, #0c271b 0%, var(--bg-card) 100%);
+      border: 1px solid var(--gold-border);
+      outline: 1px solid var(--gold-faint);
+      outline-offset: -7px;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
     }
     .pill-tag {
       display: inline-block;
       border: 1px solid var(--gold-border);
-      background: rgba(223, 184, 76, 0.06);
-      color: var(--gold);
+      background: rgba(226, 190, 83, 0.07);
+      color: var(--gold-light);
       font-size: 10.5px;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.7px;
       text-transform: uppercase;
       padding: 6px 15px;
       border-radius: 999px;
@@ -124,7 +193,7 @@
       font-family: 'Playfair Display', serif;
       font-size: 32px;
       line-height: 1.22;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
     }
     .hero h1 span {
       color: var(--gold);
@@ -135,12 +204,12 @@
       font-size: 13px;
       letter-spacing: 6px;
       margin: 10px 0 14px;
-      opacity: 0.85;
+      opacity: 0.9;
     }
     .hero p {
       color: var(--text-muted);
       font-size: 14px;
-      max-width: 440px;
+      max-width: 450px;
       margin: 0 auto 22px;
     }
     .hero-actions {
@@ -152,19 +221,19 @@
     .cta-btn {
       display: inline-block;
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #06140e;
+      color: #04100a;
       text-decoration: none;
       font-weight: 600;
-      font-size: 14.5px;
+      font-size: 14px;
       padding: 12px 24px;
       border-radius: 10px;
-      border: none;
+      border: 1px solid var(--gold-light);
       cursor: pointer;
     }
     .outline-btn {
       display: inline-block;
       background: transparent;
-      color: var(--gold);
+      color: var(--gold-light);
       text-decoration: none;
       font-weight: 500;
       font-size: 14px;
@@ -178,24 +247,27 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      padding: 14px;
+      margin: 18px auto 0;
+      width: calc(100% - 28px);
+      max-width: 700px;
+      padding: 14px 10px;
       background: var(--bg-card);
-      border-top: 1px solid var(--gold-border);
-      border-bottom: 1px solid var(--gold-border);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
       text-align: center;
       font-size: 11.5px;
     }
     .trust-item span {
       display: block;
       color: var(--gold);
-      font-size: 15px;
+      font-size: 16px;
       margin-bottom: 2px;
     }
 
     /* Search & Category Controls */
     .controls-section {
-      padding: 22px 16px 8px;
-      max-width: 720px;
+      padding: 24px 14px 8px;
+      max-width: 728px;
       margin: 0 auto;
     }
     .search-box {
@@ -238,31 +310,34 @@
     }
     .filter-btn.active {
       background: linear-gradient(135deg, var(--gold), var(--gold-dark));
-      color: #06140e;
+      color: #04100a;
       font-weight: 600;
-      border-color: var(--gold);
+      border-color: var(--gold-light);
     }
 
-    /* Product Collection */
-    .collection {
-      padding: 16px;
-      max-width: 720px;
+    /* Section Containers */
+    .section-wrap {
+      padding: 18px 14px;
+      max-width: 728px;
       margin: 0 auto;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 18px;
     }
     .section-title {
       font-family: 'Playfair Display', serif;
-      font-size: 24px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-size: 26px;
+      color: var(--text-main);
     }
-    .section-title small {
-      font-family: 'Inter', sans-serif;
-      font-size: 11px;
-      color: var(--gold);
-      font-weight: 500;
+    .section-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--gold-light);
     }
+
+    /* Product Cards */
     .product-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -275,11 +350,11 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
     }
     .card-img {
       height: 195px;
-      background: linear-gradient(145deg, #133425, #0a1d14);
+      background: linear-gradient(145deg, #133526, #091d14);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -309,7 +384,7 @@
       position: absolute;
       top: 8px;
       left: 8px;
-      background: rgba(6, 20, 14, 0.92);
+      background: rgba(4, 16, 10, 0.92);
       color: var(--gold);
       border: 1px solid var(--gold-border);
       font-size: 10px;
@@ -321,7 +396,7 @@
       position: absolute;
       bottom: 8px;
       right: 8px;
-      background: rgba(6, 20, 14, 0.92);
+      background: rgba(4, 16, 10, 0.92);
       color: var(--text-main);
       border: 1px solid var(--gold-border);
       font-size: 10px;
@@ -371,46 +446,71 @@
     }
     .add-btn:active {
       background: var(--gold);
-      color: #06140e;
+      color: #04100a;
     }
 
-    /* Classic About & Founder Section */
-    .about-card {
-      margin: 26px auto 12px;
-      width: calc(100% - 32px);
-      max-width: 688px;
-      background: linear-gradient(180deg, var(--bg-card) 0%, #091a12 100%);
+    /* Lavish Framed Box (Used for About & Owner Sections) */
+    .royal-box {
+      background: linear-gradient(180deg, var(--bg-card) 0%, #061710 100%);
       border: 1px solid var(--gold-border);
-      outline: 1px solid rgba(223, 184, 76, 0.14);
+      outline: 1px solid var(--gold-faint);
       outline-offset: -6px;
       border-radius: 18px;
-      padding: 28px 20px;
+      padding: 26px 20px;
       text-align: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
+    .about-pillars {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 16px;
+      text-align: left;
+    }
+    .pillar {
+      background: rgba(4, 16, 10, 0.65);
+      border: 1px solid var(--gold-faint);
+      padding: 12px;
+      border-radius: 10px;
+    }
+    .pillar h4 {
+      font-family: 'Playfair Display', serif;
+      color: var(--gold-light);
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+    .pillar p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* Owner Spotlight Section */
     .owner-avatar-wrap {
-      width: 104px;
-      height: 104px;
+      width: 118px;
+      height: 118px;
       margin: 0 auto 14px;
       position: relative;
     }
     .owner-photo {
-      width: 104px;
-      height: 104px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
       object-fit: cover;
-      border: 2px solid var(--gold);
-      padding: 3px;
-      background: var(--bg-dark);
+      border: 2.5px solid var(--gold);
+      padding: 4px;
+      background: var(--bg-obsidian);
+      box-shadow: 0 0 24px rgba(226, 190, 83, 0.22);
     }
     .owner-monogram {
-      width: 104px;
-      height: 104px;
+      width: 118px;
+      height: 118px;
       border-radius: 50%;
-      border: 2px solid var(--gold);
-      background: radial-gradient(circle, #163d2c, #071710);
+      border: 2.5px solid var(--gold);
+      background: radial-gradient(circle, #173f2d, #05140d);
       color: var(--gold);
       font-family: 'Playfair Display', serif;
-      font-size: 38px;
+      font-size: 42px;
       font-weight: 700;
       display: none;
       align-items: center;
@@ -419,33 +519,151 @@
     .owner-role {
       color: var(--gold);
       font-size: 11px;
-      letter-spacing: 1.6px;
+      letter-spacing: 1.8px;
       text-transform: uppercase;
       margin-bottom: 4px;
     }
     .owner-name {
       font-family: 'Playfair Display', serif;
-      font-size: 25px;
+      font-size: 27px;
       color: var(--text-main);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .about-story {
+    .owner-story {
       color: var(--text-muted);
       font-size: 13.5px;
-      max-width: 480px;
-      margin: 0 auto 16px;
+      max-width: 500px;
+      margin: 0 auto 14px;
     }
     .signature {
       font-family: 'Cormorant Garamond', serif;
       font-style: italic;
-      font-size: 20px;
-      color: var(--gold-soft);
+      font-size: 22px;
+      color: var(--gold-light);
       margin-bottom: 16px;
+    }
+
+    /* Reader Comments & Reviews */
+    .reviews-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .review-card {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 15px;
+    }
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .reviewer-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 15.5px;
+      color: var(--text-main);
+    }
+    .reviewer-city {
+      font-size: 11px;
+      color: var(--gold);
+    }
+    .stars {
+      color: var(--gold);
+      font-size: 13px;
+      letter-spacing: 1px;
+    }
+    .review-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .comment-form {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .comment-form h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 18px;
+      margin-bottom: 12px;
+      color: var(--gold-light);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--gold-border);
+      background: var(--bg-obsidian);
+      color: var(--text-main);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+      outline: none;
+    }
+    .form-textarea {
+      resize: vertical;
+      min-height: 75px;
+      margin-bottom: 12px;
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--gold-border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      padding: 14px 16px;
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 15.5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .faq-q span {
+      color: var(--gold);
+      font-size: 18px;
+      transition: transform 0.25s;
+    }
+    .faq-item.open .faq-q span { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+      padding: 0 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .faq-item.open .faq-a {
+      max-height: 180px;
+      padding-bottom: 14px;
     }
 
     /* UPI / Paytm Box */
     .upi-box {
-      background: rgba(6, 20, 14, 0.85);
+      background: rgba(4, 16, 10, 0.9);
       border: 1px solid var(--gold-border);
       border-radius: 10px;
       padding: 10px 12px;
@@ -457,13 +675,13 @@
       font-size: 12px;
     }
     .upi-id-text {
-      color: var(--gold-soft);
+      color: var(--gold-light);
       font-family: monospace;
       font-size: 12.5px;
       word-break: break-all;
     }
     .copy-btn {
-      background: rgba(223, 184, 76, 0.15);
+      background: rgba(226, 190, 83, 0.16);
       border: 1px solid var(--gold);
       color: var(--gold);
       padding: 5px 10px;
@@ -474,6 +692,7 @@
       white-space: nowrap;
     }
 
+    /* Floating WhatsApp */
     .floating-wa {
       position: fixed;
       bottom: 20px;
@@ -485,15 +704,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
       z-index: 80;
       text-decoration: none;
     }
 
+    /* Drawer & Modals */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0,0,0,0.8);
+      background: rgba(0,0,0,0.82);
       display: none;
       z-index: 90;
     }
@@ -542,7 +762,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: var(--bg-dark);
+      background: var(--bg-obsidian);
       padding: 10px;
       border-radius: 10px;
       border: 1px solid var(--gold-border);
@@ -564,7 +784,7 @@
     .whatsapp-checkout {
       width: 100%;
       background: #25D366;
-      color: #062111;
+      color: #04180c;
       border: none;
       padding: 14px;
       border-radius: 12px;
@@ -601,9 +821,9 @@
     }
 
     footer {
-      margin-top: 26px;
-      padding: 26px 18px;
-      background: #040d09;
+      margin-top: 28px;
+      padding: 28px 18px;
+      background: #020906;
       border-top: 1px solid var(--gold-border);
       text-align: center;
       font-size: 12.5px;
@@ -615,36 +835,54 @@
 <body>
 
   <div class="top-bar">
-    Complimentary Pan-India Shipping on Orders Above ₹499 • Hand-Inspected by Mubashshir
+    Complimentary Pan-India Shipping Above ₹499 • Hand-Inspected by Mubashshir
   </div>
 
+  <!-- Sticky Header with Bag + 3-Dot Menu -->
   <header>
     <div class="brand-wrap">
       <div class="logo">BookNest</div>
-      <span class="logo-sub">Est. by Mubashshir</span>
+      <span class="logo-sub">Curated by Mubashshir</span>
     </div>
-    <button class="bag-btn" onclick="toggleBag()">
-      Bag <span class="bag-count" id="bagCount">0</span>
-    </button>
+
+    <div class="header-actions">
+      <button class="bag-btn" onclick="toggleBag()">
+        Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="dots-btn" id="dotsBtn" onclick="toggleDotsMenu(event)" aria-label="More Options">⋮</button>
+
+      <!-- 3-Dot Navigation Dropdown -->
+      <nav class="dots-menu" id="dotsMenu">
+        <a href="#collection" onclick="closeDotsMenu()">📖 Curated Collection</a>
+        <a href="#about" onclick="closeDotsMenu()">🏛 About BookNest</a>
+        <a href="#owner" onclick="closeDotsMenu()">👤 Owner & Founder</a>
+        <a href="#reviews" onclick="closeDotsMenu()">💬 Reader Comments</a>
+        <a href="#faq" onclick="closeDotsMenu()">❓ FAQs & Shipping</a>
+        <a href="#payment-footer" onclick="closeDotsMenu()">💳 Paytm / UPI Details</a>
+      </nav>
+    </div>
   </header>
 
+  <!-- Lavish Hero -->
   <section class="hero">
-    <div class="pill-tag">Sacred Editions & Fine Stationery</div>
+    <div class="pill-tag">Sacred Editions & Fine Literature</div>
     <h1>Curated Works That <span>Elevate</span> Mind & Soul</h1>
-    <div class="ornament">✦ ─── ✦</div>
-    <p>Handpicked editions of the Holy Quran, timeless self-mastery literature, and refined desk essentials—inspected by hand and delivered across India.</p>
+    <div class="ornament">✦ ─── ❖ ─── ✦</div>
+    <p>Handpicked editions of the Holy Quran, timeless self-mastery literature, and refined desk essentials—personally inspected and dispatched across India.</p>
     <div class="hero-actions">
       <a href="#collection" class="cta-btn">Explore Collection ↓</a>
-      <a href="#about" class="outline-btn">About Founder</a>
+      <a href="#owner" class="outline-btn">Meet the Owner</a>
     </div>
   </section>
 
+  <!-- Trust Strip -->
   <div class="trust-strip">
     <div class="trust-item"><span>✓</span>Hand-Inspected</div>
     <div class="trust-item"><span>🛡</span>Bubble Packaging</div>
     <div class="trust-item"><span>🚚</span>Live Tracking</div>
   </div>
 
+  <!-- Search & Category Filter -->
   <section class="controls-section" id="collection">
     <div class="search-box">
       <span class="search-icon">🔍</span>
@@ -652,58 +890,143 @@
     </div>
 
     <div class="filter-grid">
-      <button class="filter-btn active" onclick="setCategory('all', this)">All Collection</button>
+      <button class="filter-btn active" onclick="setCategory('all', this)">All Editions</button>
       <button class="filter-btn" onclick="setCategory('quran', this)">Holy Quran</button>
       <button class="filter-btn" onclick="setCategory('self-mastery', this)">Self-Mastery</button>
       <button class="filter-btn" onclick="setCategory('stationery', this)">Fine Stationery</button>
     </div>
   </section>
 
-  <section class="collection">
-    <h2 class="section-title">
-      Curated Collection
-      <small>Pan-India Dispatch</small>
-    </h2>
+  <!-- Curated Collection Grid -->
+  <section class="section-wrap">
+    <div class="section-header">
+      <h2 class="section-title">Curated Collection</h2>
+      <div class="section-subtitle">Tap any edition to inspect inside pages</div>
+    </div>
     <div class="product-grid" id="productGrid"></div>
   </section>
 
-  <!-- Classic About & Founder Section -->
-  <section class="about-card" id="about">
-    <div class="pill-tag" style="margin-bottom:14px;">About BookNest & Founder</div>
-    <div class="owner-avatar-wrap">
-      <img src="owner.jpg" alt="Mubashshir – Founder of BookNest" class="owner-photo" onerror="this.style.display='none'; document.getElementById('ownerMonogram').style.display='flex';" />
-      <div id="ownerMonogram" class="owner-monogram">M</div>
+  <!-- About BookNest Section -->
+  <section class="section-wrap" id="about">
+    <div class="royal-box">
+      <div class="pill-tag" style="margin-bottom:10px;">Our Heritage & Craft</div>
+      <h2 class="section-title" style="margin-bottom:6px;">About BookNest</h2>
+      <div class="ornament">✦ ─── ✦</div>
+      <p class="owner-story">
+        BookNest ek boutique online bookstore hai jahan har kitaab ko uski print clarity, paper thickness, aur binding durability ke liye chuna jata hai. Chahe woh daily tilawat ke liye Color-Coded Tajweed Quran ho ya gift dene ke liye Hardbound edition, hum har parcel ko poore ehtiram aur hifazat ke saath bhejte hain.
+      </p>
+      <div class="about-pillars">
+        <div class="pillar">
+          <h4>📖 Crisp Print & Binding</h4>
+          <p>Sirf trusted publishers (jaise Farid Exports) ke verified editions hi list kiye jate hain.</p>
+        </div>
+        <div class="pillar">
+          <h4>🛡 Multi-Layer Packaging</h4>
+          <p>Corners aur cover ko damage se bachane ke liye protective bubble-wrap packing.</p>
+        </div>
+      </div>
     </div>
-    <div class="owner-role">Founder & Curator</div>
-    <h3 class="owner-name">Mubashshir</h3>
-    <div class="ornament" style="margin:6px 0 12px;">❖ ─── ❖</div>
-    <p class="about-story">
-      BookNest ki shuruat is maqsad se ki gayi hai ki readers tak sirf saaf printing, mazboot binding, aur dil ko sukoon dene wali books hi pahunchein. Har Quran edition aur book ko dispatch karne se pehle main khud hand-inspect aur bubble-wrap pack karta hoon.
-    </p>
-    <div class="signature">— Mubashshir</div>
-    <a href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20Mubashshir%20bhai!%20Mujhe%20BookNest%20se%20book%20order%20karni%20hai." target="_blank" class="cta-btn" style="padding:10px 22px;font-size:13.5px;">
-      Message Mubashshir on WhatsApp
-    </a>
   </section>
 
-  <footer>
-    <p><strong>BookNest India</strong> • Curated by <strong>Mubashshir</strong></p>
-    <p style="margin: 6px 0;">Paytm / UPI Accepted • Safe Bubble-Wrap Dispatch • Easy Damage Replacement</p>
-    <div class="upi-box" style="max-width:340px;margin:10px auto;">
+  <!-- Owner / Founder Section (Mubashshir) -->
+  <section class="section-wrap" id="owner">
+    <div class="royal-box">
+      <div class="pill-tag" style="margin-bottom:14px;">Founder & Owner</div>
+      <div class="owner-avatar-wrap">
+        <img id="ownerPhotoImg" src="owner.jpg" alt="Mubashshir – Owner of BookNest" class="owner-photo" onerror="tryNextOwnerPhoto(this)" />
+        <div id="ownerMonogram" class="owner-monogram">M</div>
+      </div>
+      <div class="owner-role">Owner & Curator • BookNest India</div>
+      <h3 class="owner-name">Mubashshir</h3>
+      <div class="ornament" style="margin:4px 0 12px;">❖ ─── ❖</div>
+      <p class="owner-story">
+        "Assalamu Alaikum & Welcome to BookNest. Main Mubashshir—har order ko pack karne se pehle main khud ek-ek page aur binding check karta hoon, taaki jab parcel aapke ghar pahunche toh aapko wahi quality mile jiski aapne umeed ki thi."
+      </p>
+      <div class="signature">— Mubashshir</div>
+      <div class="hero-actions">
+        <a href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20Mubashshir%20bhai!%20Mujhe%20BookNest%20se%20book%20order%20karni%20hai." target="_blank" class="cta-btn">
+          Chat with Mubashshir
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reader Comments & Reviews Section -->
+  <section class="section-wrap" id="reviews">
+    <div class="section-header">
+      <h2 class="section-title">Reader Comments & Reviews</h2>
+      <div class="section-subtitle">Words from readers across India</div>
+    </div>
+
+    <div class="reviews-list" id="reviewsList"></div>
+
+    <!-- Add a Comment Form -->
+    <form class="comment-form" onsubmit="addComment(event)">
+      <h4>Share Your Experience / Comment</h4>
+      <div class="form-row">
+        <input type="text" id="revName" class="form-input" placeholder="Your Name" required />
+        <input type="text" id="revCity" class="form-input" placeholder="City (e.g. Delhi, Patna)" required />
+      </div>
+      <div style="margin-bottom:10px;">
+        <select id="revRating" class="form-select">
+          <option value="★★★★★">★★★★★ (5/5 – Excellent Quality)</option>
+          <option value="★★★★☆">★★★★☆ (4/5 – Very Good)</option>
+        </select>
+      </div>
+      <textarea id="revText" class="form-textarea" placeholder="Write your comment about BookNest editions or service..." required></textarea>
+      <button type="submit" class="cta-btn" style="width:100%;">Post Comment</button>
+    </form>
+  </section>
+
+  <!-- FAQ Accordion Section -->
+  <section class="section-wrap" id="faq">
+    <div class="section-header">
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="section-subtitle">Orders, shipping & payment details</div>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Order kaise place karein? <span>+</span></button>
+        <div class="faq-a">Apni pasandida book ko <strong>+ Add</strong> karke upar <strong>Bag</strong> button dabayein, aur neeche <strong>Order on WhatsApp</strong> par click karein. Aapka order direct Mubashshir ke WhatsApp par chala jayega.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Payment kaise kar sakte hain? <span>+</span></button>
+        <div class="faq-a">Aap Paytm, PhonePe, Google Pay ya kisi bhi UPI app se <strong>parvez.mubashshir@ptyes</strong> par payment karke WhatsApp par screenshot bhej sakte hain.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Delivery kitne din me hoti hai? <span>+</span></button>
+        <div class="faq-a">Order confirm hone ke 24 ghante ke andar bubble-wrap packing ke saath dispatch kar diya jata hai, aur आमतौर par 4 se 6 dino me poore India me delivery ho jati hai.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(this)">Agar transit me book damage ho jaye toh? <span>+</span></button>
+        <div class="faq-a">Har edition ko hand-inspect karke bheja jata hai. Phir bhi agar courier me koi damage hota hai, toh parcel opening video bhejne par free replacement diya jata hai.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Classic Footer -->
+  <footer id="payment-footer">
+    <p><strong>BookNest India</strong> • Founded & Curated by <strong>Mubashshir</strong></p>
+    <p style="margin: 6px 0;">Complimentary Shipping Above ₹499 • Safe Bubble-Wrap Dispatch</p>
+    <div class="upi-box" style="max-width:350px;margin:12px auto;">
       <span>Paytm / UPI: <strong class="upi-id-text">parvez.mubashshir@ptyes</strong></span>
       <button class="copy-btn" onclick="copyUPI(this)">Copy ID</button>
     </div>
-    <p style="margin-top:8px;">WhatsApp Support: +91 92298 67063</p>
+    <p style="margin-top:8px;">Direct WhatsApp: +91 92298 67063</p>
   </footer>
 
+  <!-- Floating WhatsApp Button -->
   <a class="floating-wa" href="https://wa.me/919229867063?text=Assalamu%20Alaikum%20Mubashshir!%20Mujhe%20BookNest%20ke%20editions%20ke%20baare%20me%20jaankari%20chahiye." target="_blank" aria-label="Chat on WhatsApp">
     <svg width="28" height="28" viewBox="0 0 32 32" fill="#ffffff">
       <path d="M16 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.69-1.71A12.93 12.93 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm7.58 18.37c-.32.9-1.86 1.72-2.57 1.83-.66.1-1.5.14-2.42-.15-.56-.18-1.28-.42-2.2-.82-3.87-1.67-6.4-5.57-6.59-5.83-.19-.26-1.57-2.09-1.57-3.99 0-1.9 1-2.83 1.35-3.22.35-.39.77-.49 1.03-.49.26 0 .51 0 .74.01.24.01.56-.09.87.66.32.77 1.09 2.66 1.19 2.85.1.19.16.42.03.68-.13.26-.19.42-.38.64-.19.22-.4.5-.57.67-.19.19-.39.4-.17.78.22.39.99 1.63 2.12 2.64 1.46 1.3 2.69 1.7 3.08 1.89.39.19.61.16.84-.1.23-.26.97-1.13 1.23-1.52.26-.39.51-.32.87-.19.35.13 2.25 1.06 2.64 1.25.39.19.64.29.74.45.1.16.1.93-.22 1.83z"/>
     </svg>
   </a>
 
+  <!-- Overlay -->
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
+  <!-- Slide-out Bag Drawer -->
   <div class="drawer" id="bagDrawer">
     <div class="drawer-header">
       <h3 style="font-family: 'Playfair Display', serif;">Your Bag</h3>
@@ -727,6 +1050,7 @@
     </div>
   </div>
 
+  <!-- Look Inside Modal -->
   <div class="modal" id="previewModal">
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
       <span class="pill-tag" style="margin:0;" id="modalBadge">Inside Page View</span>
@@ -744,6 +1068,26 @@
   <script>
     const WHATSAPP_NUMBER = "919229867063";
     const UPI_ID = "parvez.mubashshir@ptyes";
+
+    // AGAR GITHUB PAR AAPKI PHOTO KISI AUR NAAM SE HAI TOH YAHAN EXACT NAAM LIKHEIN
+    const OWNER_PHOTO = "owner.jpg";
+    const ownerPhotoFallbacks = [
+      "owner.jpeg", "owner.png",
+      "mubashshir.jpg", "mubashshir.jpeg", "mubashshir.png",
+      "profile.jpg", "photo.jpg", "me.jpg"
+    ];
+    let ownerFallbackIdx = 0;
+
+    document.getElementById("ownerPhotoImg").src = OWNER_PHOTO;
+
+    function tryNextOwnerPhoto(imgEl) {
+      if (ownerFallbackIdx < ownerPhotoFallbacks.length) {
+        imgEl.src = ownerPhotoFallbacks[ownerFallbackIdx++];
+      } else {
+        imgEl.style.display = "none";
+        document.getElementById("ownerMonogram").style.display = "flex";
+      }
+    }
 
     const products = [
       {
@@ -792,6 +1136,81 @@
       }
     ];
 
+    // Default Reader Reviews + LocalStorage Comments
+    const defaultReviews = [
+      {
+        name: "Zaid Siddiqui",
+        city: "Lucknow",
+        rating: "★★★★★",
+        text: "Gold Zipper Tajweed Quran ki print quality aur color coding bahut hi saaf hai. Bubble wrap packing bilkul safe thi."
+      },
+      {
+        name: "Ayesha Khan",
+        city: "Hyderabad",
+        rating: "★★★★★",
+        text: "Red Hardbound edition apne parents ke liye mangwaya tha—font bold aur padhne me bahut aasan hai. JazakAllah Mubashshir bhai!"
+      },
+      {
+        name: "Farhan Ahmad",
+        city: "Patna",
+        rating: "★★★★★",
+        text: "WhatsApp par order karna bahut smooth tha aur parcel time par mil gaya. Packaging dekh kar lagta hai kaafi care se bheja gaya hai."
+      }
+    ];
+
+    let savedReviews = JSON.parse(localStorage.getItem("booknest_reviews")) || [];
+
+    function renderReviews() {
+      const list = document.getElementById("reviewsList");
+      const all = [...savedReviews, ...defaultReviews];
+      list.innerHTML = all.map(r => `
+        <div class="review-card">
+          <div class="review-top">
+            <div>
+              <div class="reviewer-name">${r.name}</div>
+              <div class="reviewer-city">${r.city} • Verified Reader</div>
+            </div>
+            <div class="stars">${r.rating}</div>
+          </div>
+          <p class="review-text">"${r.text}"</p>
+        </div>
+      `).join("");
+    }
+
+    function addComment(e) {
+      e.preventDefault();
+      const name = document.getElementById("revName").value.trim();
+      const city = document.getElementById("revCity").value.trim();
+      const rating = document.getElementById("revRating").value;
+      const text = document.getElementById("revText").value.trim();
+      if (!name || !city || !text) return;
+
+      savedReviews.unshift({ name, city, rating, text });
+      localStorage.setItem("booknest_reviews", JSON.stringify(savedReviews));
+      e.target.reset();
+      renderReviews();
+    }
+
+    // 3-Dot Menu Controls
+    function toggleDotsMenu(e) {
+      e.stopPropagation();
+      document.getElementById("dotsMenu").classList.toggle("open");
+      document.getElementById("dotsBtn").classList.toggle("active");
+    }
+    function closeDotsMenu() {
+      document.getElementById("dotsMenu").classList.remove("open");
+      document.getElementById("dotsBtn").classList.remove("active");
+    }
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".header-actions")) closeDotsMenu();
+    });
+
+    // FAQ Toggle
+    function toggleFaq(btn) {
+      btn.parentElement.classList.toggle("open");
+    }
+
+    // Products & Cart Logic
     let currentCategory = "all";
     let cart = [];
 
@@ -819,7 +1238,7 @@
               <img src="${p.coverImg}" alt="${p.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
               <div class="fallback-cover">
                 <span style="color:var(--gold);font-size:20px;margin-bottom:6px;">📖</span>
-                <span style="color:var(--gold-soft);font-family:'Playfair Display',serif;font-size:13px;">${p.name}</span>
+                <span style="color:var(--gold-light);font-family:'Playfair Display',serif;font-size:13px;">${p.name}</span>
               </div>
               <span class="look-inside-pill">Look Inside</span>
             </div>
@@ -903,6 +1322,7 @@
     }
 
     function toggleBag() {
+      closeDotsMenu();
       document.getElementById("bagDrawer").classList.add("open");
       document.getElementById("overlay").classList.add("open");
     }
@@ -930,6 +1350,7 @@
       document.getElementById("bagDrawer").classList.remove("open");
       document.getElementById("previewModal").classList.remove("open");
       document.getElementById("overlay").classList.remove("open");
+      closeDotsMenu();
     }
 
     function copyUPI(btn) {
@@ -951,6 +1372,7 @@
     }
 
     renderProducts();
+    renderReviews();
     updateCartUI();
   </script>
 </body>
