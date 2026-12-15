@@ -1,1 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BookNest Admin – Orders Dashboard | Mubashshir</title>
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { --bg: #FAF9F6; --white: #FFFFFF; --mint: #EAF3EF; --teal: #0F4C42; --coral: #E76F51; --text: #132A26; --muted: #526863; --border: #DCE7E2; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: 'Plus Jakarta Sans', sans-serif; padding: 16px; max-width: 680px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
+    .header h1 { font-family: 'Lora', serif; font-size: 22px; color: var(--teal); }
+    .back-link { font-size: 13px; font-weight: 600; color: var(--teal); text-decoration: none; background: var(--mint); padding: 7px 12px; border-radius: 10px; }
+    .login-card { background: var(--white); border: 1px solid var(--border); border-radius: 18px; padding: 28px 20px; text-align: center; margin-top: 40px; box-shadow: 0 8px 24px rgba(15, 76, 66, 0.06); }
+    .pin-input { width: 100%; max-width: 240px; padding: 12px; border-radius: 12px; border: 1px solid var(--border); text-align: center; font-size: 18px; letter-spacing: 4px; margin: 14px 0; outline: none; }
+    .btn { background: var(--teal); color: #fff; border: none; padding: 11px 20px; border-radius: 11px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--white); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat-label { font-size: 12px; color: var(--muted); }
+    .stat-val { font-size: 22px; font-weight: 700; color: var(--teal); margin-top: 2px; }
+    .order-card { background: var(--white); border: 1px solid var(--border); border-radius: 16px; padding: 15px; margin-bottom: 12px; box-shadow: 0 4px 14px rgba(15, 76, 66, 0.04); }
+    .order-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .order-id { background: var(--mint); color: var(--teal); font-size: 11px; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+    .order-amt { font-weight: 700; color: var(--coral); font-size: 16px; }
+    .order-detail { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+    .order-detail strong { color: var(--text); }
+    .actions { display: flex; gap: 8px; margin-top: 12px; }
+    .mini-btn { flex: 1; padding: 8px 10px; border-radius: 9px; font-size: 12px; font-weight: 600; text-align: center; text-decoration: none; cursor: pointer; }
+    .copy-addr { background: var(--mint); color: var(--teal); border: 1px solid #C5DDD4; }
+    .wa-cust { background: #25D366; color: #fff; border: none; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>BookNest Admin</h1>
+    <a href="index.html" class="back-link">← Store</a>
+  </div>
+  <div class="login-card" id="loginBox">
+    <h2 style="font-family:'Lora',serif;color:var(--teal);margin-bottom:6px;">Owner Login</h2>
+    <p style="font-size:13px;color:var(--muted);">Enter your Admin PIN to view customer orders</p>
+    <input type="password" id="pinInput" class="pin-input" placeholder="••••" />
+    <br />
+    <button class="btn" onclick="unlockAdmin()">Open Orders Dashboard</button>
+  </div>
+  <div id="dashboard" style="display:none;">
+    <div class="stats">
+      <div class="stat-box"><div class="stat-label">Total Orders</div><div class="stat-val" id="totalOrders">0</div></div>
+      <div class="stat-box"><div class="stat-label">Total Sales</div><div class="stat-val" id="totalSales">₹0</div></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="font-family:'Lora',serif;color:var(--teal);">Recent Customer Orders</h3>
+      <button class="btn" style="padding:7px 14px;font-size:12px;" onclick="fetchOrders()">↻ Refresh</button>
+    </div>
+    <div id="ordersList"></div>
+  </div>
+  <script>
+    const ADMIN_PIN = "7860";
+    const SUPABASE_URL = "https://dpkbgcshxzeekweswbr.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_E6d9b1I5sOBDbPdgj1YumQ_KAPmQ__8";
+    const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
+    function unlockAdmin() {
+      const pin = document.getElementById("pinInput").value.trim();
+      if (pin !== ADMIN_PIN) return alert("Incorrect PIN");
+      document.getElementById("loginBox").style.display = "none";
+      document.getElementById("dashboard").style.display = "block";
+      fetchOrders();
+    }
+
+    async function fetchOrders() {
+      const list = document.getElementById("ordersList");
+      list.innerHTML = "<p style='color:var(--muted);font-size:13px;'>Loading orders...</p>";
+      const { data, error } = await db.from("orders").select("*").order("created_at", { ascending: false });
+      if (error) { list.innerHTML = "<p style='color:var(--coral);'>Error loading orders.</p>"; return; }
+      document.getElementById("totalOrders").innerText = data.length;
+      const sum = data.reduce((acc, o) => acc + Number(o.total_amount || 0), 0);
+      document.getElementById("totalSales").innerText = `₹${sum}`;
+      if (data.length === 0) { list.innerHTML = "<p style='color:var(--muted);font-size:13px;text-align:center;padding:24px;'>No orders placed yet.</p>"; return; }
+      list.innerHTML = data.map(o => {
+        const dateStr = new Date(o.created_at).toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" });
+        const fullAddr = `${o.customer_name}, ${o.phone}, ${o.address}, ${o.city} - ${o.pincode}`;
+        const cleanPhone = String(o.phone || "").replace(/\D/g, "");
+        const waPhone = cleanPhone.length === 10 ? "91" + cleanPhone : cleanPhone;
+        return `
+          <div class="order-card">
+            <div class="order-top"><span class="order-id">Order #${o.id} • ${dateStr}</span><span class="order-amt">₹${o.total_amount}</span></div>
+            <div class="order-detail">
+              <div><strong>Customer:</strong> ${o.customer_name} (${o.phone})</div>
+              <div><strong>Books:</strong> ${o.items}</div>
+              <div><strong>Address:</strong> ${o.address}, ${o.city} - <strong>${o.pincode}</strong></div>
+              <div><strong>UTR / Ref:</strong> ${o.utr || "Not entered"}</div>
+            </div>
+            <div class="actions">
+              <button class="mini-btn copy-addr" onclick="copyText('${fullAddr.replace(/'/g, "\\'")}', this)">Copy Address</button>
+              <a class="mini-btn wa-cust" href="https://wa.me/${waPhone}?text=${encodeURIComponent("Hello " + o.customer_name + ", thank you for your BookNest order (#" + o.id + ")! Your parcel is being packed.")}" target="_blank">WhatsApp Customer</a>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function copyText(text, btn) {
+      navigator.clipboard.writeText(text);
+      const old = btn.innerText;
+      btn.innerText = "Copied!";
+      setTimeout(() => btn.innerText = old, 1800);
+    }
+  </script>
+</body>
+</html>
