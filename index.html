@@ -6,17 +6,18 @@
   <title>BookNest | Luxury Holy Quran Editions & Curated Books</title>
   <style>
     :root {
-      --emerald-deep: #072923;
-      --emerald-rich: #0D4238;
-      --emerald-mid: #16594C;
+      --emerald-deep: #06241E;
+      --emerald-rich: #0C3F35;
+      --emerald-mid: #15584B;
       --gold: #C69B4B;
-      --gold-light: #EBD39B;
-      --gold-soft: #F7F1E3;
+      --gold-light: #EDD69F;
+      --gold-soft: #F8F2E4;
       --ivory-bg: #FBF9F4;
       --card-bg: #FFFFFF;
       --text-main: #14221E;
       --text-muted: #5A6964;
       --border: #E5DEC9;
+      --success: #136F47;
     }
 
     * {
@@ -33,7 +34,7 @@
     body {
       background: var(--ivory-bg);
       color: var(--text-main);
-      padding-bottom: 50px;
+      padding-bottom: 54px;
     }
 
     .serif {
@@ -55,7 +56,7 @@
       font-weight: 700;
     }
 
-    /* Sticky Luxury Header & 3-Dot Menu */
+    /* Sticky Luxury Header */
     header {
       position: sticky;
       top: 0;
@@ -63,7 +64,7 @@
       background: rgba(251, 249, 244, 0.96);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 13px 16px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -83,21 +84,34 @@
     .brand small {
       font-size: 11px;
       color: var(--text-muted);
-      letter-spacing: 0.2px;
     }
 
     .header-actions {
       position: relative;
       display: flex;
       align-items: center;
-      gap: 9px;
+      gap: 8px;
+    }
+
+    .icon-pill-btn {
+      background: #FFFFFF;
+      color: var(--emerald-deep);
+      border: 1px solid var(--border);
+      padding: 8px 11px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .bag-btn {
       background: linear-gradient(135deg, var(--emerald-deep) 0%, var(--emerald-rich) 100%);
       color: #FFFFFF;
       border: 1px solid rgba(198, 155, 75, 0.55);
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
@@ -105,7 +119,7 @@
       display: flex;
       align-items: center;
       gap: 6px;
-      box-shadow: 0 4px 14px rgba(7, 41, 35, 0.22);
+      box-shadow: 0 4px 14px rgba(6, 36, 30, 0.22);
     }
 
     .bag-count {
@@ -141,7 +155,7 @@
       background: #FFFFFF;
       border: 1px solid var(--border);
       border-radius: 16px;
-      box-shadow: 0 18px 40px rgba(7, 41, 35, 0.18);
+      box-shadow: 0 18px 40px rgba(6, 36, 30, 0.18);
       padding: 8px;
       display: none;
       z-index: 80;
@@ -209,31 +223,28 @@
 
     /* Container & Lavish Hero */
     .container {
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
       padding: 16px;
     }
 
     .hero-box {
       background:
-        radial-gradient(circle at top right, rgba(198, 155, 75, 0.22), transparent 55%),
-        linear-gradient(135deg, #06221D 0%, #0D4238 55%, #16594C 100%);
+        radial-gradient(circle at top right, rgba(198, 155, 75, 0.25), transparent 55%),
+        linear-gradient(135deg, #051F1A 0%, #0C3F35 55%, #15584B 100%);
       color: #FFFFFF;
       border: 1.5px solid rgba(198, 155, 75, 0.55);
       border-radius: 22px;
-      padding: 26px 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 14px 32px rgba(7, 41, 35, 0.2);
-      position: relative;
-      overflow: hidden;
+      padding: 24px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 32px rgba(6, 36, 30, 0.2);
     }
 
     .urdu-heading {
-      font-size: 24px;
+      font-size: 25px;
       font-weight: 700;
       color: var(--gold-light);
-      margin-bottom: 8px;
-      letter-spacing: 0.4px;
+      margin-bottom: 6px;
       line-height: 1.5;
     }
 
@@ -241,11 +252,11 @@
       display: inline-block;
       font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--gold-light);
       background: rgba(198, 155, 75, 0.14);
-      border: 1px solid rgba(235, 211, 155, 0.45);
+      border: 1px solid rgba(237, 214, 159, 0.45);
       padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -253,7 +264,7 @@
 
     .hero-box h2 {
       font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
+      font-size: 21px;
       line-height: 1.32;
       margin-bottom: 8px;
       color: #FFFFFF;
@@ -262,13 +273,13 @@
     .hero-box p {
       font-size: 13px;
       color: #DCE9E5;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    /* Search Bar */
+    /* Search & Sort Toolbar */
     .search-wrap {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .search-input {
       width: 100%;
@@ -279,7 +290,6 @@
       font-size: 14px;
       color: var(--text-main);
       outline: none;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
     }
     .search-input:focus {
       border-color: var(--gold);
@@ -293,13 +303,20 @@
       color: var(--text-muted);
     }
 
-    /* Category Pills */
+    .toolbar-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
     .filter-grid {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 6px;
-      margin-bottom: 18px;
+      padding-bottom: 4px;
       scrollbar-width: none;
     }
     .filter-grid::-webkit-scrollbar {
@@ -310,9 +327,9 @@
       border: 1px solid var(--border);
       background: #FFFFFF;
       color: var(--text-main);
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -322,13 +339,24 @@
       border-color: var(--gold);
     }
 
-    /* Product Cards */
+    .sort-select {
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      outline: none;
+    }
+
+    /* Flipkart-Inspired Luxury Product Cards */
     .products-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
+      gap: 13px;
     }
-    @media (min-width: 700px) {
+    @media (min-width: 720px) {
       .products-grid {
         grid-template-columns: repeat(3, 1fr);
         gap: 18px;
@@ -342,18 +370,18 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 6px 18px rgba(7, 41, 35, 0.05);
+      box-shadow: 0 6px 18px rgba(6, 36, 30, 0.05);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(7, 41, 35, 0.09);
+      box-shadow: 0 10px 24px rgba(6, 36, 30, 0.1);
     }
 
     .img-box {
       position: relative;
       width: 100%;
-      aspect-ratio: 4 / 4.3;
+      aspect-ratio: 4 / 4.2;
       background: #F4EFE4;
       cursor: pointer;
       overflow: hidden;
@@ -369,84 +397,133 @@
       position: absolute;
       top: 9px;
       left: 9px;
-      background: rgba(7, 41, 35, 0.94);
+      background: rgba(6, 36, 30, 0.94);
       color: var(--gold-light);
       border: 1px solid rgba(198, 155, 75, 0.45);
       font-size: 10px;
       font-weight: 700;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
-      letter-spacing: 0.3px;
+    }
+
+    .wish-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+      background: rgba(255, 255, 255, 0.94);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
     }
 
     .look-inside-pill {
       position: absolute;
-      bottom: 9px;
-      right: 9px;
+      bottom: 8px;
+      right: 8px;
       background: rgba(255, 255, 255, 0.96);
       color: var(--emerald-deep);
       border: 1px solid var(--gold);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 700;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
     }
 
     .card-body {
-      padding: 12px;
+      padding: 11px;
       display: flex;
       flex-direction: column;
       flex: 1;
     }
+
+    .rating-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 5px;
+    }
+    .rating-pill {
+      background: var(--success);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+    .rating-count {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
     .card-title {
       font-size: 13.5px;
       font-weight: 700;
       line-height: 1.35;
       margin-bottom: 4px;
       color: var(--text-main);
+      cursor: pointer;
     }
     .card-meta {
       font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .card-footer {
-      margin-top: auto;
+    .price-line {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
       gap: 6px;
-    }
-    .price-wrap {
-      display: flex;
-      flex-direction: column;
+      margin-bottom: 10px;
     }
     .price {
-      font-size: 15.5px;
+      font-size: 16px;
       font-weight: 800;
       color: var(--emerald-deep);
     }
     .mrp {
-      font-size: 11px;
-      color: #929B98;
+      font-size: 11.5px;
+      color: #8E9794;
       text-decoration: line-through;
     }
+    .off-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--success);
+    }
 
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 6px;
+    }
     .add-btn {
       background: var(--gold-soft);
       color: var(--emerald-deep);
       border: 1px solid #D9C9A8;
-      padding: 7px 13px;
+      padding: 8px 6px;
       border-radius: 10px;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
     }
-    .add-btn:active {
+    .buy-now-btn {
       background: var(--emerald-deep);
       color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 8px 6px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* Section Containers */
@@ -456,7 +533,7 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 6px 20px rgba(7, 41, 35, 0.04);
+      box-shadow: 0 6px 20px rgba(6, 36, 30, 0.04);
     }
     .section-head {
       display: flex;
@@ -507,7 +584,6 @@
       border: 2.5px solid var(--gold);
       background: var(--emerald-deep);
       flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(7, 41, 35, 0.15);
     }
     .about-text p {
       font-size: 13px;
@@ -579,7 +655,7 @@
       cursor: pointer;
     }
 
-    /* Reviews List */
+    /* Reviews & FAQ */
     .review-item {
       padding: 11px 0;
       border-bottom: 1px solid var(--border);
@@ -604,7 +680,6 @@
       line-height: 1.45;
     }
 
-    /* FAQ Accordion */
     details.faq-item {
       border-bottom: 1px solid var(--border);
       padding: 12px 0;
@@ -643,7 +718,6 @@
       line-height: 1.55;
     }
 
-    /* Footer */
     .store-footer {
       margin-top: 26px;
       text-align: center;
@@ -656,7 +730,7 @@
       color: var(--emerald-deep);
     }
 
-    /* Overlays & Modals */
+    /* Modals & Product Detail View */
     .overlay {
       position: fixed;
       inset: 0;
@@ -673,9 +747,9 @@
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%);
-      width: 92%;
-      max-width: 440px;
-      max-height: 88vh;
+      width: 93%;
+      max-width: 460px;
+      max-height: 90vh;
       overflow-y: auto;
       background: #FFFFFF;
       border: 1px solid var(--border);
@@ -704,11 +778,78 @@
 
     .modal-preview-img {
       width: 100%;
-      height: 250px;
+      height: 235px;
       object-fit: contain;
       background: #FAF6EC;
       border-radius: 14px;
+      margin: 10px 0 8px;
+    }
+
+    .thumb-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .thumb-btn {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .thumb-btn.active {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border-color: var(--gold);
+    }
+
+    /* Flipkart-Style Pincode Box */
+    .pincode-box {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
       margin: 10px 0 12px;
+    }
+    .pincode-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .pincode-row input {
+      flex: 1;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .pincode-row button {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pincode-result {
+      margin-top: 7px;
+      font-size: 12px;
+      color: var(--success);
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    .highlights-list {
+      margin: 8px 0 12px 16px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.5;
     }
 
     .video-wa-btn {
@@ -868,7 +1009,7 @@
       font-weight: 700;
       cursor: pointer;
       margin-top: 12px;
-      box-shadow: 0 6px 18px rgba(7, 41, 35, 0.22);
+      box-shadow: 0 6px 18px rgba(6, 36, 30, 0.22);
     }
 
     .toast {
@@ -900,6 +1041,9 @@
       <small>Curated by Mubashshir • Pan-India Delivery</small>
     </div>
     <div class="header-actions">
+      <button class="icon-pill-btn" onclick="setWishlistFilter()" title="Saved Books">
+        ❤️ <span id="wishCount">0</span>
+      </button>
       <button class="bag-btn" onclick="toggleBag()">
         🛍️ Bag <span class="bag-count" id="bagCount">0</span>
       </button>
@@ -915,6 +1059,7 @@
         </div>
         <button class="menu-item" onclick="scrollToSection('aboutSection')">🏛️ About Us</button>
         <button class="menu-item" onclick="openQrModal()">📲 UPI ID & QR Code</button>
+        <button class="menu-item" onclick="openTrackModal()">📦 Track My Order</button>
         <button class="menu-item" onclick="scrollToSection('reviewsSection')">⭐ Customer Reviews</button>
         <button class="menu-item" onclick="scrollToSection('faqSection')">❓ FAQ</button>
         <button class="menu-item" onclick="chatWithOwner()">💬 Chat on WhatsApp</button>
@@ -929,7 +1074,7 @@
       <div class="urdu-heading" lang="ur" dir="rtl">نورِ علم و کتاب</div>
       <span class="hero-tag">Luxury Editions • Trusted Across India</span>
       <h2>Fine Holy Quran Editions & Timeless Books</h2>
-      <p>Personally inspected and packed with care by Mubashshir. Tap any edition to look inside or request a live video on WhatsApp.</p>
+      <p>Personally inspected and packed with care by Mubashshir. Tap any edition to look inside, check pincode delivery, or order in one tap.</p>
     </div>
 
     <!-- Search -->
@@ -938,11 +1083,19 @@
       <input type="text" id="searchInput" class="search-input" placeholder="Search Gold Velvet Quran, Red Hardbound Quran, Seerat, Atomic Habits..." oninput="handleSearch()" />
     </div>
 
-    <!-- Category Filters -->
-    <div class="filter-grid">
-      <button class="filter-btn active" onclick="setCategory('all', this)">All Collection</button>
-      <button class="filter-btn" onclick="setCategory('quran', this)">Holy Quran</button>
-      <button class="filter-btn" onclick="setCategory('books', this)">Books</button>
+    <!-- Category Filters & Sort -->
+    <div class="toolbar-row">
+      <div class="filter-grid">
+        <button class="filter-btn active" id="cat-all" onclick="setCategory('all', this)">All Collection</button>
+        <button class="filter-btn" id="cat-quran" onclick="setCategory('quran', this)">Holy Quran</button>
+        <button class="filter-btn" id="cat-books" onclick="setCategory('books', this)">Books</button>
+        <button class="filter-btn" id="cat-saved" onclick="setCategory('saved', this)">Saved ❤️ (<span id="savedTabCount">0</span>)</button>
+      </div>
+      <select id="sortSelect" class="sort-select" onchange="renderProducts()">
+        <option value="featured">Sort: Featured</option>
+        <option value="low-high">Price: Low to High</option>
+        <option value="high-low">Price: High to Low</option>
+      </select>
     </div>
 
     <!-- Products Grid -->
@@ -989,11 +1142,11 @@
       </div>
       <details class="faq-item" open>
         <summary>1. How do I place an order and pay via UPI or QR code?</summary>
-        <p>Add your chosen book to the Bag and open Checkout. Select UPI / QR Payment to scan our QR code or pay directly to <strong>parvez.mubashshir@ptyes</strong>, then tap "Confirm & Place Order on WhatsApp" to send your delivery details.</p>
+        <p>Tap "⚡ Buy Now" or add books to your Bag and open Checkout. Select UPI / QR Payment to scan our QR code or pay directly to <strong>parvez.mubashshir@ptyes</strong>, then tap "Confirm & Place Order on WhatsApp" to send your delivery details.</p>
       </details>
       <details class="faq-item">
         <summary>2. Is Cash on Delivery (COD) available?</summary>
-        <p>Yes, Cash on Delivery (COD) is available across major Indian pincodes. You can choose between UPI Payment and Cash on Delivery right inside the checkout bag.</p>
+        <p>Yes, Cash on Delivery (COD) is available across major Indian pincodes. You can check delivery availability by entering your 6-digit pincode on any product page.</p>
       </details>
       <details class="faq-item">
         <summary>3. How long does delivery take across India?</summary>
@@ -1001,7 +1154,7 @@
       </details>
       <details class="faq-item">
         <summary>4. Can I see a real video of the inside pages before ordering?</summary>
-        <p>Yes. Tap any edition to open the Look Inside preview and click "Ask Real Video on WhatsApp" to receive a live video of the cover, binding, and font clarity.</p>
+        <p>Yes. Tap any edition to open the Product & Inside View and click "Ask Real Video on WhatsApp" to receive a live video of the cover, binding, and font clarity.</p>
       </details>
     </div>
 
@@ -1014,24 +1167,53 @@
 
   <div class="overlay" id="overlay" onclick="closeAll()"></div>
 
-  <!-- Look Inside Modal -->
+  <!-- Flipkart-Style Product Detail & Look Inside Modal -->
   <div class="modal" id="previewModal">
     <button class="modal-close" onclick="closeAll()">✕</button>
-    <span id="modalBadge" style="font-size:11px;font-weight:700;color:#072923;background:#F7F1E3;border:1px solid #D9C9A8;padding:4px 10px;border-radius:6px;"></span>
-    <img id="modalImg" class="modal-preview-img" alt="Inside View" />
-    <h3 id="modalTitle" class="serif" style="font-size:18px;margin-bottom:6px;color:#072923;"></h3>
-    <p id="modalDesc" style="font-size:13px;color:#5A6964;line-height:1.5;margin-bottom:12px;"></p>
-    <div style="display:flex;justify-content:space-between;align-items:center;">
-      <strong id="modalPrice" style="font-size:19px;color:#072923;"></strong>
-      <button id="modalAddBtn" class="bag-btn">+ Add to Bag</button>
+    <span id="modalBadge" style="font-size:11px;font-weight:700;color:#06241E;background:#F8F2E4;border:1px solid #D9C9A8;padding:4px 10px;border-radius:6px;"></span>
+    <img id="modalImg" class="modal-preview-img" alt="Edition View" />
+    <div class="thumb-row">
+      <button type="button" class="thumb-btn active" id="btnViewInside" onclick="switchModalView('inside')">📖 Inside View</button>
+      <button type="button" class="thumb-btn" id="btnViewCover" onclick="switchModalView('cover')">📕 Cover View</button>
+    </div>
+    <h3 id="modalTitle" class="serif" style="font-size:18px;margin-bottom:5px;color:#06241E;"></h3>
+    <div id="modalPriceRow" class="price-line"></div>
+    <p id="modalDesc" style="font-size:12.5px;color:#5A6964;line-height:1.5;margin-bottom:8px;"></p>
+    <ul id="modalHighlights" class="highlights-list"></ul>
+
+    <!-- Flipkart-Style Pincode Delivery Checker -->
+    <div class="pincode-box">
+      <div class="pincode-row">
+        <span style="font-size:12px;font-weight:700;color:#06241E;">📍 Deliver to:</span>
+        <input type="tel" id="pinInput" maxlength="6" placeholder="Enter 6-digit Pincode" />
+        <button type="button" onclick="checkPincode()">Check</button>
+      </div>
+      <div id="pincodeResult" class="pincode-result"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:8px;">
+      <button id="modalAddBtn" class="add-btn" style="padding:11px;font-size:13px;">+ Add to Bag</button>
+      <button id="modalBuyNowBtn" class="buy-now-btn" style="padding:11px;font-size:13px;">⚡ Buy Now</button>
     </div>
     <button id="modalVideoBtn" class="video-wa-btn">📹 Ask Real Video on WhatsApp</button>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal" id="trackModal">
+    <button class="modal-close" onclick="closeAll()">✕</button>
+    <h3 class="serif" style="font-size:18px;color:#06241E;margin-bottom:6px;">📦 Track Your Order</h3>
+    <p style="font-size:12.5px;color:#5A6964;margin-bottom:12px;">Enter your BookNest Order ID (e.g., BN-123456) to check status or request live courier tracking:</p>
+    <div class="form-group">
+      <input type="text" id="trackOrderId" placeholder="Enter Order ID (e.g. BN-482910)" style="text-transform:uppercase;" />
+    </div>
+    <div id="trackResult" style="margin-top:10px;font-size:13px;color:#06241E;"></div>
+    <button class="primary-cta" onclick="checkOrderTracking()">Check Status & Ask on WhatsApp</button>
   </div>
 
   <!-- UPI & QR Code Modal -->
   <div class="modal" id="qrModal">
     <button class="modal-close" onclick="closeAll()">✕</button>
-    <h3 class="serif" style="font-size:18px;color:#072923;margin-bottom:4px;">Scan & Pay via UPI</h3>
+    <h3 class="serif" style="font-size:18px;color:#06241E;margin-bottom:4px;">Scan & Pay via UPI</h3>
     <p style="font-size:12.5px;color:#5A6964;margin-bottom:12px;">Scan with GPay, PhonePe, Paytm, or any UPI app:</p>
     <div class="upi-box">
       <div class="qr-frame">
@@ -1049,7 +1231,7 @@
   <!-- Write Review Modal -->
   <div class="modal" id="reviewModal">
     <button class="modal-close" onclick="closeAll()">✕</button>
-    <h3 class="serif" style="font-size:18px;color:#072923;margin-bottom:8px;">Write a Review</h3>
+    <h3 class="serif" style="font-size:18px;color:#06241E;margin-bottom:8px;">Write a Review</h3>
     <div class="form-group">
       <label>Full Name *</label>
       <input type="text" id="revName" placeholder="Enter your name" />
@@ -1075,7 +1257,7 @@
   <!-- Shopping Bag Drawer -->
   <div class="drawer" id="bagDrawer">
     <div class="drawer-head">
-      <strong class="serif" style="font-size:16px;color:#072923;">Your Shopping Bag</strong>
+      <strong class="serif" style="font-size:16px;color:#06241E;">Your Shopping Bag</strong>
       <button class="modal-close" onclick="closeAll()">✕</button>
     </div>
     <div class="shipping-bar" id="shippingBar">Add ₹999 for Complimentary Delivery!</div>
@@ -1087,7 +1269,7 @@
           <input type="text" id="promoInput" placeholder="Promo code (WELCOME10)" />
           <button onclick="applyPromo()">Apply</button>
         </div>
-        <small id="promoMsg" style="display:block;margin-top:-8px;margin-bottom:8px;color:#0D4238;font-weight:600;"></small>
+        <small id="promoMsg" style="display:block;margin-top:-8px;margin-bottom:8px;color:#0C3F35;font-weight:600;"></small>
 
         <div class="form-group">
           <label>Full Name *</label>
@@ -1111,7 +1293,7 @@
 
         <!-- Live QR Code Inside Checkout -->
         <div id="checkoutQrBox" class="upi-box" style="margin-top:12px;">
-          <strong style="font-size:12.5px;color:#072923;">Scan QR to Pay Exact Order Total</strong>
+          <strong style="font-size:12.5px;color:#06241E;">Scan QR to Pay Exact Order Total</strong>
           <div class="qr-frame">
             <img id="checkoutQrImg" src="" alt="Scan UPI QR" style="width:140px;height:140px;" />
           </div>
@@ -1144,48 +1326,76 @@
         name: "Luxury Gold Velvet Zipper Holy Quran (15 Lines)",
         category: "quran",
         badge: "Bestseller",
+        rating: "4.9",
+        reviewsCount: 148,
         meta: "15 Lines • Velvet Zipper Cover",
         price: 1200,
         mrp: 1599,
         coverImg: "quran-zipper.jpg",
         insideImg: "quran-zipper-inside.jpg",
-        desc: "Premium velvet-finish zipper cover Holy Quran featuring bold, crisp 15-line Arabic calligraphy. Protects pages from dust and ideal for daily recitation or gifting."
+        desc: "Premium velvet-finish zipper cover Holy Quran featuring bold, crisp 15-line Arabic calligraphy. Protects pages from dust and ideal for daily recitation or gifting.",
+        highlights: [
+          "Bold 15-line easy-to-read script on glare-free paper",
+          "Smooth gold-finish protective zipper binding",
+          "Complimentary delivery across India"
+        ]
       },
       {
         id: 2,
         name: "Classic Red Hardbound Holy Quran (Tajweed Edition)",
         category: "quran",
         badge: "Premium Print",
+        rating: "4.8",
+        reviewsCount: 112,
         meta: "Hardbound • Color-Coded Tajweed",
         price: 1099,
         mrp: 1450,
         coverImg: "quran-red.jpg",
         insideImg: "quran-red-inside.jpg",
-        desc: "Durable red hardbound edition printed on high-grade art paper with clear color-coded Tajweed guidelines for accurate recitation."
+        desc: "Durable red hardbound edition printed on high-grade art paper with clear color-coded Tajweed guidelines for accurate recitation.",
+        highlights: [
+          "Color-coded Tajweed rules for smooth pronunciation",
+          "Heavy-duty stitched hardbound cover for lifelong durability",
+          "Complimentary delivery across India"
+        ]
       },
       {
         id: 3,
         name: "Ar-Raheeq Al-Makhtum (The Sealed Nectar)",
         category: "books",
         badge: "Classic Seerah",
+        rating: "4.9",
+        reviewsCount: 94,
         meta: "Hardcover • Complete Biography",
         price: 449,
         mrp: 599,
         coverImg: "sealed-nectar.jpg",
         insideImg: "sealed-nectar.jpg",
-        desc: "Award-winning complete biography of Prophet Muhammad (peace be upon him) by Safi-ur-Rahman al-Mubarakpuri."
+        desc: "Award-winning complete biography of Prophet Muhammad (peace be upon him) by Safi-ur-Rahman al-Mubarakpuri.",
+        highlights: [
+          "Unabridged English edition with clear typography",
+          "Sturdy hardcover binding with ribbon bookmark",
+          "Ideal for personal library and gifting"
+        ]
       },
       {
         id: 4,
         name: "Atomic Habits by James Clear",
         category: "books",
         badge: "Top Rated",
+        rating: "4.8",
+        reviewsCount: 215,
         meta: "Paperback • Self-Mastery",
         price: 349,
         mrp: 499,
         coverImg: "atomic-habits.jpg",
         insideImg: "atomic-habits.jpg",
-        desc: "An actionable guide to building good habits, breaking bad ones, and mastering tiny daily improvements."
+        desc: "An actionable guide to building good habits, breaking bad ones, and mastering tiny daily improvements.",
+        highlights: [
+          "Crisp print on natural cream-toned paper",
+          "Practical frameworks for daily productivity",
+          "Safe bubble-wrapped dispatch"
+        ]
       }
     ];
 
@@ -1210,11 +1420,42 @@
       }
     ];
 
-    let cart = [];
+    let cart = JSON.parse(localStorage.getItem("booknest_cart") || "[]");
+    let wishlist = JSON.parse(localStorage.getItem("booknest_wishlist") || "[]");
     let currentCategory = "all";
     let searchQuery = "";
     let discountPercent = 0;
     let appliedCode = "";
+    let activePreviewProduct = null;
+
+    function saveCart() {
+      localStorage.setItem("booknest_cart", JSON.stringify(cart));
+    }
+
+    function updateWishlistCounts() {
+      document.getElementById("wishCount").innerText = wishlist.length;
+      document.getElementById("savedTabCount").innerText = wishlist.length;
+    }
+
+    function toggleWishlist(id, e) {
+      if (e) e.stopPropagation();
+      if (wishlist.includes(id)) {
+        wishlist = wishlist.filter(item => item !== id);
+        showToast("Removed from Saved");
+      } else {
+        wishlist.push(id);
+        showToast("Saved to Wishlist ❤️");
+      }
+      localStorage.setItem("booknest_wishlist", JSON.stringify(wishlist));
+      updateWishlistCounts();
+      renderProducts();
+    }
+
+    function setWishlistFilter() {
+      const btn = document.getElementById("cat-saved");
+      setCategory("saved", btn);
+      document.getElementById("productsGrid").scrollIntoView({ behavior: "smooth" });
+    }
 
     function buildQrUrl(amount) {
       const upiUri = amount && amount > 0
@@ -1233,9 +1474,9 @@
     function fallbackOwnerPhoto(imgEl) {
       imgEl.onerror = null;
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
-        <rect width="140" height="140" fill="#072923"/>
+        <rect width="140" height="140" fill="#06241E"/>
         <circle cx="70" cy="70" r="62" fill="none" stroke="#C69B4B" stroke-width="3"/>
-        <text x="70" y="86" fill="#EBD39B" font-family="Georgia, serif" font-size="56" font-weight="bold" text-anchor="middle">M</text>
+        <text x="70" y="86" fill="#EDD69F" font-family="Georgia, serif" font-size="56" font-weight="bold" text-anchor="middle">M</text>
       </svg>`;
       imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
@@ -1265,6 +1506,34 @@
       document.getElementById("modalQrImg").src = buildQrUrl(0);
       document.getElementById("qrModal").classList.add("open");
       document.getElementById("overlay").classList.add("open");
+    }
+
+    function openTrackModal() {
+      document.getElementById("dotsMenu").classList.remove("open");
+      document.getElementById("trackResult").innerHTML = "";
+      document.getElementById("trackModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function checkOrderTracking() {
+      const id = document.getElementById("trackOrderId").value.trim().toUpperCase();
+      if (!id) {
+        alert("Please enter your Order ID.");
+        return;
+      }
+      const orders = JSON.parse(localStorage.getItem("booknest_orders") || "[]");
+      const found = orders.find(o => o.id === id);
+      if (found) {
+        document.getElementById("trackResult").innerHTML = `
+          <div style="background:#F8F2E4;padding:10px;border-radius:10px;border:1px solid #DFD2B4;">
+            <strong>Order ${found.id}</strong> • Status: <strong>${found.status}</strong><br/>
+            <span style="font-size:12px;color:#5A6964;">Placed on ${found.createdAt} • Total: ₹${found.total}</span>
+          </div>
+        `;
+      } else {
+        const msg = encodeURIComponent(`Hello ${OWNER_NAME}, please share the tracking status for my BookNest Order ID: ${id}`);
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      }
     }
 
     function openReviewModal() {
@@ -1323,18 +1592,18 @@
 
     function getFallbackSVG(title, badge) {
       const safeTitle = title.replace(/&/g, "and").slice(0, 34);
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="430" viewBox="0 0 400 430">
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="420" viewBox="0 0 400 420">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#06221D"/>
-            <stop offset="100%" stop-color="#16594C"/>
+            <stop offset="0%" stop-color="#051F1A"/>
+            <stop offset="100%" stop-color="#15584B"/>
           </linearGradient>
         </defs>
-        <rect width="400" height="430" fill="url(#g)"/>
-        <rect x="22" y="22" width="356" height="386" rx="14" fill="none" stroke="#C69B4B" stroke-width="2" stroke-opacity="0.8"/>
-        <text x="200" y="130" fill="#EBD39B" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">${badge.toUpperCase()}</text>
-        <text x="200" y="210" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="bold" text-anchor="middle">${safeTitle}</text>
-        <text x="200" y="345" fill="#D5E4DF" font-family="sans-serif" font-size="12" text-anchor="middle">BookNest • ${OWNER_NAME}</text>
+        <rect width="400" height="420" fill="url(#g)"/>
+        <rect x="22" y="22" width="356" height="376" rx="14" fill="none" stroke="#C69B4B" stroke-width="2" stroke-opacity="0.8"/>
+        <text x="200" y="128" fill="#EDD69F" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">${badge.toUpperCase()}</text>
+        <text x="200" y="206" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="bold" text-anchor="middle">${safeTitle}</text>
+        <text x="200" y="340" fill="#D5E4DF" font-family="sans-serif" font-size="12" text-anchor="middle">BookNest • ${OWNER_NAME}</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
@@ -1347,43 +1616,65 @@
 
     function renderProducts() {
       const grid = document.getElementById("productsGrid");
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === "all" || p.category === currentCategory;
+      const sortMode = document.getElementById("sortSelect").value;
+
+      let filtered = products.filter(p => {
+        const matchCat =
+          currentCategory === "all" ? true :
+          currentCategory === "saved" ? wishlist.includes(p.id) :
+          p.category === currentCategory;
         const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
         return matchCat && matchSearch;
       });
 
+      if (sortMode === "low-high") {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (sortMode === "high-low") {
+        filtered.sort((a, b) => b.price - a.price);
+      }
+
       if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5A6964;padding:24px;">No matching books found. Try another keyword.</p>`;
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5A6964;padding:28px;">No matching editions found.</p>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div class="img-box" onclick="openPreview(${p.id})">
-            <span class="badge">${p.badge}</span>
-            <img src="${p.coverImg}" alt="${p.name}" onerror="fallbackCover(this, ${p.id})" />
-            <span class="look-inside-pill">Look Inside</span>
-          </div>
-          <div class="card-body">
-            <div class="card-title">${p.name}</div>
-            <div class="card-meta">${p.meta}</div>
-            <div class="card-footer">
-              <div class="price-wrap">
+      grid.innerHTML = filtered.map(p => {
+        const discountPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+        const isSaved = wishlist.includes(p.id);
+        return `
+          <div class="card">
+            <div class="img-box" onclick="openPreview(${p.id})">
+              <span class="badge">${p.badge}</span>
+              <button type="button" class="wish-btn" onclick="toggleWishlist(${p.id}, event)" aria-label="Save">${isSaved ? "❤️" : "🤍"}</button>
+              <img src="${p.coverImg}" alt="${p.name}" onerror="fallbackCover(this, ${p.id})" />
+              <span class="look-inside-pill">Look Inside</span>
+            </div>
+            <div class="card-body">
+              <div class="rating-row">
+                <span class="rating-pill">${p.rating} ★</span>
+                <span class="rating-count">(${p.reviewsCount})</span>
+              </div>
+              <div class="card-title" onclick="openPreview(${p.id})">${p.name}</div>
+              <div class="card-meta">${p.meta}</div>
+              <div class="price-line">
                 <span class="price">₹${p.price}</span>
                 <span class="mrp">₹${p.mrp}</span>
+                <span class="off-tag">${discountPct}% OFF</span>
               </div>
-              <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
+              <div class="card-actions">
+                <button class="add-btn" onclick="addToCart(${p.id})">+ Bag</button>
+                <button class="buy-now-btn" onclick="buyNow(${p.id})">⚡ Buy Now</button>
+              </div>
             </div>
           </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     function setCategory(cat, btn) {
       currentCategory = cat;
       document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
+      if (btn) btn.classList.add("active");
       renderProducts();
     }
 
@@ -1392,9 +1683,13 @@
       renderProducts();
     }
 
-    function openPreview(id) {
-      const p = products.find(item => item.id === id);
+    function switchModalView(mode) {
+      if (!activePreviewProduct) return;
+      const p = activePreviewProduct;
       const modalImg = document.getElementById("modalImg");
+      document.getElementById("btnViewInside").classList.toggle("active", mode === "inside");
+      document.getElementById("btnViewCover").classList.toggle("active", mode === "cover");
+
       modalImg.dataset.tried = "0";
       modalImg.onerror = function() {
         if (this.dataset.tried === "0" && p.coverImg) {
@@ -1405,17 +1700,58 @@
           this.src = getFallbackSVG(p.name, p.badge);
         }
       };
-      modalImg.src = p.insideImg || p.coverImg;
+      modalImg.src = mode === "inside" ? (p.insideImg || p.coverImg) : p.coverImg;
+    }
 
-      document.getElementById("modalBadge").innerText = "Inside View • " + p.badge;
+    function checkPincode() {
+      const pin = document.getElementById("pinInput").value.trim();
+      const res = document.getElementById("pincodeResult");
+      if (!/^\d{6}$/.test(pin)) {
+        res.style.color = "#B3261E";
+        res.innerText = "Please enter a valid 6-digit Indian pincode.";
+        return;
+      }
+      localStorage.setItem("booknest_pincode", pin);
+      const estDate = new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toLocaleDateString("en-IN", {
+        weekday: "short",
+        day: "numeric",
+        month: "short"
+      });
+      res.style.color = "#136F47";
+      res.innerHTML = `✓ Delivery to <strong>${pin}</strong> by <strong>${estDate}</strong> • Cash on Delivery & UPI Available`;
+    }
+
+    function openPreview(id) {
+      const p = products.find(item => item.id === id);
+      activePreviewProduct = p;
+      switchModalView("inside");
+
+      const discountPct = Math.round(((p.mrp - p.price) / p.mrp) * 100);
+      document.getElementById("modalBadge").innerText = `${p.rating} ★ (${p.reviewsCount} Ratings) • ${p.badge}`;
       document.getElementById("modalTitle").innerText = p.name;
+      document.getElementById("modalPriceRow").innerHTML = `
+        <span class="price" style="font-size:20px;">₹${p.price}</span>
+        <span class="mrp">₹${p.mrp}</span>
+        <span class="off-tag">${discountPct}% OFF</span>
+      `;
       document.getElementById("modalDesc").innerText = p.desc;
-      document.getElementById("modalPrice").innerText = `₹${p.price}`;
+      document.getElementById("modalHighlights").innerHTML = (p.highlights || []).map(h => `<li>${h}</li>`).join("");
+
+      const savedPin = localStorage.getItem("booknest_pincode") || "";
+      document.getElementById("pinInput").value = savedPin;
+      if (savedPin) {
+        checkPincode();
+      } else {
+        document.getElementById("pincodeResult").innerText = "";
+      }
 
       document.getElementById("modalAddBtn").onclick = () => {
         addToCart(p.id);
         closeAll();
-        toggleBag();
+      };
+
+      document.getElementById("modalBuyNowBtn").onclick = () => {
+        buyNow(p.id);
       };
 
       document.getElementById("modalVideoBtn").onclick = () => {
@@ -1441,8 +1777,19 @@
       } else {
         cart.push({ id, qty: 1 });
       }
+      saveCart();
       updateCartUI();
       showToast("Added to Bag!");
+    }
+
+    function buyNow(id) {
+      const existing = cart.find(c => c.id === id);
+      if (!existing) {
+        cart.push({ id, qty: 1 });
+        saveCart();
+      }
+      closeAll();
+      toggleBag();
     }
 
     function changeQty(id, delta) {
@@ -1452,6 +1799,7 @@
       if (item.qty <= 0) {
         cart = cart.filter(c => c.id !== id);
       }
+      saveCart();
       updateCartUI();
     }
 
@@ -1496,12 +1844,13 @@
 
       itemsBox.innerHTML = cart.map(c => {
         const p = products.find(item => item.id === c.id);
+        if (!p) return "";
         subtotal += p.price * c.qty;
         return `
           <div class="cart-item">
             <div>
               <div style="font-size:13px;font-weight:700;">${p.name}</div>
-              <div style="font-size:12px;color:#072923;font-weight:600;">₹${p.price} × ${c.qty}</div>
+              <div style="font-size:12px;color:#06241E;font-weight:600;">₹${p.price} × ${c.qty}</div>
             </div>
             <div class="qty-controls">
               <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
@@ -1528,7 +1877,7 @@
 
       document.getElementById("billBox").innerHTML = `
         <div class="bill-row"><span>Item Total</span><span>₹${subtotal}</span></div>
-        ${discount > 0 ? `<div class="bill-row" style="color:#0D4238;"><span>Discount (${appliedCode})</span><span>-₹${discount}</span></div>` : ""}
+        ${discount > 0 ? `<div class="bill-row" style="color:#0C3F35;"><span>Discount (${appliedCode})</span><span>-₹${discount}</span></div>` : ""}
         <div class="bill-row"><span>Delivery Charge</span><span>${shipping === 0 ? "FREE" : "₹" + shipping}</span></div>
         <div class="bill-row bill-total"><span>Total Payable</span><span>₹${finalTotal}</span></div>
       `;
@@ -1602,6 +1951,7 @@
 
     function closeAll() {
       document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("trackModal").classList.remove("open");
       document.getElementById("qrModal").classList.remove("open");
       document.getElementById("reviewModal").classList.remove("open");
       document.getElementById("bagDrawer").classList.remove("open");
@@ -1609,6 +1959,8 @@
       document.getElementById("overlay").classList.remove("open");
     }
 
+    updateWishlistCounts();
+    updateCartUI();
     renderProducts();
     renderReviews();
   </script>
