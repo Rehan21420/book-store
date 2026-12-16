@@ -1,7 +1,7 @@
 export async function onRequest(context) {
   const url = new URL(context.request.url);
   const targetPath = url.pathname.replace(/^\/api/, "");
-  const targetUrl = "https://dpkbgcshxzeekweswbr.supabase.co" + targetPath + url.search;
+  const targetUrl = "https://dpkbgcshxzxeekweswbr.supabase.co" + targetPath + url.search;
 
   const headers = new Headers();
   const apiKey = context.request.headers.get("apikey");
