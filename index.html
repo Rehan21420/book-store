@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BookNest Owner Admin | Mubashshir</title>
+  <title>BookNest | Luxury Quran Editions & Curated Books</title>
   <style>
     :root {
       --emerald-deep: #0B3B32;
@@ -24,358 +24,1565 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       background: var(--ivory-bg);
       color: var(--text-main);
-      padding-bottom: 40px;
+      padding-bottom: 44px;
     }
 
+    .serif {
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    /* Top Offer Strip */
+    .top-strip {
+      background: var(--emerald-deep);
+      color: #F4EFE6;
+      text-align: center;
+      font-size: 12px;
+      padding: 9px 12px;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid rgba(197, 155, 78, 0.35);
+    }
+    .top-strip span {
+      color: var(--gold-light);
+      font-weight: 700;
+    }
+
+    /* Sticky Header & 3-Dot Menu */
     header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(250, 248, 243, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+    }
+    .brand h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 22px;
+      color: var(--emerald-deep);
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+    .brand small {
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.2px;
+    }
+
+    .header-actions {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .bag-btn {
       background: var(--emerald-deep);
       color: #FFFFFF;
-      padding: 14px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 2px solid var(--gold);
-    }
-
-    .admin-brand h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 19px;
-      color: var(--gold-light);
-    }
-    .admin-brand small {
-      font-size: 11px;
-      color: #D4E4DF;
-    }
-
-    .back-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: var(--gold-light);
-      border: 1px solid rgba(234, 209, 150, 0.45);
-      padding: 7px 13px;
+      border: 1px solid rgba(197, 155, 78, 0.4);
+      padding: 9px 15px;
       border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 700;
-      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(11, 59, 50, 0.18);
     }
 
+    .bag-count {
+      background: var(--gold);
+      color: #162420;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .dots-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--emerald-deep);
+      font-size: 19px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .dots-menu {
+      position: absolute;
+      top: 46px;
+      right: 0;
+      width: 265px;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 16px 36px rgba(11, 59, 50, 0.16);
+      padding: 8px;
+      display: none;
+      z-index: 80;
+    }
+    .dots-menu.open {
+      display: block;
+    }
+
+    .menu-owner-card {
+      padding: 10px;
+      background: linear-gradient(135deg, #F6F3EB 0%, #EFE9DC 100%);
+      border: 1px solid #E3DAC6;
+      border-radius: 12px;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .owner-avatar {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: var(--emerald-deep);
+      flex-shrink: 0;
+    }
+    .menu-owner-card strong {
+      display: block;
+      font-size: 13.5px;
+      color: var(--emerald-deep);
+    }
+    .menu-owner-card span {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.35;
+      display: block;
+    }
+
+    .menu-item {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      padding: 10px 11px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .menu-item:hover {
+      background: #F6F3EB;
+    }
+    .menu-item.admin-link {
+      color: var(--emerald-deep);
+      border-top: 1px solid var(--border);
+      margin-top: 4px;
+      padding-top: 11px;
+      font-weight: 700;
+    }
+
+    /* Container & Hero */
     .container {
-      max-width: 900px;
+      max-width: 980px;
       margin: 0 auto;
       padding: 16px;
     }
 
-    /* PIN Lock Screen */
-    .lock-card {
-      max-width: 380px;
-      margin: 60px auto;
-      background: #FFFFFF;
-      border: 1px solid var(--border);
+    .hero-box {
+      background: linear-gradient(135deg, #092E27 0%, #0F4C42 60%, #175E51 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(197, 155, 78, 0.45);
       border-radius: 20px;
       padding: 24px 20px;
-      text-align: center;
-      box-shadow: 0 12px 30px rgba(11, 59, 50, 0.08);
+      margin-bottom: 18px;
+      box-shadow: 0 12px 28px rgba(11, 59, 50, 0.16);
     }
-    .lock-card h2 {
+    .hero-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(234, 209, 150, 0.4);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .hero-box h2 {
       font-family: Georgia, "Times New Roman", serif;
-      color: var(--emerald-deep);
-      margin-bottom: 6px;
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 8px;
+      color: #FFFFFF;
     }
-    .lock-card input {
+    .hero-box p {
+      font-size: 13px;
+      color: #DCE9E5;
+      line-height: 1.5;
+    }
+
+    /* Search */
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+    .search-input {
       width: 100%;
-      padding: 12px;
+      padding: 12px 16px 12px 42px;
+      border-radius: 14px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 16px;
-      text-align: center;
-      letter-spacing: 4px;
-      margin: 14px 0;
+      background: #FFFFFF;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
     }
-    .primary-btn {
-      width: 100%;
+    .search-input:focus {
+      border-color: var(--gold);
+    }
+    .search-icon {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 15px;
+      color: var(--text-muted);
+    }
+
+    /* Category Pills */
+    .filter-grid {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      scrollbar-width: none;
+    }
+    .filter-grid::-webkit-scrollbar {
+      display: none;
+    }
+    .filter-btn {
+      white-space: nowrap;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--text-main);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .filter-btn.active {
       background: var(--emerald-deep);
       color: var(--gold-light);
+      border-color: var(--emerald-deep);
+    }
+
+    /* Product Cards */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 13px;
+    }
+    @media (min-width: 700px) {
+      .products-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 4px 16px rgba(11, 59, 50, 0.04);
+    }
+
+    .img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      background: #F3EFE6;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .badge {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      background: rgba(11, 59, 50, 0.92);
+      color: var(--gold-light);
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .look-inside-pill {
+      position: absolute;
+      bottom: 9px;
+      right: 9px;
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--emerald-deep);
       border: 1px solid var(--gold);
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .card-body {
       padding: 12px;
-      border-radius: 12px;
-      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      margin-bottom: 4px;
+      color: var(--text-main);
+    }
+    .card-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .price-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+    .price {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+    .mrp {
+      font-size: 11px;
+      color: #929B98;
+      text-decoration: line-through;
+    }
+
+    .add-btn {
+      background: #F4EFE4;
+      color: var(--emerald-deep);
+      border: 1px solid #D9CEB6;
+      padding: 7px 13px;
+      border-radius: 10px;
+      font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
+    .add-btn:active {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+    }
 
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    @media (min-width: 650px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-    .stat-card {
+    /* Section Containers */
+    .section-box {
+      margin-top: 22px;
       background: #FFFFFF;
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 3px 12px rgba(11, 59, 50, 0.03);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 4px 16px rgba(11, 59, 50, 0.03);
     }
-    .stat-card span {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .stat-card strong {
-      font-size: 22px;
-      color: var(--emerald-deep);
-      font-weight: 800;
-    }
-
-    /* Toolbar */
-    .toolbar {
+    .section-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
+      margin-bottom: 12px;
       gap: 10px;
-      margin-bottom: 14px;
     }
-    .toolbar h2 {
+    .section-head h3 {
       font-family: Georgia, "Times New Roman", serif;
       font-size: 18px;
       color: var(--emerald-deep);
     }
-    .refresh-btn {
+
+    .small-outline-btn {
+      background: #F6F3EB;
+      color: var(--emerald-deep);
+      border: 1px solid #D8CEB8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* About Section */
+    .about-card {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    @media (min-width: 640px) {
+      .about-card {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+    .about-photo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .about-photo {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2.5px solid var(--gold);
+      background: var(--emerald-deep);
+      flex-shrink: 0;
+    }
+    .about-text p {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 10px;
+    }
+    .about-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .about-pill {
+      font-size: 11.5px;
+      font-weight: 600;
+      background: #F6F3EB;
+      color: var(--emerald-deep);
+      border: 1px solid #E2D9C5;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* UPI & QR Box */
+    .upi-box {
+      background: linear-gradient(135deg, #F8F5EE 0%, #F1ECE0 100%);
+      border: 1px solid #DFD4BC;
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .qr-frame {
+      background: #FFFFFF;
+      padding: 10px;
+      border-radius: 14px;
+      border: 1.5px solid var(--gold);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: inline-block;
+    }
+    .qr-frame img {
+      width: 165px;
+      height: 165px;
+      display: block;
+      object-fit: contain;
+    }
+    .upi-id-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 1px solid #D5C9B0;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--emerald-deep);
+    }
+    .copy-upi-btn {
       background: var(--emerald-deep);
       color: var(--gold-light);
       border: none;
-      padding: 8px 14px;
+      padding: 4px 10px;
       border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Reviews List */
+    .review-item {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .review-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .stars {
+      color: #C59B4E;
+    }
+    .review-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* FAQ Accordion */
+    details.faq-item {
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    details.faq-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    details.faq-item summary {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 18px;
+      color: var(--gold);
+      font-weight: 800;
+    }
+    details.faq-item[open] summary::after {
+      content: "−";
+    }
+    details.faq-item p {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .store-footer {
+      margin-top: 26px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .store-footer strong {
+      color: var(--emerald-deep);
+    }
+
+    /* Overlays & Modals */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 28, 24, 0.58);
+      z-index: 90;
+      display: none;
+    }
+    .overlay.open {
+      display: block;
+    }
+
+    .modal {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 92%;
+      max-width: 440px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      z-index: 100;
+      display: none;
+      padding: 18px;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, 0.25);
+    }
+    .modal.open {
+      display: block;
+    }
+
+    .modal-close {
+      float: right;
+      background: #F4EFE4;
+      color: var(--emerald-deep);
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .modal-preview-img {
+      width: 100%;
+      height: 250px;
+      object-fit: contain;
+      background: #F8F5EE;
+      border-radius: 14px;
+      margin: 10px 0 12px;
+    }
+
+    .video-wa-btn {
+      width: 100%;
+      margin-top: 10px;
+      background: #F6F3EB;
+      color: var(--emerald-deep);
+      border: 1.5px solid #D6C9AE;
+      padding: 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Shopping Bag Drawer */
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 100%;
+      max-width: 415px;
+      height: 100%;
+      background: #FFFFFF;
+      z-index: 110;
+      display: none;
+      flex-direction: column;
+      box-shadow: -8px 0 28px rgba(0, 0, 0, 0.18);
+    }
+    .drawer.open {
+      display: flex;
+    }
+
+    .drawer-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #FAF8F3;
+    }
+
+    .shipping-bar {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 10px;
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FAF8F3;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .promo-row {
+      display: flex;
+      gap: 8px;
+      margin: 14px 0;
+    }
+    .promo-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+    .promo-row button {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border: none;
+      padding: 0 14px;
+      border-radius: 10px;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Order Card */
-    .order-card {
-      background: #FFFFFF;
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 15px;
-      margin-bottom: 12px;
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.03);
+    .form-group {
+      margin-top: 10px;
     }
-    .order-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-    .order-id {
-      font-weight: 800;
-      color: var(--emerald-deep);
-      font-size: 13.5px;
-    }
-    .order-date {
-      font-size: 11.5px;
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 4px;
       color: var(--text-muted);
     }
-    .order-detail {
-      font-size: 13px;
-      line-height: 1.5;
-      margin-bottom: 8px;
-    }
-    .order-items-box {
-      background: #FAF8F3;
-      border: 1px solid #EAE3D5;
-      padding: 9px 11px;
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      font-size: 12.5px;
-      margin-bottom: 10px;
-    }
-    .order-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .action-btns {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-    .mini-btn {
-      background: #F4EFE4;
-      color: var(--emerald-deep);
-      border: 1px solid #D8CEB8;
-      padding: 6px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    select.status-select {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--gold);
+      font-size: 13.5px;
       background: #FFFFFF;
-      font-size: 12px;
-      font-weight: 700;
+    }
+
+    .bill-box {
+      background: #FAF8F3;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 12px;
+      margin-top: 14px;
+      font-size: 13px;
+    }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+    .bill-total {
+      font-weight: 800;
+      font-size: 15px;
       color: var(--emerald-deep);
+      border-top: 1px solid var(--border);
+      padding-top: 8px;
+      margin-top: 6px;
+    }
+
+    .primary-cta {
+      width: 100%;
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border: 1px solid rgba(197, 155, 78, 0.45);
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 12px;
+      box-shadow: 0 6px 16px rgba(11, 59, 50, 0.2);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 200;
+      display: none;
     }
   </style>
 </head>
 <body>
 
+  <div class="top-strip">
+    Free Delivery above ₹999 • Use code <span>WELCOME10</span> for 10% OFF
+  </div>
+
   <header>
-    <div class="admin-brand">
-      <h1>BookNest Admin</h1>
-      <small>Owner: Mubashshir • UPI: parvez.mubashshir@ptyes</small>
+    <div class="brand">
+      <h1>BookNest</h1>
+      <small>Curated by Mubashshir • All-India Delivery</small>
     </div>
-    <a href="index.html" class="back-btn">← Store</a>
+    <div class="header-actions">
+      <button class="bag-btn" onclick="toggleBag()">
+        🛍️ Bag <span class="bag-count" id="bagCount">0</span>
+      </button>
+      <button class="dots-btn" onclick="toggleDotsMenu(event)" aria-label="Menu">⋮</button>
+
+      <div class="dots-menu" id="dotsMenu">
+        <div class="menu-owner-card">
+          <img src="owner.jpg" alt="Mubashshir" class="owner-avatar" onerror="fallbackOwnerPhoto(this)" />
+          <div>
+            <strong>Mubashshir</strong>
+            <span>Founder, BookNest<br />+91 92298 67063</span>
+          </div>
+        </div>
+        <button class="menu-item" onclick="scrollToSection('aboutSection')">🏛️ About Us</button>
+        <button class="menu-item" onclick="openQrModal()">📲 UPI ID & QR Code</button>
+        <button class="menu-item" onclick="scrollToSection('reviewsSection')">⭐ Customer Reviews</button>
+        <button class="menu-item" onclick="scrollToSection('faqSection')">❓ FAQ</button>
+        <button class="menu-item" onclick="chatWithOwner()">💬 Chat on WhatsApp</button>
+        <button class="menu-item admin-link" onclick="openAdminPanel()">🔐 Owner Admin Panel</button>
+      </div>
+    </div>
   </header>
 
   <div class="container">
-    <!-- Lock View -->
-    <div id="lockView" class="lock-card" style="display:none;">
-      <h2>Owner Verification</h2>
-      <p style="font-size:13px;color:#5C6B66;">Mubashshir, apna 4-digit Admin PIN daalein:</p>
-      <input type="password" id="pinInput" maxlength="6" placeholder="••••" />
-      <button class="primary-btn" onclick="unlockAdmin()">Unlock Dashboard</button>
+    <!-- Hero -->
+    <div class="hero-box">
+      <span class="hero-tag">Luxury Editions • Trusted Across India</span>
+      <h2>Fine Holy Quran Editions & Timeless Books</h2>
+      <p>Personally inspected and packed with care by Mubashshir. Tap any edition to look inside or request a live video on WhatsApp.</p>
     </div>
 
-    <!-- Dashboard View -->
-    <div id="dashboardView" style="display:none;">
-      <div class="stats-grid">
-        <div class="stat-card">
-          <span>Total Orders</span>
-          <strong id="statOrders">0</strong>
+    <!-- Search -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Search Velvet Quran, Red Hardbound Quran, Seerat, Atomic Habits..." oninput="handleSearch()" />
+    </div>
+
+    <!-- Category Filters -->
+    <div class="filter-grid">
+      <button class="filter-btn active" onclick="setCategory('all', this)">All Collection</button>
+      <button class="filter-btn" onclick="setCategory('quran', this)">Holy Quran</button>
+      <button class="filter-btn" onclick="setCategory('books', this)">Books</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="productsGrid"></div>
+
+    <!-- About Section -->
+    <div class="section-box" id="aboutSection">
+      <div class="section-head">
+        <h3>About BookNest & Founder</h3>
+        <button class="small-outline-btn" onclick="openQrModal()">📲 Scan & Pay</button>
+      </div>
+      <div class="about-card">
+        <div class="about-photo-wrap">
+          <img src="owner.jpg" alt="Mubashshir - Founder of BookNest" class="about-photo" onerror="fallbackOwnerPhoto(this)" />
+          <div>
+            <strong style="font-size:15px;color:var(--emerald-deep);display:block;">Mubashshir</strong>
+            <span style="font-size:12px;color:var(--text-muted);">Founder & Curator, BookNest</span>
+          </div>
         </div>
-        <div class="stat-card">
-          <span>Total Sales</span>
-          <strong id="statSales">₹0</strong>
-        </div>
-        <div class="stat-card">
-          <span>Pending</span>
-          <strong id="statPending">0</strong>
-        </div>
-        <div class="stat-card">
-          <span>Delivered</span>
-          <strong id="statDelivered">0</strong>
+        <div class="about-text">
+          <p>Assalamu Alaikum! BookNest was founded with a simple commitment: delivering crisp, authentic Holy Quran editions and timeless books to every doorstep in India with honest pricing and protective packaging. Every order is personally verified before dispatch.</p>
+          <div class="about-badges">
+            <span class="about-pill">✓ 100% Authentic Print</span>
+            <span class="about-pill">✓ Live Video Before Dispatch</span>
+            <span class="about-pill">✓ UPI & COD Available</span>
+          </div>
         </div>
       </div>
+    </div>
 
-      <div class="toolbar">
-        <h2>Customer Orders</h2>
-        <button class="refresh-btn" onclick="renderOrders()">↻ Refresh</button>
+    <!-- Customer Reviews Section -->
+    <div class="section-box" id="reviewsSection">
+      <div class="section-head">
+        <h3>Customer Reviews</h3>
+        <button class="small-outline-btn" onclick="openReviewModal()">✍️ Write a Review</button>
       </div>
+      <div id="reviewsList"></div>
+    </div>
 
-      <div id="ordersList"></div>
+    <!-- FAQ Section (At Bottom) -->
+    <div class="section-box" id="faqSection">
+      <div class="section-head">
+        <h3>Frequently Asked Questions (FAQ)</h3>
+      </div>
+      <details class="faq-item" open>
+        <summary>1. How do I place an order and pay via UPI or QR code?</summary>
+        <p>Add your chosen book to the Bag and open Checkout. Select UPI / QR Payment to scan our QR code or pay directly to <strong>parvez.mubashshir@ptyes</strong>, then tap "Place Order & Send on WhatsApp" to confirm your address.</p>
+      </details>
+      <details class="faq-item">
+        <summary>2. Is Cash on Delivery (COD) available?</summary>
+        <p>Yes, Cash on Delivery (COD) is available across major Indian pincodes. You can choose between UPI Payment and Cash on Delivery right inside the checkout drawer.</p>
+      </details>
+      <details class="faq-item">
+        <summary>3. How long does delivery take across India?</summary>
+        <p>Orders are dispatched within 24–48 hours in multi-layer bubble wrap, and tracking details are shared directly on WhatsApp (+91 92298 67063). Delivery typically takes 4 to 6 working days.</p>
+      </details>
+      <details class="faq-item">
+        <summary>4. Can I see a real video of the inside pages before ordering?</summary>
+        <p>Yes. Tap any product to open the Look Inside view and click "Ask Real Video on WhatsApp" to receive a live video of the cover, binding, and font clarity.</p>
+      </details>
+    </div>
+
+    <!-- Footer -->
+    <div class="store-footer">
+      <strong>BookNest India</strong> • Founded & Managed by <strong>Mubashshir</strong><br />
+      WhatsApp Support: +91 92298 67063 • UPI ID: <strong>parvez.mubashshir@ptyes</strong>
     </div>
   </div>
 
+  <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+  <!-- Look Inside Modal -->
+  <div class="modal" id="previewModal">
+    <button class="modal-close" onclick="closeAll()">✕</button>
+    <span id="modalBadge" style="font-size:11px;font-weight:700;color:#0B3B32;background:#F4EFE4;border:1px solid #D9CEB6;padding:4px 10px;border-radius:6px;"></span>
+    <img id="modalImg" class="modal-preview-img" alt="Inside View" />
+    <h3 id="modalTitle" class="serif" style="font-size:18px;margin-bottom:6px;color:#0B3B32;"></h3>
+    <p id="modalDesc" style="font-size:13px;color:#5C6B66;line-height:1.5;margin-bottom:12px;"></p>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong id="modalPrice" style="font-size:19px;color:#0B3B32;"></strong>
+      <button id="modalAddBtn" class="bag-btn">+ Add to Bag</button>
+    </div>
+    <button id="modalVideoBtn" class="video-wa-btn">📹 Ask Real Video on WhatsApp</button>
+  </div>
+
+  <!-- UPI & QR Code Modal -->
+  <div class="modal" id="qrModal">
+    <button class="modal-close" onclick="closeAll()">✕</button>
+    <h3 class="serif" style="font-size:18px;color:#0B3B32;margin-bottom:4px;">Scan & Pay via UPI</h3>
+    <p style="font-size:12.5px;color:#5C6B66;margin-bottom:12px;">Scan with GPay, PhonePe, Paytm, or any UPI app:</p>
+    <div class="upi-box">
+      <div class="qr-frame">
+        <img id="modalQrImg" src="" alt="BookNest UPI QR Code" />
+      </div>
+      <div class="upi-id-pill">
+        <span>parvez.mubashshir@ptyes</span>
+        <button class="copy-upi-btn" onclick="copyUpiId()">Copy</button>
+      </div>
+      <small style="font-size:11.5px;color:#5C6B66;">Banking Name: <strong>Mubashshir Parvez</strong></small>
+    </div>
+    <button class="primary-cta" onclick="chatWithOwner()">Send Payment Screenshot on WhatsApp</button>
+  </div>
+
+  <!-- Write Review Modal -->
+  <div class="modal" id="reviewModal">
+    <button class="modal-close" onclick="closeAll()">✕</button>
+    <h3 class="serif" style="font-size:18px;color:#0B3B32;margin-bottom:8px;">Write a Review</h3>
+    <div class="form-group">
+      <label>Full Name *</label>
+      <input type="text" id="revName" placeholder="Enter your name" />
+    </div>
+    <div class="form-group">
+      <label>City *</label>
+      <input type="text" id="revCity" placeholder="e.g., Patna, Aligarh, New Delhi" />
+    </div>
+    <div class="form-group">
+      <label>Rating</label>
+      <select id="revRating">
+        <option value="★★★★★">★★★★★ (5 Stars - Excellent)</option>
+        <option value="★★★★☆">★★★★☆ (4 Stars - Very Good)</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Your Experience *</label>
+      <textarea id="revText" rows="3" placeholder="Share your feedback on print quality and delivery..."></textarea>
+    </div>
+    <button class="primary-cta" onclick="submitReview()">Submit Review</button>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer" id="bagDrawer">
+    <div class="drawer-head">
+      <strong class="serif" style="font-size:16px;color:#0B3B32;">Your Shopping Bag</strong>
+      <button class="modal-close" onclick="closeAll()">✕</button>
+    </div>
+    <div class="shipping-bar" id="shippingBar">Add ₹999 for FREE Delivery!</div>
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+
+      <div id="checkoutSection" style="display:none;">
+        <div class="promo-row">
+          <input type="text" id="promoInput" placeholder="Promo code (WELCOME10)" />
+          <button onclick="applyPromo()">Apply</button>
+        </div>
+        <small id="promoMsg" style="display:block;margin-top:-8px;margin-bottom:8px;color:#145448;font-weight:600;"></small>
+
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="custName" placeholder="Enter your full name" />
+        </div>
+        <div class="form-group">
+          <label>Mobile / WhatsApp Number *</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile number" />
+        </div>
+        <div class="form-group">
+          <label>Complete Delivery Address & Pincode *</label>
+          <textarea id="custAddress" rows="2" placeholder="House/Street, Locality, City, State, Pincode"></textarea>
+        </div>
+        <div class="form-group">
+          <label>Payment Mode</label>
+          <select id="payMode" onchange="toggleCheckoutQr()">
+            <option value="UPI / QR Payment (parvez.mubashshir@ptyes)">UPI / QR Payment (Fast Dispatch)</option>
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+          </select>
+        </div>
+
+        <!-- Live QR Code Inside Checkout -->
+        <div id="checkoutQrBox" class="upi-box" style="margin-top:12px;">
+          <strong style="font-size:12.5px;color:#0B3B32;">Scan QR to Pay Exact Order Total</strong>
+          <div class="qr-frame">
+            <img id="checkoutQrImg" src="" alt="Scan UPI QR" style="width:140px;height:140px;" />
+          </div>
+          <div class="upi-id-pill">
+            <span>parvez.mubashshir@ptyes</span>
+            <button type="button" class="copy-upi-btn" onclick="copyUpiId()">Copy</button>
+          </div>
+        </div>
+
+        <div class="bill-box" id="billBox"></div>
+
+        <button class="primary-cta" onclick="placeWhatsAppOrder()">
+          Place Order & Send on WhatsApp ➔
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Added to Bag!</div>
+
   <script>
+    const OWNER_NAME = "Mubashshir";
+    const WHATSAPP_NUMBER = "919229867063";
+    const UPI_ID = "parvez.mubashshir@ptyes";
     const OWNER_PIN = "7860";
 
-    function checkAuth() {
-      if (sessionStorage.getItem("booknest_admin_auth") === "1") {
-        document.getElementById("lockView").style.display = "none";
-        document.getElementById("dashboardView").style.display = "block";
-        renderOrders();
-      } else {
-        document.getElementById("lockView").style.display = "block";
-        document.getElementById("dashboardView").style.display = "none";
+    const products = [
+      {
+        id: 1,
+        name: "Luxury Gold Velvet Zipper Holy Quran (15 Lines)",
+        category: "quran",
+        badge: "Bestseller",
+        meta: "15 Lines • Velvet Zipper Cover",
+        price: 1200,
+        mrp: 1599,
+        coverImg: "quran-zipper.jpg",
+        insideImg: "quran-zipper-inside.jpg",
+        desc: "Premium velvet-finish zipper cover Holy Quran featuring bold, crisp 15-line Arabic calligraphy. Protects pages from dust and ideal for daily recitation or Ramadan gifting."
+      },
+      {
+        id: 2,
+        name: "Classic Red Hardbound Holy Quran (Tajweed Edition)",
+        category: "quran",
+        badge: "Premium Print",
+        meta: "Hardbound • Color-Coded Tajweed",
+        price: 1099,
+        mrp: 1450,
+        coverImg: "quran-red.jpg",
+        insideImg: "quran-red-inside.jpg",
+        desc: "Durable red hardbound edition printed on high-grade art paper with clear color-coded Tajweed guidelines for accurate recitation."
+      },
+      {
+        id: 3,
+        name: "Ar-Raheeq Al-Makhtum (The Sealed Nectar)",
+        category: "books",
+        badge: "Classic Seerah",
+        meta: "Hardcover • Complete Biography",
+        price: 449,
+        mrp: 599,
+        coverImg: "sealed-nectar.jpg",
+        insideImg: "sealed-nectar.jpg",
+        desc: "Award-winning complete biography of Prophet Muhammad (peace be upon him) by Safi-ur-Rahman al-Mubarakpuri."
+      },
+      {
+        id: 4,
+        name: "Atomic Habits by James Clear",
+        category: "books",
+        badge: "Top Rated",
+        meta: "Paperback • Self-Mastery",
+        price: 349,
+        mrp: 499,
+        coverImg: "atomic-habits.jpg",
+        insideImg: "atomic-habits.jpg",
+        desc: "An actionable guide to building good habits, breaking bad ones, and mastering tiny daily improvements."
       }
+    ];
+
+    const defaultReviews = [
+      {
+        name: "Aamir Siddiqui",
+        city: "Aligarh",
+        rating: "★★★★★",
+        text: "The Velvet Zipper Quran has crisp print quality and sturdy binding. Arrived safely in neat bubble wrap."
+      },
+      {
+        name: "Fatima Khan",
+        city: "Patna",
+        rating: "★★★★★",
+        text: "Ordered the Red Hardbound Quran for my parents. Mubashshir shared a real video on WhatsApp before dispatch. Very reliable service."
+      },
+      {
+        name: "Zaid Ahmad",
+        city: "Lucknow",
+        rating: "★★★★★",
+        text: "Received The Sealed Nectar and Atomic Habits within 4 days. Great paper quality and fair pricing."
+      }
+    ];
+
+    let cart = [];
+    let currentCategory = "all";
+    let searchQuery = "";
+    let discountPercent = 0;
+    let appliedCode = "";
+
+    function buildQrUrl(amount) {
+      const upiUri = amount && amount > 0
+        ? `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(OWNER_NAME)}&am=${amount}&cu=INR`
+        : `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(OWNER_NAME)}&cu=INR`;
+      return `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(upiUri)}`;
     }
 
-    function unlockAdmin() {
-      const val = document.getElementById("pinInput").value.trim();
-      if (val === OWNER_PIN) {
+    function copyUpiId() {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(UPI_ID);
+      }
+      showToast("UPI ID Copied: " + UPI_ID);
+    }
+
+    function fallbackOwnerPhoto(imgEl) {
+      imgEl.onerror = null;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="140" viewBox="0 0 140 140">
+        <rect width="140" height="140" fill="#0B3B32"/>
+        <circle cx="70" cy="70" r="62" fill="none" stroke="#C59B4E" stroke-width="3"/>
+        <text x="70" y="86" fill="#EAD196" font-family="Georgia, serif" font-size="56" font-weight="bold" text-anchor="middle">M</text>
+      </svg>`;
+      imgEl.src = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function toggleDotsMenu(e) {
+      e.stopPropagation();
+      document.getElementById("dotsMenu").classList.toggle("open");
+    }
+
+    document.addEventListener("click", () => {
+      document.getElementById("dotsMenu").classList.remove("open");
+    });
+
+    function scrollToSection(id) {
+      document.getElementById("dotsMenu").classList.remove("open");
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function chatWithOwner() {
+      const msg = encodeURIComponent(`Assalamu Alaikum ${OWNER_NAME}, I would like to inquire about books on BookNest.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    }
+
+    function openQrModal() {
+      document.getElementById("dotsMenu").classList.remove("open");
+      document.getElementById("modalQrImg").src = buildQrUrl(0);
+      document.getElementById("qrModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function openReviewModal() {
+      document.getElementById("reviewModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function openAdminPanel() {
+      document.getElementById("dotsMenu").classList.remove("open");
+      const pin = prompt("Enter 4-digit Owner Admin PIN:");
+      if (pin === OWNER_PIN) {
         sessionStorage.setItem("booknest_admin_auth", "1");
-        checkAuth();
-      } else {
-        alert("Galat PIN! Kripya sahi PIN daalein.");
+        window.location.href = "admin.html";
+      } else if (pin !== null) {
+        alert(`Incorrect PIN. Restricted to store owner (${OWNER_NAME}).`);
       }
     }
 
-    function updateStatus(index, newStatus) {
-      const orders = JSON.parse(localStorage.getItem("booknest_orders") || "[]");
-      if (orders[index]) {
-        orders[index].status = newStatus;
-        localStorage.setItem("booknest_orders", JSON.stringify(orders));
-        renderOrders();
-      }
+    function renderReviews() {
+      const saved = JSON.parse(localStorage.getItem("booknest_reviews") || "[]");
+      const allReviews = [...saved, ...defaultReviews];
+      document.getElementById("reviewsList").innerHTML = allReviews.map(r => `
+        <div class="review-item">
+          <div class="review-head">
+            <span>${r.name} • ${r.city}</span>
+            <span class="stars">${r.rating}</span>
+          </div>
+          <p class="review-text">${r.text}</p>
+        </div>
+      `).join("");
     }
 
-    function deleteOrder(index) {
-      if (!confirm("Kya aap is order record ko hatana chahte hain?")) return;
-      const orders = JSON.parse(localStorage.getItem("booknest_orders") || "[]");
-      orders.splice(index, 1);
-      localStorage.setItem("booknest_orders", JSON.stringify(orders));
-      renderOrders();
-    }
+    function submitReview() {
+      const name = document.getElementById("revName").value.trim();
+      const city = document.getElementById("revCity").value.trim();
+      const rating = document.getElementById("revRating").value;
+      const text = document.getElementById("revText").value.trim();
 
-    function copyAddr(text) {
-      if (navigator.clipboard) navigator.clipboard.writeText(text);
-      alert("Address copy ho gaya!");
-    }
-
-    function renderOrders() {
-      const orders = JSON.parse(localStorage.getItem("booknest_orders") || "[]");
-      const totalSales = orders.reduce((sum, o) => sum + (Number(o.total) || 0), 0);
-      const pendingCount = orders.filter(o => o.status === "Pending").length;
-      const deliveredCount = orders.filter(o => o.status === "Delivered").length;
-
-      document.getElementById("statOrders").innerText = orders.length;
-      document.getElementById("statSales").innerText = "₹" + totalSales;
-      document.getElementById("statPending").innerText = pendingCount;
-      document.getElementById("statDelivered").innerText = deliveredCount;
-
-      const list = document.getElementById("ordersList");
-      if (orders.length === 0) {
-        list.innerHTML = `<div class="order-card" style="text-align:center;color:#5C6B66;padding:28px;">Abhi tak koi order nahi aaya hai. Jaise hi customer Bag se order karega, yahan aur aapke WhatsApp par dikhega.</div>`;
+      if (!name || !city || !text) {
+        alert("Please enter your Name, City, and Review.");
         return;
       }
 
-      list.innerHTML = orders.map((o, idx) => `
-        <div class="order-card">
-          <div class="order-top">
-            <span class="order-id">${o.id} • ₹${o.total}</span>
-            <span class="order-date">${o.createdAt}</span>
+      const saved = JSON.parse(localStorage.getItem("booknest_reviews") || "[]");
+      saved.unshift({ name, city, rating, text });
+      localStorage.setItem("booknest_reviews", JSON.stringify(saved));
+
+      document.getElementById("revName").value = "";
+      document.getElementById("revCity").value = "";
+      document.getElementById("revText").value = "";
+
+      closeAll();
+      renderReviews();
+      showToast("Thank you! Your review has been posted.");
+    }
+
+    function getFallbackSVG(title, badge) {
+      const safeTitle = title.replace(/&/g, "and").slice(0, 34);
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="430" viewBox="0 0 400 430">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#092E27"/>
+            <stop offset="100%" stop-color="#145448"/>
+          </linearGradient>
+        </defs>
+        <rect width="400" height="430" fill="url(#g)"/>
+        <rect x="22" y="22" width="356" height="386" rx="14" fill="none" stroke="#C59B4E" stroke-width="2" stroke-opacity="0.75"/>
+        <text x="200" y="130" fill="#EAD196" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">${badge.toUpperCase()}</text>
+        <text x="200" y="210" fill="#FFFFFF" font-family="Georgia, serif" font-size="18" font-weight="bold" text-anchor="middle">${safeTitle}</text>
+        <text x="200" y="345" fill="#D5E4DF" font-family="sans-serif" font-size="12" text-anchor="middle">BookNest • ${OWNER_NAME}</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
+
+    function fallbackCover(imgEl, id) {
+      const p = products.find(item => item.id === id);
+      imgEl.onerror = null;
+      imgEl.src = p ? getFallbackSVG(p.name, p.badge) : "";
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      const filtered = products.filter(p => {
+        const matchCat = currentCategory === "all" || p.category === currentCategory;
+        const matchSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+        return matchCat && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#5C6B66;padding:24px;">No matching books found. Try another keyword.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <div class="card">
+          <div class="img-box" onclick="openPreview(${p.id})">
+            <span class="badge">${p.badge}</span>
+            <img src="${p.coverImg}" alt="${p.name}" onerror="fallbackCover(this, ${p.id})" />
+            <span class="look-inside-pill">Look Inside</span>
           </div>
-          <div class="order-detail">
-            <strong>${o.customer_name}</strong> (${o.phone})<br />
-            <span style="color:#5C6B66;">${o.address}</span><br />
-            <span style="font-size:12px;color:#145448;font-weight:600;">Payment: ${o.payment_mode}</span>
-          </div>
-          <div class="order-items-box">${o.items}</div>
-          <div class="order-actions">
-            <div class="action-btns">
-              <a class="mini-btn" href="https://wa.me/91${o.phone.replace(/\D/g,'').slice(-10)}" target="_blank">💬 WhatsApp</a>
-              <button class="mini-btn" onclick="copyAddr('${o.customer_name}, ${o.phone}, ${o.address.replace(/'/g, "")}')">📋 Copy Address</button>
-              <button class="mini-btn" style="color:#A32A29;" onclick="deleteOrder(${idx})">🗑️</button>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-meta">${p.meta}</div>
+            <div class="card-footer">
+              <div class="price-wrap">
+                <span class="price">₹${p.price}</span>
+                <span class="mrp">₹${p.mrp}</span>
+              </div>
+              <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
             </div>
-            <select class="status-select" onchange="updateStatus(${idx}, this.value)">
-              <option value="Pending" ${o.status === "Pending" ? "selected" : ""}>⏳ Pending</option>
-              <option value="Dispatched" ${o.status === "Dispatched" ? "selected" : ""}>🚚 Dispatched</option>
-              <option value="Delivered" ${o.status === "Delivered" ? "selected" : ""}>✅ Delivered</option>
-            </select>
           </div>
         </div>
       `).join("");
     }
 
-    checkAuth();
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderProducts();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById("searchInput").value.trim().toLowerCase();
+      renderProducts();
+    }
+
+    function openPreview(id) {
+      const p = products.find(item => item.id === id);
+      const modalImg = document.getElementById("modalImg");
+      modalImg.dataset.tried = "0";
+      modalImg.onerror = function() {
+        if (this.dataset.tried === "0" && p.coverImg) {
+          this.dataset.tried = "1";
+          this.src = p.coverImg;
+        } else {
+          this.onerror = null;
+          this.src = getFallbackSVG(p.name, p.badge);
+        }
+      };
+      modalImg.src = p.insideImg || p.coverImg;
+
+      document.getElementById("modalBadge").innerText = "Inside View • " + p.badge;
+      document.getElementById("modalTitle").innerText = p.name;
+      document.getElementById("modalDesc").innerText = p.desc;
+      document.getElementById("modalPrice").innerText = `₹${p.price}`;
+
+      document.getElementById("modalAddBtn").onclick = () => {
+        addToCart(p.id);
+        closeAll();
+        toggleBag();
+      };
+
+      document.getElementById("modalVideoBtn").onclick = () => {
+        const msg = encodeURIComponent(`Assalamu Alaikum ${OWNER_NAME}, please share a real video of "${p.name}" (₹${p.price}) and its inside pages.`);
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+      };
+
+      document.getElementById("previewModal").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+    }
+
+    function showToast(text) {
+      const t = document.getElementById("toast");
+      t.innerText = text;
+      t.style.display = "block";
+      setTimeout(() => { t.style.display = "none"; }, 2000);
+    }
+
+    function addToCart(id) {
+      const existing = cart.find(c => c.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id, qty: 1 });
+      }
+      updateCartUI();
+      showToast("Added to Bag!");
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(c => c.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(c => c.id !== id);
+      }
+      updateCartUI();
+    }
+
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (code === "WELCOME10" || code === "BOOKNEST10") {
+        discountPercent = 10;
+        appliedCode = code;
+        msg.innerText = `Promo code "${code}" applied! 10% discount unlocked.`;
+      } else {
+        discountPercent = 0;
+        appliedCode = "";
+        msg.innerText = "Invalid promo code. Try WELCOME10";
+      }
+      updateCartUI();
+    }
+
+    function toggleCheckoutQr() {
+      const mode = document.getElementById("payMode").value;
+      const qrBox = document.getElementById("checkoutQrBox");
+      qrBox.style.display = mode.startsWith("UPI") ? "flex" : "none";
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, i) => sum + i.qty, 0);
+      document.getElementById("bagCount").innerText = totalItems;
+
+      const itemsBox = document.getElementById("cartItems");
+      const checkoutSec = document.getElementById("checkoutSection");
+      const shipBar = document.getElementById("shippingBar");
+
+      if (cart.length === 0) {
+        itemsBox.innerHTML = `<p style="text-align:center;color:#5C6B66;padding:30px 0;">Your bag is empty. Add a book to get started!</p>`;
+        checkoutSec.style.display = "none";
+        shipBar.innerText = "Add ₹999 for FREE Delivery!";
+        return;
+      }
+
+      checkoutSec.style.display = "block";
+      let subtotal = 0;
+
+      itemsBox.innerHTML = cart.map(c => {
+        const p = products.find(item => item.id === c.id);
+        subtotal += p.price * c.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <div style="font-size:13px;font-weight:700;">${p.name}</div>
+              <div style="font-size:12px;color:#0B3B32;font-weight:600;">₹${p.price} × ${c.qty}</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
+              <span style="font-size:13px;font-weight:700;">${c.qty}</span>
+              <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const discount = Math.round((subtotal * discountPercent) / 100);
+      const afterDiscount = subtotal - discount;
+      const shipping = afterDiscount >= 999 ? 0 : 60;
+      const finalTotal = afterDiscount + shipping;
+
+      if (afterDiscount >= 999) {
+        shipBar.innerText = "🎉 Congratulations! You unlocked FREE Delivery!";
+      } else {
+        shipBar.innerText = `Add ₹${999 - afterDiscount} more for FREE Delivery!`;
+      }
+
+      document.getElementById("checkoutQrImg").src = buildQrUrl(finalTotal);
+      toggleCheckoutQr();
+
+      document.getElementById("billBox").innerHTML = `
+        <div class="bill-row"><span>Item Total</span><span>₹${subtotal}</span></div>
+        ${discount > 0 ? `<div class="bill-row" style="color:#145448;"><span>Discount (${appliedCode})</span><span>-₹${discount}</span></div>` : ""}
+        <div class="bill-row"><span>Delivery Charge</span><span>${shipping === 0 ? "FREE" : "₹" + shipping}</span></div>
+        <div class="bill-row bill-total"><span>Total Payable</span><span>₹${finalTotal}</span></div>
+      `;
+    }
+
+    function placeWhatsAppOrder() {
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const address = document.getElementById("custAddress").value.trim();
+      const payMode = document.getElementById("payMode").value;
+
+      if (!name || !phone || !address) {
+        alert("Please enter your Full Name, Mobile Number, and Complete Delivery Address.");
+        return;
+      }
+
+      let subtotal = 0;
+      const lines = cart.map((c, idx) => {
+        const p = products.find(item => item.id === c.id);
+        subtotal += p.price * c.qty;
+        return `${idx + 1}. ${p.name} (x${c.qty}) - ₹${p.price * c.qty}`;
+      });
+
+      const discount = Math.round((subtotal * discountPercent) / 100);
+      const afterDiscount = subtotal - discount;
+      const shipping = afterDiscount >= 999 ? 0 : 60;
+      const finalTotal = afterDiscount + shipping;
+
+      const orderRecord = {
+        id: "BN-" + Math.floor(100000 + Math.random() * 900000),
+        createdAt: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" }),
+        customer_name: name,
+        phone: phone,
+        address: address,
+        items: lines.join(" | "),
+        total: finalTotal,
+        payment_mode: payMode,
+        status: "Pending"
+      };
+      const existingOrders = JSON.parse(localStorage.getItem("booknest_orders") || "[]");
+      existingOrders.unshift(orderRecord);
+      localStorage.setItem("booknest_orders", JSON.stringify(existingOrders));
+
+      const message = [
+        `*New Order - BookNest (${OWNER_NAME})*`,
+        `Order ID: ${orderRecord.id}`,
+        ``,
+        `*Items:*`,
+        ...lines,
+        ``,
+        `Subtotal: ₹${subtotal}`,
+        discount > 0 ? `Promo (${appliedCode}): -₹${discount}` : null,
+        `Delivery: ${shipping === 0 ? "FREE" : "₹" + shipping}`,
+        `*Final Total: ₹${finalTotal}*`,
+        `Payment Mode: ${payMode}`,
+        ``,
+        `*Customer Details:*`,
+        `Name: ${name}`,
+        `Phone: ${phone}`,
+        `Address: ${address}`
+      ].filter(Boolean).join("\n");
+
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    function toggleBag() {
+      document.getElementById("bagDrawer").classList.add("open");
+      document.getElementById("overlay").classList.add("open");
+      updateCartUI();
+    }
+
+    function closeAll() {
+      document.getElementById("previewModal").classList.remove("open");
+      document.getElementById("qrModal").classList.remove("open");
+      document.getElementById("reviewModal").classList.remove("open");
+      document.getElementById("bagDrawer").classList.remove("open");
+      document.getElementById("dotsMenu").classList.remove("open");
+      document.getElementById("overlay").classList.remove("open");
+    }
+
+    renderProducts();
+    renderReviews();
   </script>
 </body>
 </html>
