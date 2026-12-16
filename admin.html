@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BookNest Admin – Orders Dashboard | Mubashshir</title>
   <link href="https://fonts.googleapis.com/css2?family=Lora:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root { --bg: #FAF9F6; --white: #FFFFFF; --mint: #EAF3EF; --teal: #0F4C42; --coral: #E76F51; --text: #132A26; --muted: #526863; --border: #DCE7E2; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -57,8 +56,10 @@
   </div>
   <script>
     const ADMIN_PIN = "7860";
-    const SUPABASE_URL = "https://dpkbgcshxzeekweswbr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_E6d9b1I5sOBDbPdgj1YumQ_KAPmQ__8";
+    const API_BASE = location.hostname.includes("pages.dev")
+      ? "/api/rest/v1"
+      : "https://dpkbgcshxzeekweswbr.supabase.co/rest/v1";
 
     function unlockAdmin() {
       const pin = document.getElementById("pinInput").value.trim();
@@ -73,27 +74,18 @@
       list.innerHTML = "<p style='color:var(--muted);font-size:13px;'>Loading orders...</p>";
 
       try {
-        let ordersData = null;
-
-        if (window.supabase && typeof window.supabase.createClient === "function") {
-          const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-          const { data, error } = await db.from("orders").select("*").order("created_at", { ascending: false });
-          if (error) throw new Error(error.message);
-          ordersData = data;
-        } else {
-          const res = await fetch(`${SUPABASE_URL}/rest/v1/orders?select=*&order=created_at.desc`, {
-            headers: { "apikey": SUPABASE_KEY }
-          });
-          if (!res.ok) throw new Error("Database connection error (" + res.status + ")");
-          ordersData = await res.json();
-        }
+        const res = await fetch(`${API_BASE}/orders?select=*&order=created_at.desc`, {
+          headers: { "apikey": SUPABASE_KEY }
+        });
+        if (!res.ok) throw new Error("Database error (" + res.status + ")");
+        const ordersData = await res.json();
 
         document.getElementById("totalOrders").innerText = ordersData.length;
         const sum = ordersData.reduce((acc, o) => acc + Number(o.total_amount || 0), 0);
         document.getElementById("totalSales").innerText = `₹${sum}`;
 
         if (ordersData.length === 0) {
-          list.innerHTML = "<p style='color:var(--muted);font-size:13px;text-align:center;padding:24px;background:#fff;border-radius:14px;border:1px solid #DCE7E2;'>No orders placed yet. Place a test order on your store to verify.</p>";
+          list.innerHTML = "<p style='color:var(--muted);font-size:13px;text-align:center;padding:24px;background:#fff;border-radius:14px;border:1px solid #DCE7E2;'>No orders placed yet. Place a test order on booknest-store.pages.dev to verify.</p>";
           return;
         }
 
@@ -119,7 +111,10 @@
           `;
         }).join("");
       } catch (err) {
-        list.innerHTML = `<p style='color:var(--coral);font-size:13px;background:#fff;padding:14px;border-radius:12px;border:1px solid #DCE7E2;'>Error: ${err.message}</p>`;
+        const extraTip = !location.hostname.includes("pages.dev")
+          ? "<br><br><strong>Tip:</strong> Open <b>https://booknest-store.pages.dev/admin.html</b> instead of github.io."
+          : "";
+        list.innerHTML = `<p style='color:var(--coral);font-size:13px;background:#fff;padding:14px;border-radius:12px;border:1px solid #DCE7E2;'>Error: ${err.message}${extraTip}</p>`;
       }
     }
 
