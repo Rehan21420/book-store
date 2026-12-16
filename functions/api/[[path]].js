@@ -1,14 +1,17 @@
 export async function onRequest(context) {
+  const SUPABASE_KEY = "sb_publishable_E6d9b1I5sOBDbPdgj1YumQ_KAPmQ__8";
   const url = new URL(context.request.url);
   const targetPath = url.pathname.replace(/^\/api/, "");
   const targetUrl = "https://dpkbgcshxzxeekweswbr.supabase.co" + targetPath + url.search;
 
   const headers = new Headers();
-  const apiKey = context.request.headers.get("apikey");
+  headers.set("apikey", SUPABASE_KEY);
+  if (SUPABASE_KEY.startsWith("eyJ")) {
+    headers.set("Authorization", "Bearer " + SUPABASE_KEY);
+  }
+
   const contentType = context.request.headers.get("content-type");
   const prefer = context.request.headers.get("prefer");
-
-  if (apiKey) headers.set("apikey", apiKey);
   if (contentType) headers.set("content-type", contentType);
   if (prefer) headers.set("prefer", prefer);
 
