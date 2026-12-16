@@ -9,7 +9,6 @@
   <meta property="og:description" content="Hand-inspected editions curated by Mubashshir. Complimentary Pan-India shipping above ₹499." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root {
       --bg-canvas: #FAF9F6;
@@ -1070,10 +1069,10 @@
   <script>
     const WHATSAPP_NUMBER = "919229867063";
     const UPI_ID = "parvez.mubashshir@ptyes";
-
-    const SUPABASE_URL = "https://dpkbgcshxzeekweswbr.supabase.co";
     const SUPABASE_KEY = "sb_publishable_E6d9b1I5sOBDbPdgj1YumQ_KAPmQ__8";
-    const db = window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY) : null;
+    const API_BASE = location.hostname.includes("pages.dev")
+      ? "/api/rest/v1"
+      : "https://dpkbgcshxzeekweswbr.supabase.co/rest/v1";
 
     const OWNER_PHOTO = "owner.jpg";
     const ownerPhotoFallbacks = [
@@ -1082,7 +1081,6 @@
       "profile.jpg", "photo.jpg", "me.jpg"
     ];
     let ownerFallbackIdx = 0;
-
     document.getElementById("ownerPhotoImg").src = OWNER_PHOTO;
 
     function tryNextOwnerPhoto(imgEl) {
@@ -1209,16 +1207,15 @@
 
     async function loadReviewsFromDB() {
       renderReviews();
-      if (!db) return;
-      const { data, error } = await db
-        .from("reviews")
-        .select("*")
-        .order("created_at", { ascending: false })
-        .limit(30);
-      if (!error && data) {
-        dbReviews = data;
-        renderReviews();
-      }
+      try {
+        const res = await fetch(`${API_BASE}/reviews?select=*&order=created_at.desc&limit=30`, {
+          headers: { "apikey": SUPABASE_KEY }
+        });
+        if (res.ok) {
+          dbReviews = await res.json();
+          renderReviews();
+        }
+      } catch (e) {}
     }
 
     async function addComment(e) {
@@ -1233,19 +1230,21 @@
       btn.disabled = true;
       btn.innerText = "Saving...";
 
-      // Save locally as backup
       localReviews.unshift({ name, city, rating, comment });
       localStorage.setItem("booknest_reviews", JSON.stringify(localReviews));
 
-      // Save to Supabase
-      if (db) {
-        const { error } = await db.from("reviews").insert([{ name, city, rating, comment }]);
-        if (error) {
-          alert("Supabase Notice: " + error.message);
-        } else {
-          await loadReviewsFromDB();
-        }
-      }
+      try {
+        const res = await fetch(`${API_BASE}/reviews`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({ name, city, rating, comment })
+        });
+        if (res.ok) await loadReviewsFromDB();
+      } catch (err) {}
 
       e.target.reset();
       renderReviews();
@@ -1439,21 +1438,26 @@
       const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const itemsSummary = cart.map(item => `${item.name} (x${item.qty}) - ₹${item.price * item.qty}`).join(" | ");
 
-      if (db) {
-        const { error } = await db.from("orders").insert([{
-          customer_name: name,
-          phone: phone,
-          address: address,
-          city: city,
-          pincode: pincode,
-          items: itemsSummary,
-          total_amount: total,
-          utr: utr || "Pending / Not Entered"
-        }]);
-        if (error) {
-          alert("Database Order Notice: " + error.message);
-        }
-      }
+      try {
+        await fetch(`${API_BASE}/orders`, {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=representation"
+          },
+          body: JSON.stringify({
+            customer_name: name,
+            phone: phone,
+            address: address,
+            city: city,
+            pincode: pincode,
+            items: itemsSummary,
+            total_amount: total,
+            utr: utr || "Pending / Not Entered"
+          })
+        });
+      } catch (err) {}
 
       let msg = "Hello Mubashshir! I have placed an order on BookNest:\n\n";
       msg += "*ORDER ITEMS:*\n";
